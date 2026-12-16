@@ -32,23 +32,27 @@ NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geoj
 
 REGIONS = {
     "USA": "United States", "CAN": "Canada", "CHN": "China", "IND": "India",
-    "OECDA_O": "Other OECD America", "S_O": "Latin America", "EUOECD": "EU countries in the OECD",
-    "OECDEXEU": "OECD Europe outside the EU", "OECDS": "OECD Asia", "A8": "Australia and New Zealand",
+    "OECDA_O": "Other OECD America", "A8": "Latin America", "EUOECD": "EU countries in the OECD",
+    "OECDEXEU": "OECD Europe outside the EU", "OECDS": "OECD Asia", "O6": "Australia and New Zealand",
     "EUXOECD": "EU countries outside the OECD", "ESXOECD_O": "Other Eurasia", "F98": "Middle East and North Africa",
-    "F_O": "Other Africa", "O6": "Other Asia",
+    "F_O": "Other Africa", "S_O": "Other Asia",
 }
+# A word that must appear in OECD's own label for each code, so a mixed-up code fails the build.
+LABEL_CHECK = {"A8": "Latin America", "O6": "Australia", "S_O": "Other Asia", "F_O": "Other Africa", "F98": "Middle East", "OECDS": "OECD Asia",
+               "ESXOECD_O": "Eurasia", "OECDA_O": "Other OECD America", "IND": "India", "CHN": "China", "USA": "United States", "CAN": "Canada",
+               "EUOECD": "countries in OECD", "EUXOECD": "non-OECD", "OECDEXEU": "Non-European Union"}
 # ISO 3166-1 alpha-3 -> OECD Global Plastics Outlook region. Countries not listed fall back by continent (see region_for).
 MEMBERS = {
     "OECDA_O": "CHL COL CRI MEX",
     "EUOECD": "AUT BEL CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX NLD POL PRT SVK SVN ESP SWE",
     "OECDEXEU": "GBR NOR CHE ISL TUR ISR",
     "OECDS": "JPN KOR",
-    "A8": "AUS NZL",
+    "O6": "AUS NZL",
     "EUXOECD": "BGR HRV CYP MLT ROU",
     "ESXOECD_O": "RUS UKR BLR MDA GEO ARM AZE KAZ KGZ TJK TKM UZB SRB BIH MNE MKD ALB XKX",
     "F98": "DZA EGY LBY MAR TUN ESH IRN IRQ JOR KWT LBN OMN QAT SAU SYR ARE YEM BHR PSE",
 }
-CONTINENT_REGION = {"Africa": "F_O", "Asia": "O6", "Oceania": "O6", "South America": "S_O", "North America": "S_O", "Europe": "ESXOECD_O"}
+CONTINENT_REGION = {"Africa": "F_O", "Asia": "S_O", "Oceania": "S_O", "South America": "A8", "North America": "A8", "Europe": "ESXOECD_O"}
 
 
 def get(url):
@@ -68,6 +72,8 @@ def main():
 
     regions = {code: {"name": name, "fate2019": {}, "trend": {}, "polymers2019": {}} for code, name in REGIONS.items()}
     for r in rows("pw"):
+        if r["REF_AREA"] in regions:
+            assert LABEL_CHECK[r["REF_AREA"]] in r["Reference area"], (r["REF_AREA"], r["Reference area"])
         if r["MEASURE"] != "PW_EL_REGION" or r["REF_AREA"] not in regions or not r["OBS_VALUE"]:
             continue
         v, reg = float(r["OBS_VALUE"]), regions[r["REF_AREA"]]
