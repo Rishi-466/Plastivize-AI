@@ -1,0 +1,229 @@
+{
+ "source": "Wikimedia Commons, see titles",
+ "threshold": 0.51,
+ "summary": {
+  "photos": 24,
+  "right": "12/24",
+  "in_top2": "15/24",
+  "sure": "16/24",
+  "right_when_sure": "11/16"
+ },
+ "rows": [
+  {
+   "title": "Bisleri PET water bottles with Telugu labels.jpg",
+   "label": "PET",
+   "predicted": "PET",
+   "score": 0.976,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Botella pet.JPG",
+   "label": "PET",
+   "predicted": "PET",
+   "score": 0.948,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Botella de plástico - PET.jpg",
+   "label": "PET",
+   "predicted": "PET",
+   "score": 0.898,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Bottles PET 75cl & 33cl.jpg",
+   "label": "PET",
+   "predicted": "PET",
+   "score": 0.836,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Bottle 4.jpg",
+   "label": "PET",
+   "predicted": "HDPE",
+   "score": 0.456,
+   "sure": false,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Air mineral.jpg",
+   "label": "PET",
+   "predicted": "PET",
+   "score": 0.928,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Bilinska kyselka.jpg",
+   "label": "PET",
+   "predicted": "PET",
+   "score": 0.445,
+   "sure": false,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "250ml HDPE pump plastic bottle.jpg",
+   "label": "HDPE",
+   "predicted": "HDPE",
+   "score": 0.868,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "HDPE bottles and containers.png",
+   "label": "HDPE",
+   "predicted": "HDPE",
+   "score": 0.796,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Diverse Kanisterformen.png",
+   "label": "HDPE",
+   "predicted": "HDPE",
+   "score": 0.904,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Milk crate.jpg",
+   "label": "HDPE",
+   "predicted": "PET",
+   "score": 0.374,
+   "sure": false,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Collecting maple sap in plastic bottles.jpg",
+   "label": "HDPE",
+   "predicted": "PS",
+   "score": 0.474,
+   "sure": false,
+   "right": false,
+   "in_top2": true
+  },
+  {
+   "title": "A Ziploc bag made from LDPE.jpg",
+   "label": "LDPE",
+   "predicted": "PET",
+   "score": 0.281,
+   "sure": false,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "LDPE bottle.jpg",
+   "label": "LDPE",
+   "predicted": "HDPE",
+   "score": 0.836,
+   "sure": true,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Facial wash gel bottle made of LDPE.jpg",
+   "label": "LDPE",
+   "predicted": "HDPE",
+   "score": 0.763,
+   "sure": true,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Druckverschlussbeutel-aus-ldpe-wertpack-klassic-2-1030-1-23534117.jpg",
+   "label": "LDPE",
+   "predicted": "PET",
+   "score": 0.57,
+   "sure": true,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Orange polyprop chairs.jpg",
+   "label": "PP",
+   "predicted": "PS",
+   "score": 0.348,
+   "sure": false,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Yungsox Polypropylene 25kg bag 20160829.jpg",
+   "label": "PP",
+   "predicted": "LDPE",
+   "score": 0.356,
+   "sure": false,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Ausstechformen.jpg",
+   "label": "PP",
+   "predicted": "PVC",
+   "score": 0.886,
+   "sure": true,
+   "right": false,
+   "in_top2": false
+  },
+  {
+   "title": "Foamcup.jpg",
+   "label": "PS",
+   "predicted": "PVC",
+   "score": 0.304,
+   "sure": false,
+   "right": false,
+   "in_top2": true
+  },
+  {
+   "title": "98-73-A Styrofoam Coffee Cup, 8 oz, Crushed (5476583630).jpg",
+   "label": "PS",
+   "predicted": "PS",
+   "score": 0.859,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Physical weathering styrofoam cup Lake MIchigan.jpg",
+   "label": "PS",
+   "predicted": "PS",
+   "score": 0.573,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  },
+  {
+   "title": "Aufbau Styrobox 01.jpg",
+   "label": "PS",
+   "predicted": "PP",
+   "score": 0.553,
+   "sure": true,
+   "right": false,
+   "in_top2": true
+  },
+  {
+   "title": "Frigolit 2008.jpg",
+   "label": "PS",
+   "predicted": "PS",
+   "score": 0.907,
+   "sure": true,
+   "right": true,
+   "in_top2": true
+  }
+ ]
+}
