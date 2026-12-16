@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import type { Insight, InsightDetails } from '../../types';
-import { getInsightDetails } from '../../services/geminiService';
+import { getInsightDetails } from '../../services/content';
 import { LoadingSpinner } from './LoadingSpinner';
 import Timeline from './Timeline';
 import ProgressBar from './ProgressBar';
@@ -51,7 +51,7 @@ const InsightModal: React.FC<InsightModalProps> = ({ insight, onClose }) => {
             return (
                 <div className="flex flex-col items-center justify-center h-64">
                     <LoadingSpinner />
-                    <p className="mt-4 text-brand-text-light">Generating detailed analysis...</p>
+                    <p className="mt-4 text-brand-text-light">Loading details...</p>
                 </div>
             );
         }
