@@ -193,7 +193,7 @@ const App: React.FC = () => {
                      <footer className="bg-white">
                         <div className="container mx-auto py-8 px-4 md:px-8 lg:px-16 text-center text-brand-text-light text-sm">
                         <p>&copy; 2025 PLASTIVIZE. All rights reserved.</p>
-                        <p className="mt-2">Your AI Guide to a Greener Planet.</p>
+                        <p className="mt-2">Your Guide to a Greener Planet.</p>
                         </div>
                     </footer>
                 </>
