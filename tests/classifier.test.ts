@@ -1,5 +1,5 @@
 import { describe as suite, expect, it, beforeEach } from 'vitest';
-import { classifyFeatures, describe, pool, softmax, type ResinHead } from '../services/classifier';
+import { classifyFeatures, describe, pool, scanPhoto, softmax, UnreadablePhotoError, type ResinHead } from '../services/classifier';
 import { clearScanFeedback, countScanFeedback, exportScanFeedback, recordScanFeedback } from '../services/feedback';
 
 // A tiny hand-made head: class k likes feature k.
@@ -43,5 +43,9 @@ suite('scan feedback', () => {
     expect(rows[0]).toMatchObject({ predicted: 'PET', label: 'HDPE', confirmed: false, features: [0.2, 0.15, 0.1], modelVersion: 'test' });
     expect(rows[1].confirmed).toBe(true);
     expect(Object.keys(rows[0]).sort()).toEqual(['at', 'confidence', 'confirmed', 'features', 'id', 'label', 'modelVersion', 'predicted']);
+  });
+
+  it('says when the file is the problem, not the scanner', async () => {
+    await expect(scanPhoto(new Blob(['not a photo']))).rejects.toBeInstanceOf(UnreadablePhotoError);
   });
 });
