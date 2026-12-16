@@ -29,6 +29,7 @@ interface UserDataContextType {
   userData: UserData;
   isLoggedIn: boolean;
   addScanResult: (classification: PlasticClassification) => number;
+  correctScan: (plasticType: string) => void;
   spendEcoPoints: (itemId: string, cost: number) => boolean;
   updateUsername: (newUsername: string) => void;
   login: (username: string) => void;
@@ -40,6 +41,28 @@ const UserDataContext = createContext<UserDataContextType | undefined>(undefined
 const STORAGE_KEY = 'plastivize_userdata';
 // Where a person's points and history wait after they log out.
 const savedKey = (username: string) => `${STORAGE_KEY}:${username}`;
+
+/** The person said what the last scanned item really is: the history and the CO₂ total follow their answer. */
+export function correctLastScan(data: UserData, plasticType: string): UserData {
+    const last = data.scanHistory[data.scanHistory.length - 1];
+    if (!last) return data;
+    const co2Saved = co2SavedPerItemKg(toResinCode(plasticType) ?? 'Other');
+    const fixed: ScanHistoryItem = { ...last, plasticType: plasticType.split(' ')[0].replace('(', ''), co2Saved };
+    const logged = data.activityLog.findIndex(a => a.type === 'scan');
+    return {
+        ...data,
+        stats: { ...data.stats, co2Saved: Math.max(0, data.stats.co2Saved - last.co2Saved + co2Saved) },
+        scanHistory: [...data.scanHistory.slice(0, -1), fixed],
+        activityLog: data.activityLog.map((a, i) => (i === logged ? scanActivityFor(fixed) : a)),
+    };
+}
+
+const scanActivityFor = (scan: ScanHistoryItem): ActivityLogItem => ({
+    type: 'scan',
+    date: scan.date,
+    title: `Scanned a ${scan.plasticType} item`,
+    description: `+${scan.ecoPoints} Eco-Points, about ${scan.co2Saved.toFixed(2)}kg CO₂ saved if recycled`
+});
 
 export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [userData, setUserData] = useState<UserData>(() => {
@@ -120,12 +143,7 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
             ecoPoints: pointsEarned
         };
 
-        const scanActivity: ActivityLogItem = {
-            type: 'scan',
-            date: newScan.date,
-            title: `Scanned a ${newScan.plasticType} item`,
-            description: `+${pointsEarned} Eco-Points, +${co2SavedPerItem.toFixed(2)}kg CO₂ saved`
-        };
+        const scanActivity = scanActivityFor(newScan);
 
         setUserData(prevData => {
             const newStats: UserStats = {
@@ -166,6 +184,8 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
         return pointsEarned;
     };
     
+    const correctScan = (plasticType: string) => setUserData(prevData => correctLastScan(prevData, plasticType));
+
     const spendEcoPoints = (itemId: string, cost: number): boolean => {
         const itemToUnlock = marketplaceItems.find(item => item.id === itemId);
         if (!itemToUnlock || userData.stats.ecoPoints < cost) {
@@ -198,7 +218,7 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
     const isLoggedIn = !!userData.username;
 
     return (
-        <UserDataContext.Provider value={{ userData, isLoggedIn, addScanResult, spendEcoPoints, updateUsername, login, logout }}>
+        <UserDataContext.Provider value={{ userData, isLoggedIn, addScanResult, correctScan, spendEcoPoints, updateUsername, login, logout }}>
         {children}
         </UserDataContext.Provider>
     );
