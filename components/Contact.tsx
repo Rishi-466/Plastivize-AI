@@ -9,11 +9,14 @@ interface ContactProps {
   onBack: () => void;
 }
 
+const fieldId = (label: string) => `field-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+
 // Kept outside the page component so the field keeps focus while typing.
 const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, type?: string, placeholder?: string}> = ({ label, value, onChange, type = 'text', placeholder }) => (
   <div>
-      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <label htmlFor={fieldId(label)} className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
       <input
+          id={fieldId(label)}
           type={type}
           value={value}
           onChange={onChange}
@@ -25,8 +28,9 @@ const InputField: React.FC<{label: string, value: string, onChange: (e: React.Ch
 
 const TextareaField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void, placeholder?: string}> = ({ label, value, onChange, placeholder }) => (
   <div>
-      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <label htmlFor={fieldId(label)} className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
       <textarea
+          id={fieldId(label)}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
@@ -63,7 +67,7 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
         <div className="space-y-6">
             <Card>
               <h2 className="text-xl font-bold text-brand-text mb-2">Get in Touch</h2>
-              <p className="text-brand-text-light mb-4">Have questions or feedback? We'd love to hear from you!</p>
+              <p className="text-brand-text-light mb-4">Have questions or feedback? We'd love to hear from you! This is a demo: the contact details on this page are placeholders, so messages are not read yet.</p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <InputField 
                     label="Full Name" 
@@ -104,7 +108,7 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
                 <div className="space-y-3 text-sm">
                     <div>
                         <p className="font-semibold text-brand-text">How accurate is the plastic scanner?</p>
-                        <p className="text-brand-text-light">Treat it as a good first guess. It does best with clear photos of everyday packaging, can be wrong with unusual items, and asks you when it isn't sure. The number inside the recycling triangle on the item is always the best guide.</p>
+                        <p className="text-brand-text-light">Treat it as a good first guess. It does best with clear photos of everyday packaging, can be wrong with unusual items, and asks you when it isn't sure. On 24 photos from outside its training set it got 12 right. The number inside the recycling triangle on the item is always the best guide.</p>
                     </div>
                      <div>
                         <p className="font-semibold text-brand-text">How are Eco-Points calculated?</p>
