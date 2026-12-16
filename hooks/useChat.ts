@@ -101,7 +101,6 @@ export const useChat = (greetingMessage: string) => {
             .replace(/https?:\/\/\S+/g, '')
             .replace(/[*_#`~>]/g, '')
             .replace(/\{[^}]+\}/g, '')
-            .replace(/PLASTIVIZE_YOUTUBE_LIST\[.*\]/g, 'Here are a few videos I found for you.')
             .replace(/\n+/g, '. ')
             .replace(/\s+/g, ' ')
             .trim();
@@ -225,11 +224,7 @@ export const useChat = (greetingMessage: string) => {
 
         const lastMessage = messages[messages.length - 1];
         if (lastMessage && lastMessage.sender === 'bot') {
-            if (lastMessage.text.startsWith('PLASTIVIZE_YOUTUBE_LIST[')) {
-                speak('Here are a few videos I found for you.', language);
-            } else {
-                speak(lastMessage.text, language);
-            }
+            speak(lastMessage.text, language);
         }
     }, [messages, language, speak, isMuted]);
 
