@@ -19,7 +19,7 @@ const getRankIcon = (rank: number) => {
 }
 
 const LeaderboardItem: React.FC<{ rank: number; name: string; score: number; isUser?: boolean }> = ({ rank, name, score, isUser }) => (
-  <div className={`flex items-center p-3 rounded-lg ${isUser ? 'bg-brand-green-light text-white shadow-md scale-105' : 'bg-brand-gray'}`}>
+  <div className={`flex items-center p-3 rounded-lg ${isUser ? 'bg-brand-green text-white shadow-md scale-105' : 'bg-brand-gray'}`}>
     <span className={`font-bold w-10 text-center text-lg ${isUser ? '' : 'text-brand-text-light'}`}>{getRankIcon(rank)}</span>
     <Avatar name={name} className="w-10 h-10 mx-3 border-2 border-white text-sm" />
     <span className="flex-grow font-semibold">{name}</span>
@@ -45,6 +45,15 @@ const Community: React.FC<CommunityProps> = ({ onBack }) => {
     })
   }
 
+  // Example players plus the person using the app, ranked by points.
+  const leaderboard = [
+    { name: 'Eco Warrior', score: 8500 },
+    { name: 'Green Thumb', score: 7950 },
+    { name: 'Recycle Pro', score: 6800 },
+    { name: 'Plastic Free', score: 6550 },
+    { name: userData.username || 'You', score: userData.stats.ecoPoints, isUser: true },
+  ].sort((a, b) => b.score - a.score);
+
   // Show a subset of items on the community page
   const featuredMarketplaceItems = marketplaceItems.slice(0, 2);
 
@@ -56,11 +65,7 @@ const Community: React.FC<CommunityProps> = ({ onBack }) => {
           <Card>
             <h2 className="text-lg font-bold text-brand-text mb-4 text-center">{t('leaderboard')}</h2>
             <div className="space-y-2">
-              <LeaderboardItem rank={1} name="Eco Warrior" score={8500} />
-              <LeaderboardItem rank={2} name="Green Thumb" score={7950} />
-              <LeaderboardItem rank={3} name={userData.username || 'You'} score={userData.stats.ecoPoints} isUser />
-              <LeaderboardItem rank={4} name="Recycle Pro" score={6800} />
-              <LeaderboardItem rank={5} name="Plastic Free" score={6550} />
+              {leaderboard.map((entry, i) => <LeaderboardItem key={entry.name + i} rank={i + 1} {...entry} />)}
             </div>
           </Card>
         </div>
