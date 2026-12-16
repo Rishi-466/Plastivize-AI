@@ -37,7 +37,8 @@ export const Logo: React.FC<{
       fontSize="28"
       fontWeight="bold"
       fill={textColor}
-      letterSpacing="2"
+      textLength="156"
+      lengthAdjust="spacingAndGlyphs"
     >
       PLASTIVIZE
     </text>
