@@ -5,6 +5,7 @@ import ViewHeader from './common/ViewHeader';
 import { useUserData } from '../contexts/UserDataContext';
 import { useToast } from '../contexts/ToastContext';
 import { useTranslation } from '../hooks/useTranslation';
+import { countScanFeedback, exportScanFeedback } from '../services/feedback';
 
 interface ProfileProps {
   onBack: () => void;
@@ -22,6 +23,18 @@ const Profile: React.FC<ProfileProps> = ({ onBack }) => {
   
   const [isSavingUsername, setIsSavingUsername] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
+
+  // Scan answers saved on this device (services/feedback.ts); downloaded as a file the person can share to improve the scanner.
+  const [feedbackCount, setFeedbackCount] = useState<number | null>(null);
+  React.useEffect(() => { countScanFeedback().then(setFeedbackCount).catch(() => setFeedbackCount(0)); }, []);
+  const downloadFeedback = async () => {
+    const blob = new Blob([await exportScanFeedback()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'plastivize-scan-feedback.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
 
   const handleUsernameSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -126,6 +139,17 @@ const Profile: React.FC<ProfileProps> = ({ onBack }) => {
                 </Button>
             </div>
           </form>
+        </Card>
+
+        <Card>
+          <h2 className="text-xl font-bold text-brand-text mb-2">Scanner Feedback</h2>
+          <p className="text-sm text-brand-text-light mb-4">
+            When you tell the scanner what an item really is, your answer is saved on this device only (never the photo).
+            {feedbackCount !== null && ` You have ${feedbackCount} saved ${feedbackCount === 1 ? 'answer' : 'answers'}.`}
+          </p>
+          <Button onClick={downloadFeedback} disabled={!feedbackCount} className="w-auto px-6">
+            Download my scan feedback
+          </Button>
         </Card>
       </div>
     </div>
