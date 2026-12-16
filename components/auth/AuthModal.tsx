@@ -29,8 +29,8 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
         setIsLoading(true);
         // Simulate an API call
         setTimeout(() => {
-            login(username);
-            addToast({ type: 'success', title: 'Welcome!', message: `You are now logged in as ${username}.` });
+            login(username.trim());
+            addToast({ type: 'success', title: 'Welcome!', message: `You are now logged in as ${username.trim()}.` });
             setIsLoading(false);
             onClose();
         }, 1000);
@@ -61,8 +61,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-brand-text-light">Username</label>
+                            <label htmlFor="auth-username" className="block text-sm font-medium text-brand-text-light">Username</label>
                             <input
+                                id="auth-username"
+                                autoComplete="username"
                                 type="text"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
@@ -71,8 +73,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-brand-text-light">Password</label>
+                            <label htmlFor="auth-password" className="block text-sm font-medium text-brand-text-light">Password</label>
                             <input
+                                id="auth-password"
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -80,6 +83,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
                                 placeholder="••••••••"
                             />
                         </div>
+                        <p className="text-xs text-brand-text-light">Demo sign-in: any details work, they stay on this device and protect nothing. Do not use a real password.</p>
                         <Button type="submit" isLoading={isLoading}>
                             {activeTab === 'login' ? t('login') : t('signup')}
                         </Button>
