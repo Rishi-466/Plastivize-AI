@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Logo } from './icons/Logo';
 import { NewsIcon, LightbulbIcon, ActivityTrophyIcon, RefreshIcon, HamburgerIcon, CloseIcon } from './icons/FeatureIcons';
-import { getLatestInsights } from '../services/geminiService';
+import { getLatestInsights } from '../services/content';
 import type { Insight } from '../types';
 import InsightModal from './common/InsightModal';
 import SkeletonLoader from './common/SkeletonLoader';
@@ -213,7 +213,7 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
                 muted
                 playsInline
                 className="absolute z-0 w-full h-full object-cover"
-                src="https://videos.pexels.com/video-files/8061320/8061320-hd_1920_1080_25fps.mp4"
+                src={`${import.meta.env.BASE_URL}video/hero-8061320.mp4`}
             >
                 Your browser does not support the video tag.
             </video>
@@ -256,7 +256,7 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
                             <InsightCard key={item.id} insight={item} onClick={() => setSelectedInsight(item)} />
                         )) : (
                             <div className="text-center text-brand-text-light py-8">
-                                <p>Could not fetch latest insights. Please try again later.</p>
+                                <p>Could not load insights. Please try again.</p>
                             </div>
                         )
                     }
@@ -269,7 +269,7 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
       <footer className="bg-white">
         <div className="container mx-auto py-8 px-4 md:px-8 lg:px-16 text-center text-brand-text-light text-sm">
           <p>&copy; 2025 PLASTIVIZE. All rights reserved.</p>
-          <p className="mt-2">Your AI Guide to a Greener Planet.</p>
+          <p className="mt-2">Your Guide to a Greener Planet.</p>
         </div>
       </footer>
     </div>
