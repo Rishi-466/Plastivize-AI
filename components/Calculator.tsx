@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Card from './common/Card';
 import Button from './common/Button';
 import Loader from './common/Loader';
-import { calculateFootprint } from '../services/geminiService';
+import { calculateFootprint } from '../services/footprint';
 import type { FootprintResult } from '../types';
 import { BagIcon, BottleIcon, ContainerIcon } from './icons/FeatureIcons';
 import ViewHeader from './common/ViewHeader';
@@ -90,14 +90,14 @@ const Calculator: React.FC<CalculatorProps> = ({ onBack }) => {
               <div className="relative w-16 text-center flex flex-col justify-end">
                 <p className="text-xs font-semibold -mb-4">{result.nationalAverageKg.toFixed(1)}kg</p>
                 <div className="bg-gray-300 mx-auto rounded-t-md animate-bar-grow" style={{ height: `${avgHeight}%`, minHeight: '2px', width: '80%', animationDelay: '150ms' }}></div>
-                <p className="text-xs font-bold mt-1">Average</p>
+                <p className="text-xs font-bold mt-1">EU average</p>
               </div>
             </div>
             <div className="border-t border-gray-200 mt-2 mb-4"></div>
           </div>
           
           <p className={`text-center text-sm font-medium p-3 rounded-md ${isBelowAverage ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
-            {isBelowAverage ? "Great job! Your footprint is below the national average." : "Your footprint is above average, but here are some tips to help!"}
+            {isBelowAverage ? "Great job! Your estimate is below the EU average for plastic packaging." : "Your estimate is above the EU average for plastic packaging. Here are some tips to help!"}
           </p>
           
           <div className="mt-4">
