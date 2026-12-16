@@ -139,6 +139,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onBack }) => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={isListening ? "Listening..." : t('chatbot_placeholder')}
+              aria-label={t('chatbot_placeholder')}
               className="flex-grow px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-green-light"
               disabled={isLoading || isListening}
             />
@@ -151,7 +152,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onBack }) => {
             >
                 <MicrophoneIcon className="h-6 w-6"/>
             </button>
-            <button type="submit" disabled={isLoading || !input.trim()} className="bg-brand-green text-white p-2 rounded-full hover:bg-brand-green-dark disabled:bg-gray-400 transition-colors">
+            <button type="submit" aria-label="Send" disabled={isLoading || !input.trim()} className="bg-brand-green text-white p-2 rounded-full hover:bg-brand-green-dark disabled:bg-gray-400 transition-colors">
                 <SendIcon className="h-6 w-6" />
             </button>
           </form>
