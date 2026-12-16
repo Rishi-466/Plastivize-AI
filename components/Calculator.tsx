@@ -83,12 +83,12 @@ const Calculator: React.FC<CalculatorProps> = ({ onBack }) => {
           
           <div className="px-2">
             <div className="flex items-end h-32 justify-center space-x-8">
-              <div className="relative w-16 text-center flex flex-col justify-end">
+              <div className="relative w-16 h-full text-center flex flex-col justify-end">
                 <p className="text-xs font-semibold -mb-4">{result.monthlyFootprintKg.toFixed(1)}kg</p>
                 <div className="bg-brand-green mx-auto rounded-t-md animate-bar-grow" style={{ height: `${userHeight}%`, minHeight: '2px', width: '80%' }}></div>
                 <p className="text-xs font-bold mt-1">You</p>
               </div>
-              <div className="relative w-16 text-center flex flex-col justify-end">
+              <div className="relative w-16 h-full text-center flex flex-col justify-end">
                 <p className="text-xs font-semibold -mb-4">{result.nationalAverageKg.toFixed(1)}kg</p>
                 <div className="bg-gray-300 mx-auto rounded-t-md animate-bar-grow" style={{ height: `${avgHeight}%`, minHeight: '2px', width: '80%', animationDelay: '150ms' }}></div>
                 <p className="text-xs font-bold mt-1">EU average</p>
