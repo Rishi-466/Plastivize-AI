@@ -331,7 +331,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
             <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" ref={fileInputRef} />
             <div className="flex space-x-2">
               <Button onClick={() => setIsCameraOpen(true)} className="flex-grow">{t('openCamera')}</Button>
-              <Button onClick={triggerFileSelect} className="flex-grow bg-brand-green-light hover:bg-brand-green text-brand-text font-semibold">
+              <Button onClick={triggerFileSelect} className="flex-grow bg-brand-green-light hover:bg-brand-green !text-brand-text font-semibold">
                 {imageFile ? t('changeImage') : t('uploadImage')}
               </Button>
             </div>
@@ -368,11 +368,13 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
         </Card>
 
         {needsPick && scan && !isLoading && (
+          <div ref={el => { if (el && !showAllTypes) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
           <Card className="animate-fade-in-up">
             <h3 className="text-md font-bold text-brand-text mb-1 text-center">We're not completely sure</h3>
             <p className="text-sm text-brand-text-light mb-4 text-center">Which one is it? Look for the number inside the recycling triangle on the item. Your answer helps the scanner get better.</p>
             {renderTypePicker(showAllTypes ? RESIN_CODES : scan.candidates.slice(0, 2).map(c => c.code))}
           </Card>
+          </div>
         )}
 
         {imageFile && !needsPick && (
