@@ -45,10 +45,10 @@ const About: React.FC<AboutProps> = ({ onBack }) => {
             <h3 className="text-2xl font-bold text-brand-text mb-4">Our Story</h3>
             <div className="space-y-4 text-brand-text-light">
                 <p>
-                    PLASTIVIZE was born from a simple idea: what if we could use the power of AI to make a real-world impact on plastic waste? We saw a world struggling with plastic pollution and individuals who wanted to help but didn't know where to start. 
+                    PLASTIVIZE was born from a simple idea: what if we could use technology to make a real-world impact on plastic waste? We saw a world struggling with plastic pollution and individuals who wanted to help but didn't know where to start. 
                 </p>
                 <p>
-                    Our journey began with a small team of passionate developers, environmentalists, and designers. We spent months developing a smart system that could not only identify any plastic item from a photo but also provide meaningful, actionable information about its lifecycle. From a simple scanner, PLASTIVIZE grew into a comprehensive platform with tools to calculate your footprint, a community to share progress, and a global map to visualize the scale of the challenge. We believe that every piece of plastic identified, recycled, or reused is a small victory for our planet.
+                    Our journey began with a small team of passionate developers, environmentalists, and designers. We spent months developing a smart system that could not only identify common plastics from a photo but also provide meaningful, actionable information about its lifecycle. From a simple scanner, PLASTIVIZE grew into a comprehensive platform with tools to calculate your footprint, a community to share progress, and a global map to visualize the scale of the challenge. We believe that every piece of plastic identified, recycled, or reused is a small victory for our planet.
                 </p>
             </div>
         </Card>
@@ -68,7 +68,7 @@ const About: React.FC<AboutProps> = ({ onBack }) => {
                     We are committed to protecting our planet for future generations by promoting responsible consumption and waste management.
                 </ValueCard>
                 <ValueCard icon="💡" title="Innovation">
-                    We leverage cutting-edge AI technology to create practical and effective solutions for complex environmental problems.
+                    We use technology to create practical and effective solutions for complex environmental problems.
                 </ValueCard>
                  <ValueCard icon="🤝" title="Community">
                     We believe in the power of collective action and strive to build a supportive global network of environmental advocates.
