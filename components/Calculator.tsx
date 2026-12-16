@@ -13,6 +13,26 @@ interface CalculatorProps {
   onBack: () => void;
 }
 
+// Kept outside the page component so the field keeps focus while typing.
+const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, icon: React.ReactNode}> = ({ label, value, onChange, icon }) => (
+  <div>
+      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <div className="relative">
+        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+          {icon}
+        </div>
+        <input
+            type="number"
+            min="0"
+            value={value}
+            onChange={onChange}
+            placeholder="e.g., 5"
+            className="w-full pl-12 pr-4 py-3 bg-brand-gray text-brand-text placeholder-gray-500 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
+        />
+      </div>
+  </div>
+);
+
 const Calculator: React.FC<CalculatorProps> = ({ onBack }) => {
   const [bottles, setBottles] = useState('');
   const [bags, setBags] = useState('');
@@ -45,25 +65,6 @@ const Calculator: React.FC<CalculatorProps> = ({ onBack }) => {
     setIsLoading(false);
   };
   
-  const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, icon: React.ReactNode}> = ({ label, value, onChange, icon }) => (
-    <div>
-        <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
-            {icon}
-          </div>
-          <input
-              type="number"
-              min="0"
-              value={value}
-              onChange={onChange}
-              placeholder="e.g., 5"
-              className="w-full pl-12 pr-4 py-3 bg-brand-gray text-brand-text placeholder-gray-500 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
-          />
-        </div>
-    </div>
-  );
-
   const renderResult = () => {
     if (!result) return null;
 
