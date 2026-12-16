@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getDIYTutorial } from '../../services/geminiService';
+import { getDIYTutorial } from '../../services/content';
 import type { ReuseIdea, DIYTutorial } from '../../types';
 import { LoadingSpinner } from './LoadingSpinner';
 import { CloseIcon, LightbulbIcon } from '../icons/FeatureIcons';
