@@ -83,7 +83,7 @@ const LeftPanel: React.FC<LeftPanelProps> = ({ onClose, navigateTo }) => {
                         <p className="text-sm sm:text-base text-brand-text-light">{stats.ecoPoints.toLocaleString()} {t('ecoPoints')}</p>
                     </div>
                     <div className="ml-auto flex items-center">
-                        <button onClick={logout} className="p-3 text-gray-500 hover:text-red-500 transition-colors" aria-label="Logout">
+                        <button onClick={() => { onClose(); logout(); }} className="p-3 text-gray-500 hover:text-red-500 transition-colors" aria-label="Logout">
                             <LogoutIcon className="w-6 h-6 sm:w-7 sm:h-7" />
                         </button>
                     </div>
