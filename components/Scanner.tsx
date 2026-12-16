@@ -1,5 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { classifyPlastic, getReuseIdeas } from '../services/geminiService';
+import { getReuseIdeas } from '../services/content';
+import { describe, scanPhoto, type ScanResult } from '../services/classifier';
+import { recordScanFeedback } from '../services/feedback';
+import { RESIN_CODES, RESINS, resinLabel, type ResinCode } from '../data/resins';
 import type { PlasticClassification, ReuseIdea } from '../types';
 import Card from './common/Card';
 import Button from './common/Button';
@@ -32,6 +35,11 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [selectedIdea, setSelectedIdea] = useState<ReuseIdea | null>(null);
+  // The photo model's answer; when it is not sure, the person picks the type (saved as feedback on this device).
+  const [scan, setScan] = useState<ScanResult | null>(null);
+  const [needsPick, setNeedsPick] = useState(false);
+  const [showAllTypes, setShowAllTypes] = useState(false);
+  const [confidenceLabel, setConfidenceLabel] = useState('');
 
   const { addToast } = useToast();
   const { addScanResult } = useUserData();
@@ -72,6 +80,9 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
       setReuseIdeas([]);
       setError(null);
       setIsLoading(false);
+      setScan(null);
+      setNeedsPick(false);
+      setShowAllTypes(false);
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -114,20 +125,70 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
     setClassification(null);
     setReuseIdeas([]);
 
-    const classificationResult = await classifyPlastic(imageFile, language);
-    if (classificationResult) {
-      const newPoints = addScanResult(classificationResult);
-      setClassification(classificationResult);
-      addToast({ type: 'success', title: 'Analysis Complete!', message: `You've earned ${newPoints} Eco-Points.` });
-      
-      const ideas = await getReuseIdeas(classificationResult.plasticType, language);
-      setReuseIdeas(ideas);
-    } else {
-      setError("Failed to classify the plastic. Please try another image.");
-      addToast({ type: 'error', title: 'Analysis Failed', message: 'Could not identify the plastic. Try a clearer image.' });
+    let result: ScanResult;
+    try {
+      result = await scanPhoto(imageFile);
+    } catch (err) {
+      console.error('Scan failed:', err);
+      setError("We couldn't read this photo. Please try another image.");
+      addToast({ type: 'error', title: 'Analysis Failed', message: 'Could not read the photo. Try a clearer image.' });
+      setIsLoading(false);
+      return;
     }
+    setScan(result);
     setIsLoading(false);
+    if (result.sure) {
+      await showResult(result.code, result.confidenceScore >= 0.8 ? 'High' : 'Good', result.confidenceScore);
+    } else {
+      setNeedsPick(true);
+    }
   };
+
+  const showResult = async (code: ResinCode, label: string, confidence: number) => {
+    const result = describe(code, confidence);
+    const newPoints = addScanResult(result);
+    setClassification(result);
+    setConfidenceLabel(label);
+    setNeedsPick(false);
+    setShowAllTypes(false);
+    addToast({ type: 'success', title: 'Analysis Complete!', message: `You've earned ${newPoints} Eco-Points.` });
+    setReuseIdeas(await getReuseIdeas(code, language));
+  };
+
+  // The person picked or corrected the type: keep their answer (image features only, never the photo) for retraining.
+  const handlePick = async (code: ResinCode) => {
+    if (scan) recordScanFeedback(scan, code).catch(err => console.error('Could not save feedback:', err));
+    if (classification) {
+      setClassification(describe(code, classification.confidenceScore));
+      setConfidenceLabel('You chose this');
+      setShowAllTypes(false);
+      setReuseIdeas(await getReuseIdeas(code, language));
+      addToast({ type: 'success', title: 'Thanks!', message: 'Your answer helps the scanner get better.' });
+    } else {
+      await showResult(code, 'You chose this', scan?.confidenceScore ?? 0);
+    }
+  };
+
+  const TypeButton: React.FC<{ code: ResinCode }> = ({ code }) => (
+    <button
+      onClick={() => handlePick(code)}
+      className="w-full text-left p-3 rounded-lg border-2 border-gray-200 bg-white hover:border-brand-green transition-colors"
+    >
+      <span className="font-bold text-brand-text">{RESINS[code].icon} {resinLabel(code)}</span>
+      <span className="block text-xs text-brand-text-light mt-1">{RESINS[code].examples}</span>
+    </button>
+  );
+
+  const renderTypePicker = (codes: ResinCode[]) => (
+    <div className="space-y-2">
+      {codes.map(code => <TypeButton key={code} code={code} />)}
+      {!showAllTypes && codes.length < RESIN_CODES.length && (
+        <button onClick={() => setShowAllTypes(true)} className="text-sm font-bold text-brand-green hover:text-brand-green-dark">
+          Something else
+        </button>
+      )}
+    </div>
+  );
 
   const triggerFileSelect = () => fileInputRef.current?.click();
   
@@ -207,7 +268,19 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
                       <InfoRow icon={<RecycleIcon />} label={t('recyclability')} value={classification.recyclability} />
                       <InfoRow icon={<ClockIcon />} label={t('decompositionTime')} value={classification.decompositionTime} />
                       <InfoRow icon={<CarbonIcon />} label={t('carbonImpact')} value={classification.carbonImpact} />
-                      <InfoRow icon={<TargetIcon />} label={t('confidence')} value={`${(classification.confidenceScore * 100).toFixed(0)}%`} />
+                      <InfoRow icon={<TargetIcon />} label={t('confidence')} value={confidenceLabel} />
+                      <div className="pt-3 text-center">
+                        {!showAllTypes ? (
+                          <button onClick={() => setShowAllTypes(true)} className="text-sm font-bold text-brand-green hover:text-brand-green-dark">
+                            Not right? Tell us what it is
+                          </button>
+                        ) : (
+                          <div className="text-left mt-2">
+                            <p className="text-sm text-brand-text-light mb-2">Tip: look for the number inside the recycling triangle on the item.</p>
+                            {renderTypePicker(RESIN_CODES)}
+                          </div>
+                        )}
+                      </div>
                   </Card>
 
                   {reuseIdeas.length > 0 && (
@@ -294,7 +367,15 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
             </div>
         </Card>
 
-        {imageFile && (
+        {needsPick && scan && !isLoading && (
+          <Card className="animate-fade-in-up">
+            <h3 className="text-md font-bold text-brand-text mb-1 text-center">We're not completely sure</h3>
+            <p className="text-sm text-brand-text-light mb-4 text-center">Which one is it? Look for the number inside the recycling triangle on the item. Your answer helps the scanner get better.</p>
+            {renderTypePicker(showAllTypes ? RESIN_CODES : scan.candidates.slice(0, 2).map(c => c.code))}
+          </Card>
+        )}
+
+        {imageFile && !needsPick && (
           <div className="text-center animate-fade-in-up" style={{animationDelay: '200ms'}}>
             <Button onClick={handleSubmit} isLoading={isLoading} disabled={isLoading}>
               {t('analyzePlastic')}
