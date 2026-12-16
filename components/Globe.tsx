@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import Globe from 'react-globe.gl';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, PieChart, Pie, Cell, LineChart, Line, CartesianGrid } from 'recharts';
-import { getPlasticGeoAnalysis, geocodeLocation } from '../services/geminiService';
+import { getPlasticGeoAnalysis, geocodeLocation } from '../services/geo';
 import type { GeoAnalysisResult, MapPoint, City } from '../types';
 import { MapPinIcon, MagnifyingGlassIcon, CloseIcon } from './icons/FeatureIcons';
 import { LoadingSpinner } from './common/LoadingSpinner';
@@ -95,7 +95,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       }
     } catch (err) {
       console.error(err);
-      setError('Failed to analyze the location. The AI model may be unavailable or the request was blocked.');
+      setError('Could not load the data for this place. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -141,8 +141,8 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             ref={globeEl}
             width={globeDimensions.width}
             height={globeDimensions.height}
-            globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-            backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+            globeImageUrl={`${import.meta.env.BASE_URL}img/earth-night.jpg`}
+            backgroundImageUrl={`${import.meta.env.BASE_URL}img/night-sky.png`}
             onGlobeClick={handleGlobeClick}
             atmosphereColor="lightblue"
             atmosphereAltitude={0.25}
@@ -213,8 +213,8 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 {isLoading && (
                     <div className="flex flex-col items-center justify-center h-full p-8 text-center">
                         <LoadingSpinner />
-                        <p className="mt-4 text-slate-600 font-semibold">Generating Real-Time Data...</p>
-                        <p className="mt-1 text-sm text-slate-500">Our AI is crunching the numbers for this location.</p>
+                        <p className="mt-4 text-slate-600 font-semibold">Looking up published data...</p>
+                        <p className="mt-1 text-sm text-slate-500">Figures come from the OECD and peer-reviewed studies.</p>
                     </div>
                 )}
                 {error && (
@@ -228,7 +228,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         <div className="p-4 bg-white/60 rounded-xl shadow-sm">
                           <p className="text-sm text-brand-text-light">{analysisResult.summary}</p>
                           <p className="mt-2 text-xs text-brand-text-light italic border-l-2 border-brand-green pl-2">
-                              <strong>AI Rationale:</strong> {analysisResult.dataRationale}
+                              <strong>About this data:</strong> {analysisResult.dataRationale}
                           </p>
                         </div>
                         
