@@ -161,9 +161,3 @@ export interface MaterialDatabaseItem {
     recyclingInfo: string;
   };
 }
-
-export interface YouTubeVideo {
-  videoId: string;
-  title: string;
-  thumbnailUrl: string;
-}
