@@ -33,6 +33,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ isScrolled }) => {
             : 'text-white hover:bg-white/10'
         }`}
         aria-haspopup="true"
+        aria-label={`Language: ${selectedLanguage?.code.toUpperCase()}`}
         aria-expanded={isOpen}
       >
         <LanguageIcon className="w-5 h-5" />
