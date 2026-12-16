@@ -1,24 +1,56 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
-    const apiKey = env.GEMINI_API_KEY || env.API_KEY || process.env.GEMINI_API_KEY || process.env.API_KEY || '';
-    return {
-      server: {
-        port: 3000,
-        host: '0.0.0.0',
+export default defineConfig({
+  server: {
+    port: 3000,
+    host: '0.0.0.0',
+  },
+  plugins: [
+    react(),
+    // Offline use: the app, fonts, globe textures, bundled data and the chat model are stored on the first visit;
+    // the photo model (24 MB) and the welcome video are stored the first time they are used.
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'PLASTIVIZE',
+        short_name: 'Plastivize',
+        description: 'Identify plastics from a photo, learn how to recycle and reuse them, and earn Eco-Points.',
+        start_url: './', scope: './', display: 'standalone', background_color: '#0F172A', theme_color: '#14B8A6',
+        icons: [{ src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
-      plugins: [react()],
-      define: {
-        'process.env.API_KEY': JSON.stringify(apiKey),
-        'process.env.GEMINI_API_KEY': JSON.stringify(apiKey)
+      workbox: {
+        globPatterns: ['**/*.{html,js,mjs,css,woff2,svg,wasm}', 'img/*', 'data/*', 'models/minilm/**/*', 'models/note-vectors.json', 'models/resin-head.json'],
+        globIgnores: ['models/dinov2-small/**'],
+        maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/models/dinov2-small/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'photo-model', expiration: { maxEntries: 10 } },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/video/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'welcome-video', rangeRequests: true, cacheableResponse: { statuses: [200] } },
+          },
+        ],
       },
-      resolve: {
-        alias: {
-          '@': path.resolve(__dirname, '.'),
-        }
-      }
-    };
+    }),
+  ],
+  // transformers.js loads its WASM runtime from the bundle (see services/runtime.ts).
+  optimizeDeps: { exclude: ['@huggingface/transformers'] },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, '.'),
+    },
+  },
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+    setupFiles: ['tests/setup.ts'],
+    testTimeout: 60000,
+  },
 });
