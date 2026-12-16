@@ -1,11 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { GoogleGenAI, Chat, FunctionDeclaration, Type, Part } from "@google/genai";
 import { useLanguage, LanguageCode } from '../contexts/LanguageContext';
 import { useNavigation } from '../contexts/NavigationContext';
-import { getRecyclingRules } from '../services/geminiService';
-import { searchYouTube } from '../services/youtubeService';
+import { reply } from '../services/chat';
 import { useToast } from '../contexts/ToastContext';
-import { View, YouTubeVideo } from '../types';
 
 // Add type definitions for the Web Speech API, which is not standard and may not be in default TS types.
 interface SpeechRecognitionAlternative {
@@ -57,59 +54,6 @@ export interface Message {
   text: string;
 }
 
-const navigateToDeclaration: FunctionDeclaration = {
-  name: 'navigateTo',
-  description: 'Navigates to a specific view within the application. Use this whenever the user wants to go to a page like "scanner", "dashboard", "calculator", "home", "community", "globe", "profile", "about", "contact", "guide", "marketplace", or "database".',
-  parameters: {
-    type: Type.OBJECT,
-    properties: {
-      view: {
-        type: Type.STRING,
-        description: 'The name of the view to navigate to.',
-        enum: ['home', 'scanner', 'dashboard', 'calculator', 'chatbot', 'community', 'globe', 'profile', 'about', 'contact', 'guide', 'marketplace', 'database']
-      },
-    },
-    required: ['view'],
-  },
-};
-
-const getRecyclingRulesDeclaration: FunctionDeclaration = {
-  name: 'getRecyclingRules',
-  description: 'Fetches local recycling rules for a specific plastic type and location. Use this if the user asks about recycling rules for a specific item in a specific place.',
-  parameters: {
-    type: Type.OBJECT,
-    properties: {
-      plasticType: {
-        type: Type.STRING,
-        description: 'The type of plastic, e.g., PET, HDPE.',
-      },
-      location: {
-        type: Type.STRING,
-        description: 'The city or region, e.g., "London, UK".',
-      },
-    },
-    required: ['plasticType', 'location'],
-  },
-};
-
-const searchYouTubeDeclaration: FunctionDeclaration = {
-  name: 'searchYouTube',
-  description: 'Searches YouTube for a DIY or craft video for reusing a specific item. Use this when the user asks for a video tutorial on how to reuse something.',
-  parameters: {
-    type: Type.OBJECT,
-    properties: {
-      query: {
-        type: Type.STRING,
-        description: 'The item to search for, e.g., "plastic bottle", "old t-shirt".',
-      },
-    },
-    required: ['query'],
-  },
-};
-
-
-const tools = [{ functionDeclarations: [navigateToDeclaration, getRecyclingRulesDeclaration, searchYouTubeDeclaration] }];
-
 const langToBcp47: Record<LanguageCode, string> = {
     en: 'en-US', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', bn: 'bn-IN',
     mr: 'mr-IN', gu: 'gu-IN', kn: 'kn-IN', ml: 'ml-IN', or: 'or-IN',
@@ -130,7 +74,6 @@ export const useChat = (greetingMessage: string) => {
     const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
 
     const hasUserInteracted = useRef(false);
-    const chatRef = useRef<Chat | null>(null);
     const recognitionRef = useRef<SpeechRecognition | null>(null);
 
     useEffect(() => {
@@ -150,15 +93,6 @@ export const useChat = (greetingMessage: string) => {
             window.speechSynthesis.removeEventListener('voiceschanged', getAndSetVoices);
             window.speechSynthesis.cancel();
         };
-    }, []);
-
-    const getLanguageName = useCallback((code: string) => {
-        const langMap: Record<string, string> = {
-            hi: 'Hindi', te: 'Telugu', ta: 'Tamil', bn: 'Bengali',
-            mr: 'Marathi', gu: 'Gujarati', kn: 'Kannada', ml: 'Malayalam',
-            or: 'Odia', pa: 'Punjabi', as: 'Assamese'
-        };
-        return langMap[code] || 'English';
     }, []);
 
     const cleanTextForSpeech = (rawText: string): string => {
@@ -280,23 +214,8 @@ export const useChat = (greetingMessage: string) => {
     }, [stopSpeaking]);
 
     useEffect(() => {
-        try {
-            const key = (typeof process !== 'undefined' && (process.env?.API_KEY || process.env?.GEMINI_API_KEY)) || '';
-            const languageName = getLanguageName(language);
-            const ai = new GoogleGenAI({ apiKey: key || 'dummy-key' });
-            chatRef.current = ai.chats.create({
-                model: 'gemini-3.8-flash',
-                config: {
-                    systemInstruction: `You are a friendly and helpful assistant for PLASTIVIZE, an app focused on plastic recycling and sustainability. Provide factual, neutral, and encouraging information. Keep your answers concise (2-3 sentences max) and easy to understand. You can navigate the user around the app, fetch recycling information, and find YouTube DIY videos by calling functions. When a function call is needed, provide ONLY the function call. The system will execute it and return the result to you. Your subsequent response to the user should be a simple confirmation of the action taken (e.g., "Done! I've taken you to the dashboard.") or present the information found. When you receive a list of videos from the 'searchYouTube' function, YOU MUST respond with a single line of text in this exact format: PLASTIVIZE_YOUTUBE_LIST[...json_array...]. The JSON array must contain objects with these exact keys: "videoId", "title", and "thumbnailUrl". Do not add any other text or formatting. You must respond in ${languageName}.`,
-                    tools,
-                },
-            });
-            setMessages([{ sender: 'bot', text: greetingMessage }]);
-        } catch (error) {
-            console.error("Failed to initialize chat:", error);
-            setMessages([{ sender: 'bot', text: 'Sorry, I am unable to connect right now.'}]);
-        }
-    }, [language, getLanguageName, greetingMessage]);
+        setMessages([{ sender: 'bot', text: greetingMessage }]);
+    }, [language, greetingMessage]);
 
     useEffect(() => {
         // Only auto-speak if user has actively interacted (do not auto-speak greeting on initial load)
@@ -314,36 +233,6 @@ export const useChat = (greetingMessage: string) => {
         }
     }, [messages, language, speak, isMuted]);
 
-    const handleFunctionCall = useCallback(async (functionCalls: any[]) => {
-        let functionResponseParts: Part[] = [];
-
-        for (const call of functionCalls) {
-            const { name, args } = call;
-            let result: any;
-            try {
-                if (name === 'navigateTo') {
-                    const view = args.view as View;
-                    navigateTo(view);
-                    result = { success: true, message: `Navigating to ${view}.` };
-                } else if (name === 'getRecyclingRules') {
-                    const rules = await getRecyclingRules(args.plasticType, args.location, language);
-                    result = rules ? { success: true, data: rules } : { success: false, error: "Could not find rules." };
-                } else if (name === 'searchYouTube') {
-                    const searchResult = await searchYouTube(args.query);
-                    if (searchResult.success && searchResult.videos) {
-                        result = { success: true, videos: searchResult.videos };
-                    } else {
-                         result = { success: false, error: searchResult.error };
-                    }
-                }
-                functionResponseParts.push({ functionResponse: { name, response: result } });
-            } catch (error) {
-                 functionResponseParts.push({ functionResponse: { name, response: { success: false, error: (error as Error).message } } });
-            }
-        }
-        return functionResponseParts;
-    }, [navigateTo, language]);
-    
     const sendMessage = useCallback(async (messageText: string) => {
         if (!messageText.trim()) return;
 
@@ -354,30 +243,18 @@ export const useChat = (greetingMessage: string) => {
         setInput('');
 
         try {
-            if (!chatRef.current) throw new Error("Chat not initialized.");
-            
-            let response = await chatRef.current.sendMessage({ message: messageText });
-
-            while(response.functionCalls && response.functionCalls.length > 0) {
-                const functionResponseParts = await handleFunctionCall(response.functionCalls);
-                response = await chatRef.current.sendMessage({ message: functionResponseParts });
-            }
-            
-            const botText = response.text?.trim();
-            if (botText) {
-                const botMessage: Message = { sender: 'bot', text: botText };
-                setMessages(prev => [...prev, botMessage]);
-            }
-
+            const answer = await reply(messageText);
+            if (answer.view) navigateTo(answer.view);
+            setMessages(prev => [...prev, { sender: 'bot', text: answer.text }]);
         } catch (error) {
             console.error("Error sending message:", error);
             const errorMessage: Message = { sender: 'bot', text: 'Sorry, I encountered an error. Please try again.' };
             setMessages(prev => [...prev, errorMessage]);
-            addToast({type: 'error', title: 'Chat Error', message: 'Could not get a response from the AI.'});
+            addToast({type: 'error', title: 'Chat Error', message: 'Something went wrong. Please try again.'});
         } finally {
             setIsLoading(false);
         }
-    }, [addToast, handleFunctionCall]);
+    }, [addToast, navigateTo]);
     
     const toggleListening = useCallback(() => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
