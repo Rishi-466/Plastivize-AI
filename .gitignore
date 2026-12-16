@@ -32,3 +32,4 @@ __pycache__
 .archify/
 playwright-report
 test-results
+.cloudflare/
