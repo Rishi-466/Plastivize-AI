@@ -11,11 +11,14 @@ interface ProfileProps {
   onBack: () => void;
 }
 
+const fieldId = (label: string) => `field-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+
 // Kept outside the page component so the field keeps focus while typing.
 const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, type?: string, placeholder?: string}> = ({ label, value, onChange, type = 'text', placeholder }) => (
   <div>
-      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <label htmlFor={fieldId(label)} className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
       <input
+          id={fieldId(label)}
           type={type}
           value={value}
           onChange={onChange}
@@ -82,7 +85,7 @@ const Profile: React.FC<ProfileProps> = ({ onBack }) => {
     setIsChangingPassword(true);
     // Simulate API call
     setTimeout(() => {
-      addToast({ type: 'success', title: 'Password Changed', message: 'Your password has been successfully updated.' });
+      addToast({ type: 'info', title: 'Demo Sign-in', message: 'This app keeps no password, so there was nothing to change.' });
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
