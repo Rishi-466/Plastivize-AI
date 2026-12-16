@@ -23,7 +23,7 @@ const Marketplace: React.FC<MarketplaceProps> = ({ onBack }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h2 className="text-xl font-bold text-brand-text">Discover Products from Waste</h2>
-                    <p className="text-brand-text-light mt-1">Unlock these unique items created by the community using your Eco-Points.</p>
+                    <p className="text-brand-text-light mt-1">Unlock these example items using your Eco-Points. They are pictures, not products for sale.</p>
                 </div>
                 <div className="flex-shrink-0 flex items-center gap-2 bg-yellow-100 text-yellow-800 font-bold px-4 py-2 rounded-full text-lg">
                     <StarIcon className="w-6 h-6" />
