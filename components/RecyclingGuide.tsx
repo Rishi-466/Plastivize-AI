@@ -5,7 +5,7 @@ import ViewHeader from './common/ViewHeader';
 import Card from './common/Card';
 import Button from './common/Button';
 import Loader from './common/Loader';
-import { getRecyclingRules, getFunFact } from '../services/geminiService';
+import { getRecyclingRules, getFunFact } from '../services/content';
 import type { RecyclingRules } from '../types';
 import { RecycleIcon, CloseIcon, FunFactIcon, InstructionsIcon, NotesIcon } from './icons/FeatureIcons';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -40,9 +40,9 @@ const RulesDisplay: React.FC<{ rules: RecyclingRules, funFact: string | null }> 
                 {isRecyclable ? <RecycleIcon className="w-8 h-8 text-green-600 flex-shrink-0" /> : <CloseIcon className="w-8 h-8 text-red-600 flex-shrink-0" />}
                 <div>
                     <h3 className={`text-lg font-bold ${isRecyclable ? 'text-green-800' : 'text-red-800'}`}>
-                        {rules.plasticType} is {isRecyclable ? 'Recyclable' : 'Generally Not Recyclable'} in {rules.location}
+                        {rules.plasticType} is {isRecyclable ? 'Widely Recyclable' : 'Generally Not Recyclable'}
                     </h3>
-                    <p className={`text-sm ${isRecyclable ? 'text-green-700' : 'text-red-700'}`}>Based on local guidelines.</p>
+                    <p className={`text-sm ${isRecyclable ? 'text-green-700' : 'text-red-700'}`}>General guidance for {rules.location}. Local rules can differ.</p>
                 </div>
             </div>
 
@@ -120,7 +120,7 @@ const RecyclingGuide: React.FC<RecyclingGuideProps> = ({ onBack }) => {
         setRules(rulesResult);
         setFunFact(factResult);
     } else {
-        setError("Could not fetch recycling rules for this location. Please try again.");
+        setError("Could not get recycling rules. Please try again.");
     }
     setIsLoading(false);
   };
@@ -131,7 +131,7 @@ const RecyclingGuide: React.FC<RecyclingGuideProps> = ({ onBack }) => {
       <div className="max-w-2xl mx-auto space-y-6">
         <Card>
             <h2 className="text-lg font-bold text-brand-text mb-2 text-center">Find Local Recycling Rules</h2>
-            <p className="text-sm text-brand-text-light mb-4 text-center">Select a plastic type and enter your city or region to get specific recycling guidelines.</p>
+            <p className="text-sm text-brand-text-light mb-4 text-center">Select a plastic type and enter your city or region to get recycling guidelines.</p>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <label className="block text-sm font-medium text-brand-text-light mb-2">Plastic Type</label>
@@ -162,7 +162,7 @@ const RecyclingGuide: React.FC<RecyclingGuideProps> = ({ onBack }) => {
             </form>
         </Card>
         
-        {isLoading && <Loader message="Fetching local rules..." />}
+        {isLoading && <Loader message="Getting recycling rules..." />}
         {error && !isLoading && <p className="text-red-500 text-center font-medium p-4 bg-red-50 rounded-lg">{error}</p>}
         {rules && !isLoading && <div className="animate-view-fade-in"><RulesDisplay rules={rules} funFact={funFact} /></div>}
 
