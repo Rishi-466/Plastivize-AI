@@ -39,9 +39,9 @@ const Community: React.FC<CommunityProps> = ({ onBack }) => {
 
   const handleJoinChallenge = () => {
     addToast({
-        type: 'success',
-        title: 'Challenge Joined!',
-        message: 'Thanks for contributing to a greener planet!'
+        type: 'info',
+        title: 'Example challenge',
+        message: 'There is no real bottle drive yet, so nothing was sent.'
     })
   }
 
@@ -67,6 +67,7 @@ const Community: React.FC<CommunityProps> = ({ onBack }) => {
             <div className="space-y-2">
               {leaderboard.map((entry, i) => <LeaderboardItem key={entry.name + i} rank={i + 1} {...entry} />)}
             </div>
+            <p className="text-xs text-brand-text-light mt-3 text-center">The other players are examples. Only your points are real.</p>
           </Card>
         </div>
 
@@ -76,7 +77,7 @@ const Community: React.FC<CommunityProps> = ({ onBack }) => {
             <div className="text-center p-4 bg-brand-gray rounded-lg">
                 <p className="text-3xl mb-2">🏆</p>
                 <h3 className="font-bold text-brand-green-dark">City-Wide PET Bottle Drive</h3>
-                <p className="text-sm text-brand-text-light">Help us collect 10,000 PET bottles by the end of the month!</p>
+                <p className="text-sm text-brand-text-light">Example challenge with sample numbers: collect 10,000 PET bottles.</p>
                 <div className="w-full bg-gray-200 rounded-full h-2.5 mt-4">
                     <div className="bg-brand-green h-2.5 rounded-full" style={{width: '45%'}}></div>
                 </div>
@@ -87,7 +88,7 @@ const Community: React.FC<CommunityProps> = ({ onBack }) => {
           
           <Card>
             <h2 className="text-lg font-bold text-brand-text mb-4 text-center">{t('marketplace')}</h2>
-            <p className="text-center text-sm text-brand-text-light mb-4">Unlock community creations with your Eco-Points.</p>
+            <p className="text-center text-sm text-brand-text-light mb-4">Unlock these example creations with your Eco-Points.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {featuredMarketplaceItems.map(item => <MarketplaceItem key={item.id} item={item} />)}
             </div>
