@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { getReuseIdeas } from '../services/content';
-import { describe, scanPhoto, type ScanResult } from '../services/classifier';
+import { describe, scanPhoto, UnreadablePhotoError, type ScanResult } from '../services/classifier';
 import { recordScanFeedback } from '../services/feedback';
 import { RESIN_CODES, RESINS, resinLabel, type ResinCode } from '../data/resins';
 import type { PlasticClassification, ReuseIdea } from '../types';
@@ -33,6 +33,8 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The photo on screen now: an answer that arrives for an earlier one is dropped.
+  const currentFile = useRef<File | null>(null);
 
   const [selectedIdea, setSelectedIdea] = useState<ReuseIdea | null>(null);
   // The photo model's answer; when it is not sure, the person picks the type (saved as feedback on this device).
@@ -44,7 +46,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
   const [confirmed, setConfirmed] = useState(false);
 
   const { addToast } = useToast();
-  const { addScanResult } = useUserData();
+  const { addScanResult, correctScan } = useUserData();
   const { language } = useLanguage();
   const { t } = useTranslation();
 
@@ -57,10 +59,13 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
 
   useEffect(() => {
     if (isCameraOpen) {
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+      // mediaDevices does not exist on plain http pages; the camera can also be closed before it starts.
+      (async () => navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }))()
         .then(stream => {
           if (videoRef.current) {
             videoRef.current.srcObject = stream;
+          } else {
+            stream.getTracks().forEach(track => track.stop());
           }
         })
         .catch(err => {
@@ -75,7 +80,11 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
     return cleanupCamera;
   }, [isCameraOpen]);
   
+  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+  useEffect(() => () => { currentFile.current = null; }, []);
+
   const resetState = () => {
+      currentFile.current = null;
       setImageFile(null);
       setPreviewUrl(null);
       setClassification(null);
@@ -90,13 +99,19 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) {
-      setFileAndPreview(file);
+    event.target.value = ''; // so the same photo can be picked again
+    if (!file) return;
+    if (file.type && !file.type.startsWith('image/')) {
+      resetState();
+      setError('This is not a photo. Please choose an image, such as a JPG or PNG.');
+      return;
     }
+    setFileAndPreview(file);
   };
   
   const setFileAndPreview = (file: File) => {
     resetState();
+    currentFile.current = file;
     setImageFile(file);
     setPreviewUrl(URL.createObjectURL(file));
   };
@@ -134,11 +149,14 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
       result = await scanPhoto(imageFile);
     } catch (err) {
       console.error('Scan failed:', err);
-      setError("We couldn't read this photo. Please try another image.");
-      addToast({ type: 'error', title: 'Analysis Failed', message: 'Could not read the photo. Try a clearer image.' });
+      if (currentFile.current !== imageFile) return;
+      const badPhoto = err instanceof UnreadablePhotoError;
+      setError(badPhoto ? "We couldn't read this photo. Please try another image, such as a JPG or PNG." : 'The scanner could not start. The first scan needs an internet connection; please try again.');
+      addToast({ type: 'error', title: 'Analysis Failed', message: badPhoto ? 'Could not read the photo. Try another image.' : 'The scanner could not start.' });
       setIsLoading(false);
       return;
     }
+    if (currentFile.current !== imageFile) return;
     setScan(result);
     setIsLoading(false);
     if (result.sure) {
@@ -164,11 +182,13 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
     setConfirmed(true);
     if (scan) recordScanFeedback(scan, code).catch(err => console.error('Could not save feedback:', err));
     if (classification) {
-      setClassification(describe(code, classification.confidenceScore));
+      const corrected = describe(code, classification.confidenceScore);
+      setClassification(corrected);
+      correctScan(corrected.plasticType);
       setConfidenceLabel(code === scan?.code ? 'You confirmed this' : 'You chose this');
       setShowAllTypes(false);
       setReuseIdeas(await getReuseIdeas(code, language));
-      addToast({ type: 'success', title: 'Thanks!', message: 'Your answer helps the scanner get better.' });
+      addToast({ type: 'success', title: 'Thanks!', message: 'Your answer is saved on this device.' });
     } else {
       await showResult(code, 'You chose this', scan?.confidenceScore ?? 0);
     }
@@ -370,7 +390,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
                 <ChevronRightIcon />
               </div>
             </div>
-            <p className="text-sm text-brand-text-light mt-2">Help us collect 10,000 PET bottles. Every scan counts towards our goal!</p>
+            <p className="text-sm text-brand-text-light mt-2">Example challenge with sample numbers: collect 10,000 PET bottles.</p>
             <div className="mt-3">
                 <ProgressBar progress={45} />
                 <div className="flex justify-between text-xs text-brand-text-light mt-1">
@@ -384,7 +404,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
           <div ref={el => { if (el && !showAllTypes) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
           <Card className="animate-fade-in-up">
             <h3 className="text-md font-bold text-brand-text mb-1 text-center">We're not completely sure</h3>
-            <p className="text-sm text-brand-text-light mb-4 text-center">Which one is it? Look for the number inside the recycling triangle on the item. Your answer helps the scanner get better.</p>
+            <p className="text-sm text-brand-text-light mb-4 text-center">Which one is it? Look for the number inside the recycling triangle on the item. Your answer is saved on this device.</p>
             {renderTypePicker(showAllTypes ? RESIN_CODES : scan.candidates.slice(0, 2).map(c => c.code))}
           </Card>
           </div>
