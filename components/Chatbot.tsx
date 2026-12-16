@@ -8,6 +8,8 @@ import { useChat, Message } from '../hooks/useChat';
 import { MicrophoneIcon, SendIcon, SpeakerOnIcon, SpeakerOffIcon } from './icons/VoiceIcons';
 import { YouTubeVideo } from '../types';
 
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 const getSuggestionPrompts = (t: (key: string) => string) => [
     t('chatbot_suggestion_1'),
     t('chatbot_suggestion_2'),
@@ -95,14 +97,15 @@ const Chatbot: React.FC<ChatbotProps> = ({ onBack }) => {
     const processBotText = (text: string) => {
         const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
         const linkClass = 'text-brand-primary-dark font-bold underline hover:text-brand-primary';
-        const withLinks = text.replace(linkRegex, `<a href="$2" target="_blank" rel="noopener noreferrer" class="${linkClass}">$1</a>`);
+        // Escape first: replies can contain place names from the map service and must never become HTML.
+        const withLinks = escapeHtml(text).replace(linkRegex, `<a href="$2" target="_blank" rel="noopener noreferrer" class="${linkClass}">$1</a>`);
         return withLinks.replace(/\n/g, '<br />');
     };
 
     return (
         <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} chat-bubble group`}>
             <div className={`max-w-xs md:max-w-md lg:max-w-lg px-4 py-2 rounded-2xl relative ${isUser ? 'bg-brand-green text-white rounded-br-lg' : 'bg-gray-200 text-brand-text rounded-bl-lg'}`}>
-                <p className="text-sm break-words" dangerouslySetInnerHTML={{ __html: isUser ? message.text.replace(/\n/g, '<br />') : processBotText(message.text) }} />
+                <p className="text-sm break-words" dangerouslySetInnerHTML={{ __html: isUser ? escapeHtml(message.text).replace(/\n/g, '<br />') : processBotText(message.text) }} />
                 {!isUser && (
                     <div className="flex justify-end mt-1">
                         <button
