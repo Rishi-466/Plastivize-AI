@@ -23,6 +23,7 @@ const InputField: React.FC<{label: string, value: string, onChange: (e: React.Ch
         </div>
         <input
             type="number"
+            aria-label={label}
             min="0"
             value={value}
             onChange={onChange}
