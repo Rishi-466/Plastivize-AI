@@ -83,7 +83,7 @@ export function analyse(geo: GeoData, iso: string | null, locationName?: string)
   const management = percentages(FATES.map(([k, name]) => ({ name, value: region.fate2019[k] ?? 0 })));
   const years = Object.keys(region.trend).sort().slice(-5);
   const share = (n: string) => management.find(m => m.name === n)!.value;
-  const total2019 = region.fate2019.TOTAL ?? 0;
+  const total2019 = region.trend['2019'];
   const regionLabel = country ? `the ${region.name} region` : 'the world';
   const place = locationName || country?.name || 'Open ocean';
 
