@@ -1,11 +1,8 @@
 {
   "name": "PLASTIVIZE",
-  "description": "An AI-powered application to help users identify, recycle, and creatively reuse plastic waste. Features include plastic classification from images, a sustainability dashboard, a plastic footprint calculator, and an AI chatbot.",
+  "description": "Identify plastics from a photo, learn how to recycle and reuse them, earn Eco-Points, estimate your plastic footprint and explore plastic waste data on a 3D globe.",
   "requestFramePermissions": [
     "camera",
     "microphone"
-  ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }
