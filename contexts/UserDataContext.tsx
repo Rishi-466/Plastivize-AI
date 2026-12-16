@@ -2,6 +2,7 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 import type { UserData, Achievement, UserStats, PlasticClassification, ScanHistoryItem, ActivityLogItem } from '../types';
 import { marketplaceItems } from '../components/data/marketplaceItems';
+import { co2SavedPerItemKg, toResinCode } from '../data/resins';
 
 export const ALL_ACHIEVEMENTS: Achievement[] = [
     { id: 'scan1', name: 'First Scan', description: 'Scan your first item.', icon: '🌱', threshold: 1 },
@@ -100,7 +101,9 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
 
     const addScanResult = (classification: PlasticClassification): number => {
         const pointsEarned = 10;
-        const co2SavedPerItem = 0.6; // kg
+        // Estimate: a typical item of this plastic recycled instead of landfilled (published item weight x US EPA WARM
+        // factor, see data/resins.ts). 0 for plastics WARM has no recycling figure for.
+        const co2SavedPerItem = co2SavedPerItemKg(toResinCode(classification.plasticType) ?? 'Other');
 
         const newScan: ScanHistoryItem = {
             date: new Date().toISOString(),
