@@ -1,0 +1,62 @@
+{
+ "photos": 2227,
+ "near_duplicate_pairs": 48,
+ "groups": 2188,
+ "cross_class_near_duplicates": [
+  [
+   "PET/images/PET010.jpg",
+   "HDPE/images/HDPE244.jpg"
+  ],
+  [
+   "PET/images/PET073.jpg",
+   "LDPE/images/LDPE280.jpg"
+  ],
+  [
+   "PET/images/PET088.jpg",
+   "PP/images/PP224.jpg"
+  ],
+  [
+   "HDPE/images/HDPE003.jpg",
+   "PP/images/PP207.jpg"
+  ],
+  [
+   "HDPE/images/HDPE100.jpg",
+   "PP/images/PP126.jpg"
+  ],
+  [
+   "HDPE/images/HDPE253.jpg",
+   "PP/images/PP128.jpg"
+  ],
+  [
+   "PP/images/PP139.jpg",
+   "PS/images/PS427.jpg"
+  ]
+ ],
+ "hamming_threshold": 6,
+ "counts": {
+  "train": {
+   "PET": 349,
+   "HDPE": 224,
+   "PVC": 118,
+   "LDPE": 308,
+   "PP": 229,
+   "PS": 328
+  },
+  "val": {
+   "PET": 75,
+   "HDPE": 48,
+   "PVC": 25,
+   "LDPE": 66,
+   "PP": 49,
+   "PS": 72
+  },
+  "test": {
+   "PET": 75,
+   "HDPE": 49,
+   "PVC": 25,
+   "LDPE": 66,
+   "PP": 49,
+   "PS": 72
+  }
+ }
+}
