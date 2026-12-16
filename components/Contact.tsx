@@ -9,13 +9,39 @@ interface ContactProps {
   onBack: () => void;
 }
 
+// Kept outside the page component so the field keeps focus while typing.
+const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, type?: string, placeholder?: string}> = ({ label, value, onChange, type = 'text', placeholder }) => (
+  <div>
+      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <input
+          type={type}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className="w-full px-4 py-2 bg-brand-gray text-brand-text placeholder-gray-400 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
+      />
+  </div>
+);
+
+const TextareaField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void, placeholder?: string}> = ({ label, value, onChange, placeholder }) => (
+  <div>
+      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <textarea
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          rows={5}
+          className="w-full px-4 py-2 bg-brand-gray text-brand-text placeholder-gray-400 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
+      />
+  </div>
+);
+
 const Contact: React.FC<ContactProps> = ({ onBack }) => {
   const { addToast } = useToast();
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -23,42 +49,12 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
       addToast({ type: 'error', title: 'Missing Fields', message: 'Please fill out all fields to send your message.' });
       return;
     }
-    setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      addToast({ type: 'success', title: 'Message Sent!', message: 'Thanks for reaching out. We will get back to you soon.' });
-      setName('');
-      setEmail('');
-      setMessage('');
-      setIsLoading(false);
-    }, 1000);
+    // No server: hand the message to the person's own email app.
+    const subject = encodeURIComponent(`Message from ${name.trim()}`);
+    const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}\n${email.trim()}`);
+    window.location.href = `mailto:support@plastivize.app?subject=${subject}&body=${body}`;
+    addToast({ type: 'success', title: 'Almost there!', message: 'Press send in your email app to send your message.' });
   };
-
-  const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, type?: string, placeholder?: string}> = ({ label, value, onChange, type = 'text', placeholder }) => (
-    <div>
-        <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
-        <input
-            type={type}
-            value={value}
-            onChange={onChange}
-            placeholder={placeholder}
-            className="w-full px-4 py-2 bg-brand-gray text-brand-text placeholder-gray-400 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
-        />
-    </div>
-  );
-  
-  const TextareaField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void, placeholder?: string}> = ({ label, value, onChange, placeholder }) => (
-    <div>
-        <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
-        <textarea
-            value={value}
-            onChange={onChange}
-            placeholder={placeholder}
-            rows={5}
-            className="w-full px-4 py-2 bg-brand-gray text-brand-text placeholder-gray-400 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
-        />
-    </div>
-  );
 
   return (
     <div>
@@ -88,7 +84,7 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Let us know how we can help..."
                 />
-                <Button type="submit" isLoading={isLoading}>
+                <Button type="submit">
                     Send Message
                 </Button>
               </form>
@@ -112,7 +108,7 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
                     </div>
                      <div>
                         <p className="font-semibold text-brand-text">How are Eco-Points calculated?</p>
-                        <p className="text-brand-text-light">You earn a set amount of points for each successful scan, with bonuses for rare plastics or participating in community challenges.</p>
+                        <p className="text-brand-text-light">You earn 10 points for each scan.</p>
                     </div>
                 </div>
             </Card>
