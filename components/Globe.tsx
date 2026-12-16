@@ -182,6 +182,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search a location..."
+              aria-label="Search a location"
               className="w-full pl-4 pr-12 py-3 bg-white/80 backdrop-blur-md border border-slate-300/50 rounded-full shadow-lg placeholder-slate-500 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-green"
               disabled={isSearching}
             />
@@ -205,7 +206,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <h2 className="text-xl font-bold text-slate-800 truncate pr-2">
                     {analysisResult?.locationName || 'Analysis'}
                 </h2>
-                <button onClick={closePanel} className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
+                <button onClick={closePanel} aria-label="Close panel" className="p-2 rounded-full hover:bg-slate-200 flex-shrink-0">
                     <CloseIcon className="w-6 h-6 text-slate-600" />
                 </button>
             </div>
