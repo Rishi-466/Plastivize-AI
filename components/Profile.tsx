@@ -11,6 +11,20 @@ interface ProfileProps {
   onBack: () => void;
 }
 
+// Kept outside the page component so the field keeps focus while typing.
+const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, type?: string, placeholder?: string}> = ({ label, value, onChange, type = 'text', placeholder }) => (
+  <div>
+      <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
+      <input
+          type={type}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className="w-full px-4 py-2 bg-brand-gray text-brand-text placeholder-gray-400 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
+      />
+  </div>
+);
+
 const Profile: React.FC<ProfileProps> = ({ onBack }) => {
   const { userData, updateUsername } = useUserData();
   const { addToast } = useToast();
@@ -75,19 +89,6 @@ const Profile: React.FC<ProfileProps> = ({ onBack }) => {
       setIsChangingPassword(false);
     }, 1000);
   };
-
-  const InputField: React.FC<{label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, type?: string, placeholder?: string}> = ({ label, value, onChange, type = 'text', placeholder }) => (
-    <div>
-        <label className="block text-sm font-medium text-brand-text-light mb-1">{label}</label>
-        <input
-            type={type}
-            value={value}
-            onChange={onChange}
-            placeholder={placeholder}
-            className="w-full px-4 py-2 bg-brand-gray text-brand-text placeholder-gray-400 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-green"
-        />
-    </div>
-  );
 
   return (
     <div>
