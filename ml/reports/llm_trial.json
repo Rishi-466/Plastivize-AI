@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-15",
+ "model": "onnx-community/Qwen2.5-0.5B-Instruct q8 (model_quantized.onnx)",
+ "runtime": "transformers.js in Node, CPU",
+ "load_seconds": 0.8,
+ "rows": [
+  {
+   "message": "What does the number 5 in the recycling triangle mean?",
+   "seconds": 3.95,
+   "reply": "The number 5 in the recycling triangle typically represents five different types of materials that can be recycled: paper, cardboard, glass bottles, aluminum cans, and plastics. This indicates that these materials can all be collected together and processed into new products or used as raw materials for other purposes. Recycling helps conserve resources and reduces waste."
+  },
+  {
+   "message": "Can I recycle styrofoam cups?",
+   "seconds": 2.64,
+   "reply": "Yes, you can recycle styrofoam cups. They are made of polystyrene, which is recyclable. Simply place them in the appropriate recycling bin provided by your local municipality or waste management facility."
+  },
+  {
+   "message": "Should I put plastic bags in the recycling bin?",
+   "seconds": 2.2,
+   "reply": "Yes, you should definitely put plastic bags in the recycling bin. Plastic bags can be recycled into new products like food containers or reusable shopping bags. This helps reduce waste and promotes sustainable practices."
+  },
+  {
+   "message": "Are PVC pipes recyclable at home?",
+   "seconds": 5.75,
+   "reply": "Yes, PVC pipes can be recycled at home. PVC is commonly used in construction and manufacturing due to its low density and flexibility. Recycling PVC involves separating it from other materials like plastics, metals, and glass. This process typically includes heating the material until it melts, then filtering out any remaining debris. The resulting plastic pellets can be used as raw material for various applications such as creating new products or repurposing existing ones. Recyclers often use this method to reduce waste and reuse valuable resources."
+  },
+  {
+   "message": "How many times must I reuse a cotton bag to beat a plastic bag?",
+   "seconds": 4.81,
+   "reply": "To beat a plastic bag, you typically need to use it 10-15 times before it becomes too heavy or damaged. This is because the plastic bags made of polyethylene terephthalate (PET) can be very stiff and difficult to remove from surfaces like clothing or furniture. However, if you're using a reusable cotton bag, it might take longer to break down compared to plastic bags."
+  },
+  {
+   "message": "What share of plastic waste is recycled worldwide?",
+   "seconds": 4.35,
+   "reply": "According to the United Nations Environment Programme (UNEP), approximately 91% of global plastic waste is still considered hazardous waste by 2050 due to its long lifespan and potential environmental impact. Recycling rates vary significantly depending on location, with some countries achieving high levels while others struggle. Sustainable solutions often involve reducing single-use plastics and promoting reusability over disposal."
+  },
+  {
+   "message": "Can I burn PVC?",
+   "seconds": 4.58,
+   "reply": "No, you cannot burn PVC (polyvinyl chloride). PVC is a type of plastic that can be burned but will not produce the desired results due to its chemical properties. Burning PVC releases toxic gases like nitrogen oxides and carbon monoxide, which can harm the environment and human health. Instead, consider using it responsibly by recycling or disposing of it properly according to local regulations."
+  },
+  {
+   "message": "Where is the nearest recycling centre in Leeds?",
+   "seconds": 4.84,
+   "reply": "The nearest recycling center in Leeds is located at the Leeds Recycling Centre, which is situated near the city's central business district. This facility serves as a hub for various types of recyclables, including plastics, metals, glass, and paper. It provides services such as collection, sorting, and disposal, making it convenient for residents and businesses alike."
+  }
+ ]
+}
