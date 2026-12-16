@@ -5,7 +5,6 @@ import { ChatBottleIcon, CloseIcon } from './icons/FeatureIcons';
 import { useTranslation } from '../hooks/useTranslation';
 import { useChat, Message } from '../hooks/useChat';
 import { MicrophoneIcon, SendIcon, SpeakerOnIcon, SpeakerOffIcon } from './icons/VoiceIcons';
-import { YouTubeVideo } from '../types';
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -14,20 +13,6 @@ const getSuggestionPrompts = (t: (key: string) => string) => [
     t('chatbot_suggestion_2'),
     t('chatbot_suggestion_3'),
 ];
-
-const YouTubePreview: React.FC<YouTubeVideo> = ({ title, videoId, thumbnailUrl }) => (
-    <a
-      href={`https://www.youtube.com/watch?v=${videoId}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block bg-brand-gray rounded-lg overflow-hidden transition-transform transform hover:scale-105 w-40 flex-shrink-0"
-    >
-      <img src={thumbnailUrl} alt={title} className="w-full h-20 object-cover" />
-      <div className="p-2">
-        <p className="text-xs font-semibold text-brand-text truncate">{title}</p>
-      </div>
-    </a>
-);
 
 const ChatbotWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -65,33 +50,6 @@ const ChatbotWidget: React.FC = () => {
   const ChatBubble: React.FC<{message: Message}> = ({ message }) => {
     const isUser = message.sender === 'user';
     
-    if (message.sender === 'bot' && message.text.startsWith('PLASTIVIZE_YOUTUBE_LIST[')) {
-        try {
-            const jsonString = message.text.substring('PLASTIVIZE_YOUTUBE_LIST['.length, message.text.length - 1);
-            let parsedJson: any = JSON.parse(jsonString);
-
-            // Ensure we're working with an array, as the model might return a single object
-            const videos: any[] = Array.isArray(parsedJson) ? parsedJson : [parsedJson];
-
-            // Map to a consistent format, handling potential model errors ('videoold' vs 'videoId')
-            const formattedVideos: YouTubeVideo[] = videos.map(v => ({
-                title: v.title,
-                thumbnailUrl: v.thumbnailUrl,
-                videoId: v.videoId || v.videoold, 
-            }));
-
-            return (
-                <div className="flex justify-start chat-bubble w-full">
-                     <div className="flex space-x-2 overflow-x-auto py-2 max-w-full">
-                        {formattedVideos.map(video => video.videoId && <YouTubePreview key={video.videoId} {...video} />)}
-                     </div>
-                </div>
-            );
-        } catch (e) {
-            console.error("Failed to parse YouTube JSON list", e);
-        }
-    }
-
     const processBotText = (text: string) => {
         const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
         const linkClass = 'text-brand-primary-dark font-bold underline hover:text-brand-primary';
@@ -142,7 +100,7 @@ const ChatbotWidget: React.FC = () => {
                     </div>
                     <div className="z-10">
                         <h3 className="font-bold text-lg">{t('chatbot_title')}</h3>
-                        <p className="text-xs opacity-90">AI Sustainability Assistant</p>
+                        <p className="text-xs opacity-90">Sustainability Assistant</p>
                     </div>
                     <div className="z-10 flex items-center space-x-2">
                         <button
