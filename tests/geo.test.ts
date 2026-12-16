@@ -41,6 +41,15 @@ describe('globe data', () => {
     expect(r.wasteManagement.find(m => m.name === 'Recycled')!.value).toBe(9);
   });
 
+  it('puts countries in the right region and gives that region\'s total', () => {
+    const text = (iso: string) => analyse(geo, iso).summary;
+    expect(text('IDN')).toMatch(/Other Asia region.*about 25 million tonnes/);
+    expect(text('AUS')).toMatch(/Australia and New Zealand region.*about 1\.9 million tonnes/);
+    expect(text('BRA')).toMatch(/Latin America region.*about 19 million tonnes/);
+    for (const iso of Object.keys(geo.countries)) expect(text(iso)).not.toMatch(/about 0\.0 /);
+    expect(analyse(geo, null).summary).toMatch(/about 353 million tonnes/);
+  });
+
   it('a country without per-person data says so and uses the region', () => {
     const iso = Object.keys(geo.countries).find(k => geo.countries[k].percap === undefined && geo.countries[k].mis === undefined && outlines.some(o => o.iso === k))!;
     const r = analyse(geo, iso);
