@@ -104,7 +104,7 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
                 <div className="space-y-3 text-sm">
                     <div>
                         <p className="font-semibold text-brand-text">How accurate is the plastic scanner?</p>
-                        <p className="text-brand-text-light">Our AI is trained on thousands of images and is highly accurate, but results can vary based on image quality and lighting.</p>
+                        <p className="text-brand-text-light">Treat it as a good first guess. It does best with clear photos of everyday packaging, can be wrong with unusual items, and asks you when it isn't sure. The number inside the recycling triangle on the item is always the best guide.</p>
                     </div>
                      <div>
                         <p className="font-semibold text-brand-text">How are Eco-Points calculated?</p>
