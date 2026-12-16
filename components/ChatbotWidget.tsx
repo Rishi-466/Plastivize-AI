@@ -145,6 +145,7 @@ const ChatbotWidget: React.FC = () => {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder={isListening ? "Listening..." : t('chatbot_placeholder')}
+                        aria-label={t('chatbot_placeholder')}
                         className="flex-grow px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-green-light text-sm"
                         disabled={isLoading || isListening}
                         />
@@ -157,7 +158,7 @@ const ChatbotWidget: React.FC = () => {
                         >
                             <MicrophoneIcon className="h-5 w-5"/>
                         </button>
-                        <button type="submit" disabled={isLoading || !input.trim()} className="bg-brand-green text-white w-9 h-9 flex-shrink-0 rounded-full hover:bg-brand-green-dark disabled:bg-gray-400 transition-colors flex items-center justify-center">
+                        <button type="submit" aria-label="Send" disabled={isLoading || !input.trim()} className="bg-brand-green text-white w-9 h-9 flex-shrink-0 rounded-full hover:bg-brand-green-dark disabled:bg-gray-400 transition-colors flex items-center justify-center">
                           <SendIcon className="h-5 w-5" />
                         </button>
                     </form>
