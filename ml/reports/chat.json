@@ -1,0 +1,739 @@
+{
+ "date": "2026-12-15",
+ "questions": {
+  "dev": 64,
+  "test": 32,
+  "off_topic_dev": 16,
+  "off_topic_test": 10
+ },
+ "chosen": {
+  "method": "minilm",
+  "threshold": 0.425,
+  "dev_utility": 2,
+  "tfidf_best": {
+   "t": 0.625,
+   "util": 1.7810000000000001
+  }
+ },
+ "dev": {
+  "tfidf": [
+   {
+    "threshold": 0.05,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.075,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.1,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.125,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.15,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.175,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.2,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.225,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.25,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.275,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.3,
+    "top1": 0.938,
+    "top3": 1,
+    "turned_away": 0.016,
+    "off_topic_turned_away": "2/16",
+    "off_ok": 0.125
+   },
+   {
+    "threshold": 0.325,
+    "top1": 0.938,
+    "top3": 1,
+    "turned_away": 0.016,
+    "off_topic_turned_away": "2/16",
+    "off_ok": 0.125
+   },
+   {
+    "threshold": 0.35,
+    "top1": 0.922,
+    "top3": 1,
+    "turned_away": 0.031,
+    "off_topic_turned_away": "3/16",
+    "off_ok": 0.1875
+   },
+   {
+    "threshold": 0.375,
+    "top1": 0.906,
+    "top3": 1,
+    "turned_away": 0.047,
+    "off_topic_turned_away": "3/16",
+    "off_ok": 0.1875
+   },
+   {
+    "threshold": 0.4,
+    "top1": 0.906,
+    "top3": 1,
+    "turned_away": 0.047,
+    "off_topic_turned_away": "3/16",
+    "off_ok": 0.1875
+   },
+   {
+    "threshold": 0.425,
+    "top1": 0.906,
+    "top3": 1,
+    "turned_away": 0.063,
+    "off_topic_turned_away": "4/16",
+    "off_ok": 0.25
+   },
+   {
+    "threshold": 0.45,
+    "top1": 0.906,
+    "top3": 1,
+    "turned_away": 0.063,
+    "off_topic_turned_away": "4/16",
+    "off_ok": 0.25
+   },
+   {
+    "threshold": 0.475,
+    "top1": 0.891,
+    "top3": 1,
+    "turned_away": 0.078,
+    "off_topic_turned_away": "5/16",
+    "off_ok": 0.3125
+   },
+   {
+    "threshold": 0.5,
+    "top1": 0.891,
+    "top3": 1,
+    "turned_away": 0.078,
+    "off_topic_turned_away": "8/16",
+    "off_ok": 0.5
+   },
+   {
+    "threshold": 0.525,
+    "top1": 0.875,
+    "top3": 1,
+    "turned_away": 0.109,
+    "off_topic_turned_away": "9/16",
+    "off_ok": 0.5625
+   },
+   {
+    "threshold": 0.55,
+    "top1": 0.844,
+    "top3": 1,
+    "turned_away": 0.141,
+    "off_topic_turned_away": "10/16",
+    "off_ok": 0.625
+   },
+   {
+    "threshold": 0.575,
+    "top1": 0.828,
+    "top3": 1,
+    "turned_away": 0.172,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.6,
+    "top1": 0.797,
+    "top3": 1,
+    "turned_away": 0.203,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.625,
+    "top1": 0.781,
+    "top3": 1,
+    "turned_away": 0.219,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.65,
+    "top1": 0.766,
+    "top3": 1,
+    "turned_away": 0.234,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.675,
+    "top1": 0.734,
+    "top3": 1,
+    "turned_away": 0.266,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.7,
+    "top1": 0.734,
+    "top3": 1,
+    "turned_away": 0.266,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.725,
+    "top1": 0.703,
+    "top3": 1,
+    "turned_away": 0.297,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.75,
+    "top1": 0.672,
+    "top3": 1,
+    "turned_away": 0.328,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.775,
+    "top1": 0.641,
+    "top3": 1,
+    "turned_away": 0.359,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   }
+  ],
+  "minilm": [
+   {
+    "threshold": 0.05,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "0/16",
+    "off_ok": 0
+   },
+   {
+    "threshold": 0.075,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "0/16",
+    "off_ok": 0
+   },
+   {
+    "threshold": 0.1,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "0/16",
+    "off_ok": 0
+   },
+   {
+    "threshold": 0.125,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
+   },
+   {
+    "threshold": 0.15,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "3/16",
+    "off_ok": 0.1875
+   },
+   {
+    "threshold": 0.175,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "4/16",
+    "off_ok": 0.25
+   },
+   {
+    "threshold": 0.2,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "8/16",
+    "off_ok": 0.5
+   },
+   {
+    "threshold": 0.225,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "9/16",
+    "off_ok": 0.5625
+   },
+   {
+    "threshold": 0.25,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "11/16",
+    "off_ok": 0.6875
+   },
+   {
+    "threshold": 0.275,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.3,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.325,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.35,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.375,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
+   },
+   {
+    "threshold": 0.4,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "14/16",
+    "off_ok": 0.875
+   },
+   {
+    "threshold": 0.425,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.45,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.475,
+    "top1": 1,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.5,
+    "top1": 0.984,
+    "top3": 1,
+    "turned_away": 0.016,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.525,
+    "top1": 0.984,
+    "top3": 1,
+    "turned_away": 0.016,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.55,
+    "top1": 0.969,
+    "top3": 1,
+    "turned_away": 0.031,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.575,
+    "top1": 0.969,
+    "top3": 1,
+    "turned_away": 0.031,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.6,
+    "top1": 0.969,
+    "top3": 1,
+    "turned_away": 0.031,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.625,
+    "top1": 0.969,
+    "top3": 1,
+    "turned_away": 0.031,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.65,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0.047,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.675,
+    "top1": 0.953,
+    "top3": 1,
+    "turned_away": 0.047,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.7,
+    "top1": 0.922,
+    "top3": 1,
+    "turned_away": 0.078,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.725,
+    "top1": 0.922,
+    "top3": 1,
+    "turned_away": 0.078,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.75,
+    "top1": 0.906,
+    "top3": 1,
+    "turned_away": 0.094,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   },
+   {
+    "threshold": 0.775,
+    "top1": 0.859,
+    "top3": 1,
+    "turned_away": 0.141,
+    "off_topic_turned_away": "16/16",
+    "off_ok": 1
+   }
+  ]
+ },
+ "test": {
+  "threshold": 0.425,
+  "top1": 0.688,
+  "top3": 0.875,
+  "turned_away": 0,
+  "off_topic_turned_away": "8/10",
+  "off_ok": 0.8
+ },
+ "test_misses": [
+  {
+   "q": "is the plastic around my mineral water okay for the recycling bin",
+   "expected": "pet",
+   "got": "clean",
+   "score": 0.616
+  },
+  {
+   "q": "washing-up liquid bottle, can I put it in recycling",
+   "expected": "hdpe",
+   "got": "clean",
+   "score": 0.775
+  },
+  {
+   "q": "we are redoing the bathroom and have old plastic pipes to get rid of",
+   "expected": "pvc",
+   "got": "reuse-tubs",
+   "score": 0.557
+  },
+  {
+   "q": "my sunglasses case says 7, can it go in the bin for recycling",
+   "expected": "other",
+   "got": "bagging",
+   "score": 0.588
+  },
+  {
+   "q": "does a bit of leftover sauce in a tub matter when recycling",
+   "expected": "clean",
+   "got": "pp",
+   "score": 0.56
+  },
+  {
+   "q": "do plant-based compostable cups break down in the garden",
+   "expected": "compostable",
+   "got": "pizza-coffee",
+   "score": 0.624
+  },
+  {
+   "q": "are there little bits of plastic in our food",
+   "expected": "microplastics",
+   "got": "enzymes",
+   "score": 0.682
+  },
+  {
+   "q": "is it legal to sell plastic straws in Delhi",
+   "expected": "india-ban",
+   "got": "eu-ban",
+   "score": 0.687
+  },
+  {
+   "q": "what do I get for scanning things",
+   "expected": "points",
+   "got": "scanner",
+   "score": 0.728
+  },
+  {
+   "q": "how did you get the kg number for my weekly plastic",
+   "expected": "calculator",
+   "got": "codes",
+   "score": 0.553
+  }
+ ],
+ "routing": {
+  "correct": "20/20",
+  "rows": [
+   {
+    "q": "hello",
+    "expected": "greeting",
+    "got": "greeting",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "thanks!",
+    "expected": "thanks",
+    "got": "thanks",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "bye",
+    "expected": "bye",
+    "got": "bye",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "take me to the scanner",
+    "expected": "navigate",
+    "got": "navigate",
+    "want": "scanner",
+    "detail": "scanner",
+    "ok": true
+   },
+   {
+    "q": "open the dashboard",
+    "expected": "navigate",
+    "got": "navigate",
+    "want": "dashboard",
+    "detail": "dashboard",
+    "ok": true
+   },
+   {
+    "q": "show me the globe",
+    "expected": "navigate",
+    "got": "navigate",
+    "want": "globe",
+    "detail": "globe",
+    "ok": true
+   },
+   {
+    "q": "go to the marketplace",
+    "expected": "navigate",
+    "got": "navigate",
+    "want": "marketplace",
+    "detail": "marketplace",
+    "ok": true
+   },
+   {
+    "q": "Can you open the footprint calculator",
+    "expected": "navigate",
+    "got": "navigate",
+    "want": "calculator",
+    "detail": "calculator",
+    "ok": true
+   },
+   {
+    "q": "go to my profile",
+    "expected": "navigate",
+    "got": "navigate",
+    "want": "profile",
+    "detail": "profile",
+    "ok": true
+   },
+   {
+    "q": "Give me a fun fact about plastic.",
+    "expected": "fact",
+    "got": "fact",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "tell me an interesting fact",
+    "expected": "fact",
+    "got": "fact",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "Can I recycle PET in London, UK?",
+    "expected": "rules",
+    "got": "rules",
+    "want": "PET@London, UK",
+    "detail": "PET@London, UK",
+    "ok": true
+   },
+   {
+    "q": "how do I recycle PP in Mumbai",
+    "expected": "rules",
+    "got": "rules",
+    "want": "PP@Mumbai",
+    "detail": "PP@Mumbai",
+    "ok": true
+   },
+   {
+    "q": "is styrofoam recyclable in Berlin",
+    "expected": "rules",
+    "got": "rules",
+    "want": "PS@Berlin",
+    "detail": "PS@Berlin",
+    "ok": true
+   },
+   {
+    "q": "DIY video for a plastic bottle",
+    "expected": "diy",
+    "got": "diy",
+    "want": "PET",
+    "detail": "PET",
+    "ok": true
+   },
+   {
+    "q": "how do I reuse a milk jug",
+    "expected": "diy",
+    "got": "diy",
+    "want": "HDPE",
+    "detail": "HDPE",
+    "ok": true
+   },
+   {
+    "q": "craft ideas with yogurt tubs",
+    "expected": "diy",
+    "got": "diy",
+    "want": "PP",
+    "detail": "PP",
+    "ok": true
+   },
+   {
+    "q": "How do I recycle PET bottles?",
+    "expected": "notes",
+    "got": "notes",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "What are microplastics?",
+    "expected": "notes",
+    "got": "notes",
+    "want": null,
+    "detail": null,
+    "ok": true
+   },
+   {
+    "q": "is the globe data live",
+    "expected": "notes",
+    "got": "notes",
+    "want": null,
+    "detail": null,
+    "ok": true
+   }
+  ]
+ }
+}
