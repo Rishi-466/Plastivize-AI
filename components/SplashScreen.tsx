@@ -84,7 +84,7 @@ const SplashScreen: React.FC = () => {
 
       <div className="absolute bottom-10 animate-logo-final">
         <Logo className="h-14 w-auto mx-auto" />
-        <p className="text-brand-text-light mt-2">Your AI Guide to a Greener Planet</p>
+        <p className="text-brand-text-light mt-2">Your Guide to a Greener Planet</p>
       </div>
     </div>
   );
