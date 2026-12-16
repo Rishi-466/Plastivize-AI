@@ -88,7 +88,7 @@ const DIYTutorialModal: React.FC<DIYTutorialModalProps> = ({ idea, plasticType, 
                             <p className="text-sm text-brand-text-light">A DIY guide for {plasticType}</p>
                         </div>
                     </div>
-                    <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-200">
+                    <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-gray-200">
                         <CloseIcon className="w-6 h-6 text-gray-600" />
                     </button>
                 </div>
