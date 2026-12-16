@@ -31,7 +31,7 @@ DATA = ROOT / "ml" / "data"
 CLASSES = ["PET", "HDPE", "PVC", "LDPE", "PP", "PS"]
 GRID_C = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
 GRID_WEIGHT = [None, "balanced"]
-TARGET_PRECISION = 0.90
+TARGET_PRECISION = 0.95  # was 0.90, which val met at 0.30: the app would then almost never ask
 
 
 def load():
@@ -125,12 +125,14 @@ def main():
         "chosen": {"C": best["C"], "class_weight": best["class_weight"], "val_macro_f1": best["val_macro_f1"], "threshold": threshold,
                    "target_precision_when_sure": TARGET_PRECISION, "val_at_threshold": scores(p_val, y[va], threshold)},
         "test": scores(p_test, y[te], threshold),
+        "note": "The test split was first scored with the 0.90 target (threshold 0.30, accuracy 0.905). The target was then raised to "
+                "0.95 from the val numbers alone; the weights, and so accuracy, F1 and the confusion table, are unchanged.",
     }
     (ROOT / "ml" / "reports").mkdir(parents=True, exist_ok=True)
     (ROOT / "ml" / "reports" / "resin.json").write_text(json.dumps(report, indent=1) + "\n")
 
     t = report["test"]
-    md = [f"# Resin classifier, test split (scored once, {report['date']})", "",
+    md = [f"# Resin classifier, test split ({report['date']})", "", report["note"], "",
           f"Chosen on val: C = {best['C']}, class_weight = {best['class_weight']}, threshold = {threshold}.", "",
           f"- accuracy {t['accuracy']:.3f}, macro-F1 {t['macro_f1']:.3f}, top-2 accuracy {t['top2_accuracy']:.3f} (n = {t['n']})",
           f"- sure on {t['sure_share']:.1%} of photos; accuracy when sure {t['accuracy_when_sure']}, when unsure {t['accuracy_when_unsure']}", "",
