@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   server: {
     port: 3000,
-    host: '0.0.0.0',
+    host: '127.0.0.1', // this computer only; use `bun run dev --host` to open it on a phone
   },
   plugins: [
     react(),
