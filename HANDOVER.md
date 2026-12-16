@@ -30,7 +30,7 @@ The functions are in `services/content.ts`, `classifier.ts`, `footprint.ts`, `ge
 - [x] `AIza` and `generativelanguage` do not appear in `dist/`.
 - [x] Every screen opened at 1440 and 390 px; a scan and the globe tried offline.
 - [ ] Try it on a real phone, with the camera and the microphone. Neither was tested.
-- [ ] Replace the placeholder email, phone and address on the contact page.
+- [ ] Replace the placeholder email, phone and address on the contact page. The page now says they are placeholders.
 - [ ] The scanner was right on only 12 of 24 unrelated photos. Photos from more sources, mainly bags and tubs, would help most.
 
 ## Deploying
