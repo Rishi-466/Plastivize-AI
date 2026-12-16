@@ -35,6 +35,6 @@ The functions are in `services/content.ts`, `classifier.ts`, `footprint.ts`, `ge
 
 ## Deploying
 
-The live site `plastivize.nikshith.cv` is on Netlify, team "nikshithnooka", whose free credits ran out for the cycle ending 19 December 2026; publishing resumes on 20 December (each publish costs 15 of the 300 monthly credits). Alternatively move it to Cloudflare like the main portfolio site. Its DNS record is in Cloudflare as a DNS-only CNAME to `nikshith-plastivize.netlify.app`.
+The live site `plastivize.nikshith.cv` has been on Cloudflare since 16 December 2026. Publish with `bun run deploy`; see `cloudflare/README.md`. The old Netlify copy at `nikshith-plastivize.netlify.app` still contains the exposed YouTube key, so delete that site.
 
 The package manager is Bun (`bun.lock`): use `bun install` / `bun remove` so the lockfile stays in sync.
