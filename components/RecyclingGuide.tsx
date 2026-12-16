@@ -147,8 +147,9 @@ const RecyclingGuide: React.FC<RecyclingGuideProps> = ({ onBack }) => {
                     </div>
                 </div>
                  <div>
-                    <label className="block text-sm font-medium text-brand-text-light mb-1">Your Location (City, Country)</label>
+                    <label htmlFor="guide-location" className="block text-sm font-medium text-brand-text-light mb-1">Your Location (City, Country)</label>
                     <input
+                        id="guide-location"
                         type="text"
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
