@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ViewHeader from './common/ViewHeader';
 import Card from './common/Card';
-import { getSustainableAlternatives } from '../services/geminiService';
+import { getSustainableAlternatives } from '../services/content';
 import type { MaterialDatabaseItem } from '../types';
 import { RecycleIcon, CarbonIcon, LeafIcon, LightbulbIcon, SourceIcon, ProductionIcon, UseIcon, EndOfLifeIcon } from './icons/FeatureIcons';
 import SkeletonLoader from './common/SkeletonLoader';
@@ -156,7 +156,7 @@ const MaterialDatabase: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 if (fetchedAlternatives && fetchedAlternatives.length > 0) {
                     setAlternatives(fetchedAlternatives);
                 } else {
-                    setError(`Could not find alternatives for ${selectedPlastic}. The AI service may be temporarily unavailable.`);
+                    setError(`Could not find alternatives for ${selectedPlastic}. Please try another type.`);
                 }
             } catch (err) {
                 setError("An error occurred while fetching data.");
