@@ -40,6 +40,8 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
   const [needsPick, setNeedsPick] = useState(false);
   const [showAllTypes, setShowAllTypes] = useState(false);
   const [confidenceLabel, setConfidenceLabel] = useState('');
+  // A photo alone cannot settle the plastic type, so a result stays "Probably ..." until the person checks the number.
+  const [confirmed, setConfirmed] = useState(false);
 
   const { addToast } = useToast();
   const { addScanResult } = useUserData();
@@ -81,6 +83,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
       setError(null);
       setIsLoading(false);
       setScan(null);
+      setConfirmed(false);
       setNeedsPick(false);
       setShowAllTypes(false);
   };
@@ -122,6 +125,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
     }
     setIsLoading(true);
     setError(null);
+    setConfirmed(false);
     setClassification(null);
     setReuseIdeas([]);
 
@@ -157,10 +161,11 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
 
   // The person picked or corrected the type: keep their answer (image features only, never the photo) for retraining.
   const handlePick = async (code: ResinCode) => {
+    setConfirmed(true);
     if (scan) recordScanFeedback(scan, code).catch(err => console.error('Could not save feedback:', err));
     if (classification) {
       setClassification(describe(code, classification.confidenceScore));
-      setConfidenceLabel('You chose this');
+      setConfidenceLabel(code === scan?.code ? 'You confirmed this' : 'You chose this');
       setShowAllTypes(false);
       setReuseIdeas(await getReuseIdeas(code, language));
       addToast({ type: 'success', title: 'Thanks!', message: 'Your answer helps the scanner get better.' });
@@ -264,12 +269,20 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
               <div className="space-y-6 mt-6 md:mt-0">
                   <Card>
                       <h3 className="text-md font-bold text-brand-text mb-3 text-center">{t('analysisResults')}</h3>
-                      <InfoRow icon={<AnalysisIcon />} label={t('plasticType')} value={classification.plasticType} />
+                      <InfoRow icon={<AnalysisIcon />} label={t('plasticType')} value={confirmed ? classification.plasticType : `Probably ${classification.plasticType}`} />
                       <InfoRow icon={<RecycleIcon />} label={t('recyclability')} value={classification.recyclability} />
                       <InfoRow icon={<ClockIcon />} label={t('decompositionTime')} value={classification.decompositionTime} />
                       <InfoRow icon={<CarbonIcon />} label={t('carbonImpact')} value={classification.carbonImpact} />
                       <InfoRow icon={<TargetIcon />} label={t('confidence')} value={confidenceLabel} />
                       <div className="pt-3 text-center">
+                        {!showAllTypes && !confirmed && scan && (
+                          <div className="mb-3">
+                            <p className="text-sm text-brand-text-light mb-2">Please check the recycling triangle on the item. Does it say {RESINS[scan.code].number}?</p>
+                            <button onClick={() => handlePick(scan.code)} className="text-sm font-bold text-white bg-brand-green px-4 py-2 rounded-lg">
+                              Yes, it says {RESINS[scan.code].number}
+                            </button>
+                          </div>
+                        )}
                         {!showAllTypes ? (
                           <button onClick={() => setShowAllTypes(true)} className="text-sm font-bold text-brand-green hover:text-brand-green-dark">
                             Not right? Tell us what it is
