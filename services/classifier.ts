@@ -55,7 +55,7 @@ function load() {
     const [processor, model, head] = await Promise.all([
       AutoProcessor.from_pretrained('dinov2-small'),
       AutoModel.from_pretrained('dinov2-small', { dtype: 'q8', device: 'wasm' }),
-      fetch(`${env.localModelPath}resin-head.json`).then(r => r.json() as Promise<ResinHead>),
+      fetch(`${env.localModelPath}resin-head.json`).then(r => { if (!r.ok) throw new Error(`resin-head.json ${r.status}`); return r.json() as Promise<ResinHead>; }),
     ]);
     const extract = async (img: unknown) => {
       const inputs = await processor(img);
@@ -69,10 +69,14 @@ function load() {
   return loaded;
 }
 
+/** The file itself is the problem, not the model (which can fail to load without a connection). */
+export class UnreadablePhotoError extends Error {}
+
 export async function scanPhoto(file: Blob): Promise<ScanResult> {
   const { RawImage } = await import('@huggingface/transformers');
+  const image = await RawImage.fromBlob(file).catch(e => { throw new UnreadablePhotoError('not a readable photo', { cause: e }); });
   const { extract, head } = await load();
-  return classifyFeatures(head, await extract(await RawImage.fromBlob(file)));
+  return classifyFeatures(head, await extract(image));
 }
 
 /** Same call and shape as before: the plastic type of a photo, or null when the photo cannot be read. */
