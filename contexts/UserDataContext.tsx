@@ -38,6 +38,8 @@ interface UserDataContextType {
 const UserDataContext = createContext<UserDataContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'plastivize_userdata';
+// Where a person's points and history wait after they log out.
+const savedKey = (username: string) => `${STORAGE_KEY}:${username}`;
 
 export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [userData, setUserData] = useState<UserData>(() => {
@@ -73,13 +75,14 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
     }, [userData]);
 
     const login = (username: string) => {
-        const storedData = localStorage.getItem(STORAGE_KEY);
-        if (storedData) {
-            const parsedData = JSON.parse(storedData);
-            if (parsedData.username === username) {
-                setUserData(parsedData);
+        try {
+            const storedData = localStorage.getItem(savedKey(username));
+            if (storedData) {
+                setUserData(JSON.parse(storedData));
                 return;
             }
+        } catch (error) {
+            console.error("Error loading saved user data:", error);
         }
         setUserData({
             ...initialData,
@@ -88,6 +91,11 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
     };
 
     const logout = () => {
+        try {
+            if (userData.username) localStorage.setItem(savedKey(userData.username), JSON.stringify(userData));
+        } catch (error) {
+            console.error("Error saving user data before logout:", error);
+        }
         setUserData(initialData);
     };
 
