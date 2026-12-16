@@ -1,62 +1,37 @@
 # Plastivize: handover for removing Gemini
 
-Status on 16 December 2026: **not started**. The code is unchanged since October. This note says what is there, what has to change and how, so the work can be picked up on any machine. The other projects (PetGuide, MindBalance, GeoTrace, Fashion Fusion, Smart Snack, GeoSick) are already off Gemini; follow the same pattern here.
+Status on 16 December 2026: **done on `dev`**, apart from the key below, which only the owner can switch off. The app uses no Gemini and no keys. What was built is in [readme.md](readme.md), the results are in the model cards and the data is in [DATASET.md](DATASET.md).
 
-## Security issue, fix first
+## Security issue, still open
 
-`services/youtubeService.ts` has a **YouTube Data API key written in the code** (`const YOUTUBE_API_KEY = 'AIza…'`). The repo is public, so the key has been visible since October.
+`services/youtubeService.ts` had a **YouTube Data API key written in the code**. The file is gone from `dev`, but the repo is public and the key is still in its git history, so it must be treated as leaked.
 
-1. In Google Cloud (console.cloud.google.com, APIs & Services, Credentials), **delete that key** or at least restrict it to `https://plastivize.nikshith.cv/*` and the YouTube Data API v3.
-2. In the code, remove the key. Two options:
-   - simplest, no key at all: replace the API call with a link that opens a YouTube search, `https://www.youtube.com/results?search_query=<idea> diy reuse craft`;
-   - or read it from `import.meta.env.VITE_YOUTUBE_API_KEY` (set in Netlify), restricted as above.
+- [ ] In Google Cloud (console.cloud.google.com, APIs & Services, Credentials), **delete that key**, or at least restrict it to `https://plastivize.nikshith.cv/*` and the YouTube Data API v3. Nothing in the app uses it any more, so deleting is safest.
+- [x] Code: the search call is replaced by a link to a YouTube search, with no key.
+- [x] The `define` block that copied `GEMINI_API_KEY` / `API_KEY` into the website is removed from `vite.config.ts`.
 
-Also: `vite.config.ts` copies `GEMINI_API_KEY` / `API_KEY` into the website code at build time (`define`). Remove that block once Gemini is gone, so no key can ever be built into the site.
+## What replaced each Gemini function
 
-## Where Gemini is used
-
-`@google/genai` in `package.json`, model `gemini-3.8-flash`, in two files.
-
-**`services/geminiService.ts`** (543 lines), 11 functions:
-
-| Function | Used by | Replace with |
+| Function | Now | Compared with the plan |
 |---|---|---|
-| `classifyPlastic(image)` | `Scanner.tsx` | On-device image model (see "Scanner" below), then ask the user to confirm the resin code (1 to 7) printed in the triangle |
-| `getReuseIdeas(type)` | `Scanner.tsx` | Built-in list of ideas per resin code / item type (JSON in `data/`) |
-| `getDIYTutorial(title)` | `common/DIYTutorialModal.tsx` | Built-in step lists, one per idea, written once and reviewed |
-| `calculateFootprint(usage)` | `Calculator.tsx` | A formula: items × weight × emission factor per kg. Put the factors and their sources in `data/footprint.json` and label results as estimates |
-| `getPlasticGeoAnalysis(lat, lng)` | `Globe.tsx` | Real country data, e.g. mismanaged plastic waste per person from Our World in Data (download the CSV once, commit it with its source and licence) |
-| `geocodeLocation(query)` | `Globe.tsx` | OpenStreetMap Nominatim (free, no key, needs internet; send a proper User-Agent and respect its usage policy), or an offline list of countries and capitals |
-| `getLatestInsights()` | `Landing.tsx` | Built-in articles in `data/insights.json` (dated, with sources), not "latest news" |
-| `getInsightDetails(id)` | `common/InsightModal.tsx` | Same file |
-| `getFunFact()` | `RecyclingGuide.tsx` | Built-in facts, each with a source |
-| `getSustainableAlternatives(item)` | `MaterialDatabase.tsx` | Built-in table per item |
-| `getRecyclingRules(type)` | `RecyclingGuide.tsx` | Built-in rules per resin code 1 to 7 |
+| `classifyPlastic` | Small classifier on DINOv2 features, trained on open photos. Shown as "Probably", then the app asks for the number in the triangle | The "train a small model" option. 23 MB instead of 5 to 15 MB |
+| `getReuseIdeas`, `getDIYTutorial` | `data/reuse.ts` | As planned, in TypeScript instead of JSON |
+| `calculateFootprint` | Item weights in `services/footprint.ts` | Result is kg of plastic, as the screen shows, so no emission factor. Emission factors are used for the scan's carbon figures (`data/resins.ts`) |
+| `getPlasticGeoAnalysis` | OECD regions plus Our World in Data per country | As planned, with OECD added for the charts |
+| `geocodeLocation` | Open-Meteo, then a built-in list when offline | Instead of Nominatim: also free and keyless, and a browser cannot set the User-Agent Nominatim asks for |
+| `getLatestInsights`, `getInsightDetails`, `getFunFact`, `getSustainableAlternatives`, `getRecyclingRules` | `data/facts.ts` | As planned. Titled "Insights & Tips", not "latest" |
+| Chat (`hooks/useChat.ts`) | Closest written note, or "I'm not sure" | Uses a sentence model, with word matching as the fallback. Voice input and spoken replies are kept |
 
-**`hooks/useChat.ts`** (427 lines): `ai.chats.create` with function calling, used by `Chatbot.tsx` and `ChatbotWidget.tsx`, with voice input. Replace with search over the same built-in knowledge (keyword + synonyms ranking, the way PetGuide's vet assistant and the portfolio's "Ask me" work), answering only from that data and saying so when it has no answer. Keep the voice input (browser speech recognition).
+The functions are in `services/content.ts`, `classifier.ts`, `footprint.ts`, `geo.ts` and `chat.ts` instead of one `knowledgeService.ts`, with the same names and return types.
 
-## Scanner: the one open decision
+## Checks
 
-Pick one when you start:
-
-| Option | How | Trade-off |
-|---|---|---|
-| Ready-made vision model | CLIP zero-shot with `@huggingface/transformers` (as MindBalance, GeoTrace and Fashion Fusion use), labels like "a plastic water bottle", "a plastic bag", "a takeaway container" mapped to likely resin codes | No training; about 90 MB download on first scan, then cached offline |
-| Train a small model | Fine-tune a small image classifier on an open plastic-waste photo dataset, export to ONNX, run with `onnxruntime-web` (as PetGuide does), report measured accuracy | 5 to 15 MB, but needs a good open dataset and training time |
-| No camera AI | The user picks the item or resin code from a visual list | Smallest; loses the camera feature |
-
-A photo alone cannot reliably tell resin types apart (PET and PP bottles can look the same), so whichever option is used, show the result as "probably" and ask the user to confirm the number in the triangle.
-
-## Plan
-
-1. Fix the YouTube key (above) and push. Small, do it first.
-2. Create `data/` JSON files: recycling rules (codes 1 to 7), reuse ideas and DIY steps, alternatives, fun facts, insights, footprint factors. Every fact gets a source.
-3. Rewrite `services/geminiService.ts` as `services/knowledgeService.ts` with the same function names and return types, reading those files, so the components barely change. Keep functions `async` so the UI's loading states still work.
-4. Replace `useChat.ts` with retrieval over the same data.
-5. Scanner: implement the chosen option.
-6. Remove `@google/genai`, the `define` block in `vite.config.ts`, and any `GEMINI` text in the readme.
-7. Check: `npm run build`, open every page, try a scan, a chat, the calculator and the globe offline; grep the built `dist/` for `AIza` and `generativelanguage` (both must be absent).
-8. Update the readme like PetGuide's: what runs where, models and their accuracy, data sources, no keys needed.
+- [x] Tests, type check and build pass from a clean `bun install --frozen-lockfile`.
+- [x] `AIza` and `generativelanguage` do not appear in `dist/`.
+- [x] Every screen opened at 1440 and 390 px; a scan and the globe tried offline.
+- [ ] Try it on a real phone, with the camera and the microphone. Neither was tested.
+- [ ] Replace the placeholder email, phone and address on the contact page.
+- [ ] The scanner was right on only 12 of 24 unrelated photos. Photos from more sources, mainly bags and tubs, would help most.
 
 ## Deploying
 
