@@ -27,20 +27,51 @@ const initialData: UserData = {
 
 interface UserDataContextType {
   userData: UserData;
-  isLoggedIn: boolean;
   addScanResult: (classification: PlasticClassification) => number;
   correctScan: (plasticType: string) => void;
   spendEcoPoints: (itemId: string, cost: number) => boolean;
-  updateUsername: (newUsername: string) => void;
-  login: (username: string) => void;
-  logout: () => void;
+  resetUserData: () => void;
 }
 
 const UserDataContext = createContext<UserDataContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'plastivize_userdata';
-// Where a person's points and history wait after they log out.
-const savedKey = (username: string) => `${STORAGE_KEY}:${username}`;
+export const STORAGE_KEY = 'plastivize_userdata';
+export const POINTS_PER_SCAN = 10;
+
+/** Merge saved progress into one guest record (sum the counts, keep every scan, badge and unlocked item). */
+export function mergeUserData(records: UserData[]): UserData {
+    const all = records.filter(r => r && r.stats && Array.isArray(r.scanHistory));
+    if (all.length === 0) return initialData;
+    const uniq = (xs: string[]) => [...new Set(xs)];
+    return {
+        username: null,
+        stats: {
+            itemsScanned: all.reduce((a, r) => a + (r.stats.itemsScanned || 0), 0),
+            co2Saved: all.reduce((a, r) => a + (r.stats.co2Saved || 0), 0),
+            ecoPoints: all.reduce((a, r) => a + (r.stats.ecoPoints || 0), 0),
+        },
+        unlockedAchievements: uniq(all.flatMap(r => r.unlockedAchievements ?? [])),
+        unlockedMarketplaceItems: uniq(all.flatMap(r => r.unlockedMarketplaceItems ?? [])),
+        scanHistory: all.flatMap(r => r.scanHistory).sort((a, b) => a.date.localeCompare(b.date)),
+        activityLog: all.flatMap(r => r.activityLog ?? []).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 20),
+    };
+}
+
+/**
+ * Plastivize used to have a demo sign-in that kept each name's progress under `plastivize_userdata:<name>` and only
+ * saved the signed-in person's data under `plastivize_userdata`. There are no accounts now: everything found is merged
+ * into one guest record under `plastivize_userdata`, and the old per-name copies are removed.
+ */
+export function loadGuestData(storage: Storage): UserData {
+    const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i)!).filter(k => k === STORAGE_KEY || k.startsWith(`${STORAGE_KEY}:`));
+    const records = keys.flatMap(k => { try { return [JSON.parse(storage.getItem(k)!)]; } catch { return []; } });
+    const data = mergeUserData(records);
+    if (keys.some(k => k !== STORAGE_KEY)) {
+        storage.setItem(STORAGE_KEY, JSON.stringify(data));
+        keys.filter(k => k !== STORAGE_KEY).forEach(k => storage.removeItem(k));
+    }
+    return data;
+}
 
 /** The person said what the last scanned item really is: the history and the CO₂ total follow their answer. */
 export function correctLastScan(data: UserData, plasticType: string): UserData {
@@ -67,71 +98,28 @@ const scanActivityFor = (scan: ScanHistoryItem): ActivityLogItem => ({
 export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [userData, setUserData] = useState<UserData>(() => {
         try {
-            const storedData = localStorage.getItem(STORAGE_KEY);
-            if (storedData) {
-                const parsedData = JSON.parse(storedData);
-                if (parsedData.username && parsedData.stats && parsedData.scanHistory !== undefined) {
-                    // Ensure activityLog exists for older data structures
-                    if (!parsedData.activityLog) {
-                        parsedData.activityLog = [];
-                    }
-                    return parsedData;
-                }
-            }
-            return initialData;
+            return loadGuestData(localStorage);
         } catch (error) {
-            console.error("Error loading user data from localStorage:", error);
+            console.error("Error loading saved progress:", error);
             return initialData;
         }
     });
 
     useEffect(() => {
         try {
-            if (userData.username) {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
-            } else {
-                localStorage.removeItem(STORAGE_KEY);
-            }
+            // Nothing to keep until the first scan (and nothing after "Delete everything").
+            if (userData === initialData) localStorage.removeItem(STORAGE_KEY);
+            else localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
         } catch (error) {
-            console.error("Error saving user data to localStorage:", error);
+            console.error("Error saving progress:", error);
         }
     }, [userData]);
 
-    const login = (username: string) => {
-        try {
-            const storedData = localStorage.getItem(savedKey(username));
-            if (storedData) {
-                setUserData(JSON.parse(storedData));
-                return;
-            }
-        } catch (error) {
-            console.error("Error loading saved user data:", error);
-        }
-        setUserData({
-            ...initialData,
-            username: username,
-        });
-    };
-
-    const logout = () => {
-        try {
-            if (userData.username) localStorage.setItem(savedKey(userData.username), JSON.stringify(userData));
-        } catch (error) {
-            console.error("Error saving user data before logout:", error);
-        }
-        setUserData(initialData);
-    };
-
-    const updateUsername = (newUsername: string) => {
-        if (!newUsername.trim()) return;
-        setUserData(prevData => ({
-            ...prevData,
-            username: newUsername.trim(),
-        }));
-    };
+    const resetUserData = () => setUserData(initialData);
 
     const addScanResult = (classification: PlasticClassification): number => {
-        const pointsEarned = 10;
+        // For fun: a fixed number per scan. The app cannot see whether the item was recycled.
+        const pointsEarned = POINTS_PER_SCAN;
         // Estimate: a typical item of this plastic recycled instead of landfilled (published item weight x US EPA WARM
         // factor, see data/resins.ts). 0 for plastics WARM has no recycling figure for.
         const co2SavedPerItem = co2SavedPerItemKg(toResinCode(classification.plasticType) ?? 'Other');
@@ -215,10 +203,8 @@ export const UserDataProvider: React.FC<{ children: ReactNode }> = ({ children }
         return true;
     };
 
-    const isLoggedIn = !!userData.username;
-
     return (
-        <UserDataContext.Provider value={{ userData, isLoggedIn, addScanResult, correctScan, spendEcoPoints, updateUsername, login, logout }}>
+        <UserDataContext.Provider value={{ userData, addScanResult, correctScan, spendEcoPoints, resetUserData }}>
         {children}
         </UserDataContext.Provider>
     );

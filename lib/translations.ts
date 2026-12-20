@@ -43,8 +43,8 @@ export const translations: Record<LanguageCode, TranslationDict> = {
     feature_chatbot_desc: "Ask our friendly assistant about recycling, plastic types, reuse ideas, and eco-friendly habits.",
     feature_community_title: "Community Hub",
     feature_community_desc: "Join challenges, view leaderboards, and connect with a community of eco-warriors.",
-    feature_marketplace_title: "Eco Marketplace",
-    feature_marketplace_desc: "Discover amazing products made from recycled plastic and unlock them with your points.",
+    feature_marketplace_title: "Rewards (for fun)",
+    feature_marketplace_desc: "Unlock pictures of upcycling ideas with the points you get for scanning. Kept in this browser only.",
     // Scanner
     scanner_title: "Plastic Analyzer",
     scanner_subtitle: "Scan Your Plastic",

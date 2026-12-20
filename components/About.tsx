@@ -3,7 +3,7 @@ import ViewHeader from './common/ViewHeader';
 import Card from './common/Card';
 import Avatar from './common/Avatar';
 import { Logo } from './icons/Logo';
-import { useTranslation } from '../hooks/useTranslation';
+import { SCANNER, BASELINES, OUTSIDE, CHAT } from '../data/about';
 
 interface AboutProps {
   onBack: () => void;
@@ -17,68 +17,66 @@ const TeamMember: React.FC<{ name: string; role: string }> = ({ name, role }) =>
     </div>
 );
 
-const ValueCard: React.FC<{ icon: string; title: string; children: React.ReactNode }> = ({ icon, title, children }) => (
-    <div className="text-center p-4">
-        <div className="text-4xl mb-3">{icon}</div>
-        <h4 className="font-bold text-lg text-brand-text mb-2">{title}</h4>
-        <p className="text-brand-text-light text-sm">{children}</p>
-    </div>
-);
+const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const N: React.FC<{ children: React.ReactNode }> = ({ children }) => <span className="font-mono">{children}</span>;
 
-
-const About: React.FC<AboutProps> = ({ onBack }) => {
-  const { t } = useTranslation();
-  return (
+// Every number here comes from ml/reports (tests/about.test.ts fails if they differ).
+const About: React.FC<AboutProps> = ({ onBack }) => (
     <div>
-      <ViewHeader title={t('aboutUs')} onBack={onBack} />
-      <div className="max-w-4xl mx-auto space-y-8">
-        
-        <div className="text-center py-8 px-4 bg-gradient-to-br from-brand-green to-teal-600 text-white rounded-xl shadow-lg">
-            <Logo className="h-16 w-auto mx-auto mb-4" waveColor1="#FFFFFF" waveColor2="#A7F3D0" textColor="#FFFFFF"/>
-            <h2 className="text-3xl font-bold mb-2">Our Mission</h2>
-            <p className="max-w-2xl mx-auto text-lg opacity-90">
-                To empower individuals and communities to combat plastic pollution through technology, education, and creative reuse.
+      <ViewHeader title="How Plastivize works" onBack={onBack} />
+      <div className="max-w-4xl mx-auto space-y-8 text-brand-text-light">
+
+        <div className="text-center py-8 px-4 bg-brand-green-dark text-white rounded-lg">
+            <Logo className="h-16 w-auto mx-auto mb-4" waveColor1="currentColor" waveColor2="currentColor" textColor="currentColor" />
+            <p className="max-w-2xl mx-auto text-lg">
+                Take a photo of a plastic item, find out what it is probably made of, and learn how to recycle or reuse it. Everything runs in your browser; photos are never uploaded.
             </p>
         </div>
-        
+
         <Card>
-            <h3 className="text-2xl font-bold text-brand-text mb-4">Our Story</h3>
-            <div className="space-y-4 text-brand-text-light">
-                <p>
-                    PLASTIVIZE was born from a simple idea: what if we could use technology to make a real-world impact on plastic waste? We saw a world struggling with plastic pollution and individuals who wanted to help but didn't know where to start. 
-                </p>
-                <p>
-                    Our journey began with a small team of passionate developers, environmentalists, and designers. We spent months developing a smart system that could not only identify common plastics from a photo but also provide meaningful, actionable information about its lifecycle. From a simple scanner, PLASTIVIZE grew into a comprehensive platform with tools to calculate your footprint, a community to share progress, and a global map to visualize the scale of the challenge. We believe that every piece of plastic identified, recycled, or reused is a small victory for our planet.
-                </p>
+            <h2 className="text-2xl font-bold text-brand-text mb-4">Where each answer comes from</h2>
+            <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+                <thead><tr className="border-b border-gray-200 text-brand-text"><th className="py-2 pr-4">Screen</th><th className="py-2">Source</th></tr></thead>
+                <tbody className="divide-y divide-gray-200">
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Scanner</td><td className="py-2"><strong>Trained model</strong>: a logistic regression trained here on the image features of a <strong>pretrained encoder</strong> (DINOv2-small, frozen, int8 ONNX). Below a confidence of <N>{SCANNER.threshold}</N> it asks you instead of answering.</td></tr>
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Chat</td><td className="py-2"><strong>Written notes</strong> with sources, picked by a <strong>pretrained sentence encoder</strong> (all-MiniLM-L6-v2), plus fixed rules for greetings and navigation. It never writes new text.</td></tr>
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Recycling guide, reuse ideas, materials</td><td className="py-2"><strong>Rules and notes</strong> written by hand from published guidance.</td></tr>
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Footprint calculator</td><td className="py-2"><strong>A formula</strong>: your counts times published average item weights.</td></tr>
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Globe</td><td className="py-2"><strong>Published data</strong>: OECD Global Plastics Outlook and Our World in Data.</td></tr>
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Eco-Points, badges, rewards</td><td className="py-2"><strong>For fun</strong>: <N>10</N> points per scan, counted only in this browser. The app cannot see whether you recycled anything. CO₂ "saved" is a per-item estimate (US EPA factors), not a measurement.</td></tr>
+                </tbody>
+            </table>
             </div>
+            <p className="mt-3 text-sm">No large language model is used anywhere, and nothing shown in the app was generated by one.</p>
         </Card>
-        
+
         <Card>
-            <h3 className="text-2xl font-bold text-brand-text text-center mb-6">Meet the Team</h3>
+            <h2 className="text-2xl font-bold text-brand-text mb-4">How good is the scanner?</h2>
+            <p>Trained on <N>{SCANNER.train}</N> photos from PlasticWaste-DB (Mendeley Data, CC BY 4.0), with settings chosen on <N>{SCANNER.val}</N> more, and tested once on <N>{SCANNER.test}</N> held-out photos from the same source.</p>
+            <div className="overflow-x-auto mt-4">
+            <table className="w-full text-sm text-left">
+                <thead><tr className="border-b border-gray-200 text-brand-text"><th className="py-2 pr-4">On the {SCANNER.test} test photos</th><th className="py-2 pr-4">Accuracy</th><th className="py-2">Macro-F1</th></tr></thead>
+                <tbody className="divide-y divide-gray-200">
+                    <tr><td className="py-2 pr-4 font-semibold text-brand-text">Plastivize scanner</td><td className="py-2 pr-4"><N>{pct(SCANNER.accuracy)}</N></td><td className="py-2"><N>{SCANNER.macroF1.toFixed(3)}</N></td></tr>
+                    <tr><td className="py-2 pr-4">Baseline: colour histogram + logistic regression</td><td className="py-2 pr-4"><N>{pct(BASELINES.colour.accuracy)}</N></td><td className="py-2"><N>{BASELINES.colour.macroF1.toFixed(3)}</N></td></tr>
+                    <tr><td className="py-2 pr-4">Baseline: always the most common type</td><td className="py-2 pr-4"><N>{pct(BASELINES.majority.accuracy)}</N></td><td className="py-2"><N>{BASELINES.majority.macroF1.toFixed(3)}</N></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p className="mt-4">On photos from elsewhere it does much worse: <N>{OUTSIDE.right}</N> right on unrelated Wikimedia Commons photos. Treat a scan as a first guess and check the number in the recycling triangle.</p>
+            <p className="mt-2">The chat picked the right note first for <N>{pct(CHAT.top1)}</N> of <N>{CHAT.questions}</N> new test questions, and turned away <N>{CHAT.offTopic}</N> off-topic ones.</p>
+        </Card>
+
+        <Card>
+            <h3 className="text-2xl font-bold text-brand-text text-center mb-6">Team</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-lg mx-auto">
-                <TeamMember name="Namburi Rishika" role="Founder & CEO" />
+                <TeamMember name="Namburi Rishika" role="Founder and Product Lead" />
                 <TeamMember name="Nooka Nikshith" role="Lead AI Engineer" />
             </div>
         </Card>
-        
-        <Card>
-             <h3 className="text-2xl font-bold text-brand-text text-center mb-6">Our Values</h3>
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <ValueCard icon="🌱" title="Sustainability">
-                    We are committed to protecting our planet for future generations by promoting responsible consumption and waste management.
-                </ValueCard>
-                <ValueCard icon="💡" title="Innovation">
-                    We use technology to create practical and effective solutions for complex environmental problems.
-                </ValueCard>
-                 <ValueCard icon="🤝" title="Community">
-                    We believe in the power of collective action and strive to build a supportive global network of environmental advocates.
-                </ValueCard>
-             </div>
-        </Card>
-
       </div>
     </div>
-  );
-};
+);
 
 export default About;

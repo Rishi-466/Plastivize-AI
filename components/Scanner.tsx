@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { ErrorText } from './common/ErrorText';
+import { SourceTag } from './common/SourceTag';
 import { getReuseIdeas } from '../services/content';
 import { describe, scanPhoto, UnreadablePhotoError, type ScanResult } from '../services/classifier';
 import { recordScanFeedback } from '../services/feedback';
@@ -6,13 +8,12 @@ import { RESIN_CODES, RESINS, resinLabel, type ResinCode } from '../data/resins'
 import type { PlasticClassification, ReuseIdea } from '../types';
 import Card from './common/Card';
 import Button from './common/Button';
-import { AnalysisIcon, CarbonIcon, ClockIcon, RecycleIcon, TargetIcon, LightbulbIcon, ChevronRightIcon } from './icons/FeatureIcons';
+import { AnalysisIcon, CarbonIcon, ClockIcon, RecycleIcon, TargetIcon, LightbulbIcon } from './icons/FeatureIcons';
 import SkeletonLoader from './common/SkeletonLoader';
 import { useToast } from '../contexts/ToastContext';
 import { useUserData } from '../contexts/UserDataContext';
 import { View } from '../App';
 import ViewHeader from './common/ViewHeader';
-import ProgressBar from './common/ProgressBar';
 import DIYTutorialModal from './common/DIYTutorialModal';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
@@ -294,6 +295,12 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
                       <InfoRow icon={<ClockIcon />} label={t('decompositionTime')} value={classification.decompositionTime} />
                       <InfoRow icon={<CarbonIcon />} label={t('carbonImpact')} value={classification.carbonImpact} />
                       <InfoRow icon={<TargetIcon />} label={t('confidence')} value={confidenceLabel} />
+                      <SourceTag className="pt-2">
+                        {confirmed
+                          ? 'you (you checked or chose the type). '
+                          : <>trained model: a small classifier (logistic regression) on DINOv2-small image features, run in your browser. <span className="font-mono">{Math.round(classification.confidenceScore * 100)}%</span> sure. </>}
+                        Recyclability, breakdown time and CO₂ come from written notes with sources, not from the photo.
+                      </SourceTag>
                       <div className="pt-3 text-center">
                         {!showAllTypes && !confirmed && scan && (
                           <div className="mb-3">
@@ -323,7 +330,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
                           {reuseIdeas.map((idea, index) => (
                           <li key={index} className="flex items-start">
                               <div className="flex-shrink-0">
-                              <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-brand-green-light text-white">
+                              <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-brand-green-light text-brand-green-dark">
                                   <LightbulbIcon />
                               </span>
                               </div>
@@ -340,6 +347,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
                           </li>
                           ))}
                       </ul>
+                      <SourceTag className="mt-3">written reuse ideas (data/reuse.ts), not generated.</SourceTag>
                       </Card>
                   )}
               </div>
@@ -376,29 +384,6 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
           </div>
         </Card>
 
-        <Card 
-            onClick={() => navigateTo('community')}
-            className="cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group animate-fade-in-up"
-            style={{animationDelay: '100ms'}}
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-green">Community Challenge</p>
-                <h4 className="text-md font-bold text-brand-text mt-1">City-Wide PET Bottle Drive</h4>
-              </div>
-              <div className="text-gray-300 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-green">
-                <ChevronRightIcon />
-              </div>
-            </div>
-            <p className="text-sm text-brand-text-light mt-2">Example challenge with sample numbers: collect 10,000 PET bottles.</p>
-            <div className="mt-3">
-                <ProgressBar progress={45} />
-                <div className="flex justify-between text-xs text-brand-text-light mt-1">
-                    <span>Progress</span>
-                    <span className="font-semibold">4,500 / 10,000</span>
-                </div>
-            </div>
-        </Card>
 
         {needsPick && scan && !isLoading && (
           <div ref={el => { if (el && !showAllTypes) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
@@ -406,6 +391,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
             <h3 className="text-md font-bold text-brand-text mb-1 text-center">We're not completely sure</h3>
             <p className="text-sm text-brand-text-light mb-4 text-center">Which one is it? Look for the number inside the recycling triangle on the item. Your answer is saved on this device.</p>
             {renderTypePicker(showAllTypes ? RESIN_CODES : scan.candidates.slice(0, 2).map(c => c.code))}
+            <SourceTag className="mt-3">trained model (logistic regression on DINOv2-small image features, in your browser). It was only <span className="font-mono">{Math.round(scan.confidenceScore * 100)}%</span> sure, so it asks you.</SourceTag>
           </Card>
           </div>
         )}
@@ -419,7 +405,7 @@ const Scanner: React.FC<ScannerProps> = ({ navigateTo, onBack }) => {
         )}
 
         {isLoading && renderSkeleton()}
-        {error && !isLoading && <p className="text-red-500 text-center font-medium p-4 bg-red-50 rounded-lg">{error}</p>}
+        {error && !isLoading && <ErrorText>{error}</ErrorText>}
       </div>
     </div>
   );

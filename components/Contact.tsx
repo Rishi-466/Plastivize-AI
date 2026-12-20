@@ -2,12 +2,14 @@ import React, { useState, FormEvent } from 'react';
 import Card from './common/Card';
 import Button from './common/Button';
 import ViewHeader from './common/ViewHeader';
-import { useToast } from '../contexts/ToastContext';
+import { ErrorText } from './common/ErrorText';
 import { useTranslation } from '../hooks/useTranslation';
 
 interface ContactProps {
   onBack: () => void;
 }
+
+const ISSUES = 'https://github.com/nikshith-nooka/Plastivize-AI/issues';
 
 const fieldId = (label: string) => `field-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 
@@ -41,23 +43,25 @@ const TextareaField: React.FC<{label: string, value: string, onChange: (e: React
 );
 
 const Contact: React.FC<ContactProps> = ({ onBack }) => {
-  const { addToast } = useToast();
   const { t } = useTranslation();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
+  // No server and no mailbox: the message becomes a public GitHub issue that you check and submit yourself.
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      addToast({ type: 'error', title: 'Missing Fields', message: 'Please fill out all fields to send your message.' });
+    if (!title.trim() || !message.trim()) {
+      setError('Write a short title and your message.');
       return;
     }
-    // No server: hand the message to the person's own email app.
-    const subject = encodeURIComponent(`Message from ${name.trim()}`);
-    const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}\n${email.trim()}`);
-    window.location.href = `mailto:support@plastivize.app?subject=${subject}&body=${body}`;
-    addToast({ type: 'success', title: 'Almost there!', message: 'Press send in your email app to send your message.' });
+    if (title.length > 200 || message.length > 5000) {
+      setError('Please keep the title under 200 characters and the message under 5,000.');
+      return;
+    }
+    setError(null);
+    const url = `${ISSUES}/new?title=${encodeURIComponent(title.trim())}&body=${encodeURIComponent(message.trim())}`;
+    window.open(url, '_blank', 'noopener');
   };
 
   return (
@@ -66,41 +70,34 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
       <div className="max-w-4xl mx-auto md:grid md:grid-cols-2 md:gap-8 items-start">
         <div className="space-y-6">
             <Card>
-              <h2 className="text-xl font-bold text-brand-text mb-2">Get in Touch</h2>
-              <p className="text-brand-text-light mb-4">Have questions or feedback? We'd love to hear from you! This is a demo: the contact details on this page are placeholders, so messages are not read yet.</p>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <InputField 
-                    label="Full Name" 
-                    value={name} 
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Jane Doe"
+              <h2 className="text-xl font-bold text-brand-text mb-2">Report a problem or suggest an idea</h2>
+              <p className="text-brand-text-light mb-4">Plastivize has no mailbox. Your message opens as a new <strong>public</strong> issue on GitHub, where you can check it and press submit (a free GitHub account is needed). Don't include personal details.</p>
+              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <InputField
+                    label="Title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="The scanner said PET for a yoghurt pot"
                 />
-                 <InputField 
-                    label="Email Address" 
-                    value={email} 
-                    onChange={(e) => setEmail(e.target.value)}
-                    type="email"
-                    placeholder="you@example.com"
-                />
-                 <TextareaField 
-                    label="Your Message" 
-                    value={message} 
+                 <TextareaField
+                    label="Your Message"
+                    value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Let us know how we can help..."
+                    placeholder="What happened, and what did you expect?"
                 />
+                {error && <ErrorText>{error}</ErrorText>}
                 <Button type="submit">
-                    Send Message
+                    Open on GitHub
                 </Button>
               </form>
             </Card>
         </div>
         <div className="space-y-6 mt-6 md:mt-0">
             <Card>
-                <h3 className="text-lg font-bold text-brand-text mb-3">Contact Information</h3>
+                <h3 className="text-lg font-bold text-brand-text mb-3">Where messages go</h3>
                 <div className="space-y-3 text-brand-text-light">
-                    <p><strong>Email:</strong> support@plastivize.app</p>
-                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
-                    <p><strong>Address:</strong> 123 Green Way, Eco City, 98765</p>
+                    <p>Open issues are listed at <a className="font-semibold text-brand-green-dark underline underline-offset-4" href={ISSUES} target="_blank" rel="noopener noreferrer">github.com/nikshith-nooka/Plastivize-AI/issues</a>.</p>
+                    <p>There is no phone line or postal address.</p>
                 </div>
             </Card>
             <Card>
@@ -112,7 +109,7 @@ const Contact: React.FC<ContactProps> = ({ onBack }) => {
                     </div>
                      <div>
                         <p className="font-semibold text-brand-text">How are Eco-Points calculated?</p>
-                        <p className="text-brand-text-light">You earn 10 points for each scan.</p>
+                        <p className="text-brand-text-light">10 points for each scan. They are for fun: kept only in this browser, worth nothing outside the app, and the app can't see whether you recycled the item.</p>
                     </div>
                 </div>
             </Card>

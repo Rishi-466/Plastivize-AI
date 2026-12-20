@@ -4,7 +4,6 @@ import { useUserData } from '../../contexts/UserDataContext';
 import { useToast } from '../../contexts/ToastContext';
 import Card from './Card';
 import Button from './Button';
-import Avatar from './Avatar';
 import { StarIcon } from '../icons/FeatureIcons';
 
 interface MarketplaceItemProps {
@@ -40,8 +39,7 @@ const MarketplaceItem: React.FC<MarketplaceItemProps> = ({ item }) => {
             <div className="p-4 flex-grow flex flex-col">
                 <h4 className="font-bold text-brand-text mb-1 truncate">{item.title}</h4>
                 <div className="flex items-center text-sm text-brand-text-light mb-2">
-                    <Avatar name={item.creator.name} className="w-6 h-6 mr-2 text-xs" />
-                    <span>by {item.creator.name}</span>
+                    <span>Example idea, not a product</span>
                 </div>
                  <p className="text-xs text-brand-text-light flex-grow mb-3">{item.description}</p>
                 <div className="mt-auto">
@@ -51,7 +49,7 @@ const MarketplaceItem: React.FC<MarketplaceItemProps> = ({ item }) => {
                         <Button onClick={handleUnlock} disabled={!canAfford} className="w-full text-sm py-2">
                            <div className="flex items-center justify-center">
                                 <StarIcon className="w-4 h-4 mr-2" />
-                                <span>Unlock for {item.cost}</span>
+                                <span>Unlock for <span className="font-mono">{item.cost}</span> points</span>
                            </div>
                         </Button>
                     )}
