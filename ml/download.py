@@ -38,8 +38,14 @@ MODEL_FILES = {
 
 
 def get_json(url: str):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return json.load(r)
+    for attempt in range(6):  # the Mendeley API sometimes answers 502 for a moment
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return json.load(r)
+        except OSError:
+            if attempt == 5:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def fetch(url: str, dest: Path, size: int | None = None):

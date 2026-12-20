@@ -23,13 +23,15 @@ Near-copies were found with a 64-bit difference hash (at most 6 bits apart): 48 
 
 Known limits: one source, so backgrounds and items look alike in training and test; no photos of type 7 (Other); the labels were not checked by us. Another public set (aytvill/plastic-recycling-codes) was not used because the origin of its photos is unclear.
 
+`e2e/bottle.jpg`, used by the browser test of a scan, is `PET/images/PET000.jpg` from this set, resized to 256 px (CC BY 4.0, same authors).
+
 ## Photos for the outside check
 
 24 Wikimedia Commons photos whose title or category names the plastic, listed in `scripts/check_outside.ts`. They are downloaded when the script runs and are not redistributed here.
 
 ## Feedback from the app
 
-When someone confirms or corrects a scan, the app stores the photo's image features (768 numbers, not the photo), the suggestion and the chosen type in the browser. The Profile page exports this as JSON, and `ml/train.py --feedback file.json` adds it to the training split only. Type 7 answers are stored but cannot be used, because the scanner has no such class.
+When someone confirms or corrects a scan, the app stores the photo's image features (768 numbers, not the photo), the suggestion and the chosen type in the browser. The Your data page exports this as JSON, and `ml/train.py --feedback file.json` adds it to the training split only. Type 7 answers are stored but cannot be used, because the scanner has no such class.
 
 ## Plastic waste figures on the globe
 
