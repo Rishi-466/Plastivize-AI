@@ -18,6 +18,8 @@
 | Photos answered without asking | 90.5% |
 | Accuracy on those | 93.8% |
 
+Baselines on the same 336 photos (`ml/reports/metrics.json`): always answering the most common training type (PET) gets 22.3% (macro-F1 0.061); logistic regression on 8x8x8 colour histograms, without the pretrained encoder, gets 47.0% (macro-F1 0.467).
+
 | Type | Precision | Recall | F1 | Photos |
 |---|---|---|---|---|
 | PET | 0.905 | 0.893 | 0.899 | 75 |

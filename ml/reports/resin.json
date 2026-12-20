@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-20",
  "features": "DINOv2-small int8 (onnx-community/dinov2-small), CLS + mean patch (768)",
  "data": "PlasticWaste-DB (Mendeley Data, DOI 10.17632/tvfx5dspf3.1, CC BY 4.0)",
  "classes": [

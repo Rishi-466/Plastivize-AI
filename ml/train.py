@@ -4,6 +4,8 @@ Input:  ml/data/labels.csv (ml/prepare.py), ml/data/features.f32 + features.json
 Output: public/models/resin-head.json  (multinomial logistic regression, scaler folded into the weights,
                                         plus the "ask the person" confidence threshold)
         ml/reports/resin.json, ml/reports/resin.md
+        ml/reports/metrics.json  (headline test numbers next to two baselines on the same split:
+                                  always the most common class, and logistic regression on colour histograms)
 
 Chosen on val only:
   C (L2 strength) and class_weight (None or "balanced"), by val macro-F1.
@@ -22,6 +24,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
 from sklearn.preprocessing import StandardScaler
@@ -82,6 +85,35 @@ def scores(p, y, threshold):
     }
 
 
+def colour_histograms(rows):
+    """Baseline features without the pretrained encoder: a joint 8x8x8 RGB histogram of each 256 px photo (512 numbers)."""
+    out = np.zeros((len(rows), 512), dtype=np.float32)
+    for i, r in enumerate(rows):
+        a = np.asarray(Image.open(ROOT / r["path"]).convert("RGB").resize((64, 64)), dtype=np.int32) // 32
+        idx = (a[..., 0] * 64 + a[..., 1] * 8 + a[..., 2]).ravel()
+        out[i] = np.bincount(idx, minlength=512) / idx.size
+    return out
+
+
+def baselines(rows, y, tr, va, te):
+    """Two baselines scored on the same test split as the model."""
+    majority = int(np.bincount(y[tr]).argmax())
+    pred = np.full(te.sum(), majority)
+    maj = {"what": f"always answer the most common training class ({CLASSES[majority]})",
+           "accuracy": round(accuracy_score(y[te], pred), 4), "macro_f1": round(f1_score(y[te], pred, average="macro"), 4)}
+    H = colour_histograms(rows)
+    best = None
+    for C in GRID_C:
+        W, b = fit(H[tr], y[tr], C, "balanced")
+        f1 = f1_score(y[va], proba(W, b, H[va]).argmax(1), average="macro")
+        if best is None or f1 > best[0]:
+            best = (f1, C, W, b)
+    pred = proba(best[2], best[3], H[te]).argmax(1)
+    hist = {"what": "logistic regression on 8x8x8 RGB colour histograms (no pretrained encoder), C chosen on val",
+            "C": best[1], "accuracy": round(accuracy_score(y[te], pred), 4), "macro_f1": round(f1_score(y[te], pred, average="macro"), 4)}
+    return {"majority_class": maj, "colour_histogram_logreg": hist}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--feedback")
@@ -130,6 +162,18 @@ def main():
     }
     (ROOT / "ml" / "reports").mkdir(parents=True, exist_ok=True)
     (ROOT / "ml" / "reports" / "resin.json").write_text(json.dumps(report, indent=1) + "\n")
+
+    t = report["test"]
+    metrics = {
+        "date": report["date"], "task": "photo -> plastic resin type (6 classes)", "data": report["data"],
+        "split": "ml/prepare.py: near-duplicate groups, StratifiedGroupKFold(20, shuffle=True, random_state=42); 15% test, 15% val",
+        "n": {s: int((split == s).sum()) for s in ["train", "val", "test"]},
+        "model": {"what": "logistic regression on frozen DINOv2-small features (int8 ONNX, run in the browser)",
+                  "accuracy": t["accuracy"], "macro_f1": t["macro_f1"], "top2_accuracy": t["top2_accuracy"],
+                  "threshold": threshold, "sure_share": t["sure_share"], "accuracy_when_sure": t["accuracy_when_sure"]},
+        "baselines": baselines(rows, y, tr, va, te),
+    }
+    (ROOT / "ml" / "reports" / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
 
     t = report["test"]
     md = [f"# Resin classifier, test split ({report['date']})", "", report["note"], "",

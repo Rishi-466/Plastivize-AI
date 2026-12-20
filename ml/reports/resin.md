@@ -1,4 +1,4 @@
-# Resin classifier, test split (2026-12-16)
+# Resin classifier, test split (2026-12-20)
 
 The test split was first scored with the 0.90 target (threshold 0.30, accuracy 0.905). The target was then raised to 0.95 from the val numbers alone; the weights, and so accuracy, F1 and the confusion table, are unchanged.
 

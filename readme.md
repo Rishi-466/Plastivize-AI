@@ -75,8 +75,8 @@ docs/                  Diagrams and screenshots
 | | Result |
 |---|---|
 | Scanner, 336 test photos from the training source | 90.5% right, macro-F1 0.911 |
-| Baseline: colour histogram + logistic regression, same photos | BASELINE_COLOUR |
-| Baseline: always the most common type, same photos | BASELINE_MAJORITY |
+| Baseline: colour histogram + logistic regression, same photos | 47.0% right, macro-F1 0.467 |
+| Baseline: always the most common type, same photos | 22.3% right, macro-F1 0.061 |
 | Scanner, 24 unrelated photos | **12 of 24 right** |
 | Chat, 32 new questions | 68.8% right, 87.5% in the first three |
 | Chat, 10 off-topic questions | 8 refused |
@@ -137,7 +137,7 @@ ml/.venv/bin/python ml/train.py           # add --feedback file.json to use answ
 npx vite-node scripts/check_outside.ts    # unrelated photos
 ```
 
-On 17 December 2026 `ml/train.py`, `scripts/check_outside.ts` and `scripts/eval_chat.ts` were run again on the saved photos and features. They gave the same test results: 90.5%, 12 of 24 and 68.8%. The download, split and feature steps were not run again.
+On 20 December 2026 the whole scanner pipeline was run again from scratch: download (every file matched `ml/data_manifest.json`), split, features and `ml/train.py`. It gave the same split, the same weights and the same test results (90.5%, macro-F1 0.911), and now also writes `ml/reports/metrics.json` with both baselines.
 
 Other scripts: `ml/build_geo.py` (globe data), `scripts/build_note_vectors.ts` (run after editing `data/notes.ts`), `scripts/eval_chat.ts` (chat results).
 

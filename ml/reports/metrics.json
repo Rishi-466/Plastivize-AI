@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-20",
+ "task": "photo -> plastic resin type (6 classes)",
+ "data": "PlasticWaste-DB (Mendeley Data, DOI 10.17632/tvfx5dspf3.1, CC BY 4.0)",
+ "split": "ml/prepare.py: near-duplicate groups, StratifiedGroupKFold(20, shuffle=True, random_state=42); 15% test, 15% val",
+ "n": {
+  "train": 1556,
+  "val": 335,
+  "test": 336
+ },
+ "model": {
+  "what": "logistic regression on frozen DINOv2-small features (int8 ONNX, run in the browser)",
+  "accuracy": 0.9048,
+  "macro_f1": 0.9112,
+  "top2_accuracy": 0.9583,
+  "threshold": 0.51,
+  "sure_share": 0.9048,
+  "accuracy_when_sure": 0.9375
+ },
+ "baselines": {
+  "majority_class": {
+   "what": "always answer the most common training class (PET)",
+   "accuracy": 0.2232,
+   "macro_f1": 0.0608
+  },
+  "colour_histogram_logreg": {
+   "what": "logistic regression on 8x8x8 RGB colour histograms (no pretrained encoder), C chosen on val",
+   "C": 0.1,
+   "accuracy": 0.4702,
+   "macro_f1": 0.4673
+  }
+ }
+}
