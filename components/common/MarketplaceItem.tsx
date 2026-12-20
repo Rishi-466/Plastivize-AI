@@ -37,7 +37,7 @@ const MarketplaceItem: React.FC<MarketplaceItemProps> = ({ item }) => {
                 )}
             </div>
             <div className="p-4 flex-grow flex flex-col">
-                <h4 className="font-bold text-brand-text mb-1 truncate">{item.title}</h4>
+                <h4 className="font-bold text-brand-text mb-1">{item.title}</h4>
                 <div className="flex items-center text-sm text-brand-text-light mb-2">
                     <span>Example idea, not a product</span>
                 </div>

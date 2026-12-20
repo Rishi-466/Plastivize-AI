@@ -110,7 +110,7 @@ const Landing: React.FC<LandingProps> = ({ onStart, onExplore, onNavigateToAbout
       <header
         ref={headerRef}
         className={`py-6 px-4 md:px-8 lg:px-16 sticky top-0 z-40 transition-all duration-300 ${
-          isScrolled ? 'bg-white/75 backdrop-blur-md shadow-md' : 'bg-transparent'
+          isScrolled ? 'bg-white/75 backdrop-blur-md shadow-md' : 'bg-black'
         }`}
       >
         <div className="container mx-auto flex justify-between items-center">

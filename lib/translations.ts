@@ -92,7 +92,7 @@ export const translations: Record<LanguageCode, TranslationDict> = {
     marketplace: "Eco-Marketplace",
     // Landing
     landing_title: "Turn Plastic Waste into Positive Impact",
-    landing_subtitle: "PLASTIVIZE helps you identify, recycle, and creatively reuse plastic. Join our community and start making a difference today.",
+    landing_subtitle: "Take a photo of a plastic item, find out what it is probably made of, and learn how to recycle or reuse it. It runs in your browser, with no sign-up.",
     getStarted: "Get Started for Free",
     exploreGlobe: "Explore the Globe",
     latestInsights: "Insights & Tips",

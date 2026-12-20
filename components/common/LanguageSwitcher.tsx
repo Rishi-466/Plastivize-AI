@@ -30,7 +30,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ isScrolled }) => {
         className={`flex items-center space-x-2 font-semibold transition-colors px-3 py-2 rounded-md ${
             isScrolled
             ? 'text-brand-text-light hover:text-brand-text'
-            : 'text-white hover:bg-white/10'
+            : 'text-snow hover:bg-snow/10'
         }`}
         aria-haspopup="true"
         aria-label={`Language: ${selectedLanguage?.code.toUpperCase()}`}
