@@ -1,6 +1,7 @@
 
 
 import React, { useState, useEffect } from 'react';
+import { ErrorText } from './ErrorText';
 import type { Insight, InsightDetails } from '../../types';
 import { getInsightDetails } from '../../services/content';
 import { LoadingSpinner } from './LoadingSpinner';
@@ -56,7 +57,7 @@ const InsightModal: React.FC<InsightModalProps> = ({ insight, onClose }) => {
             );
         }
         if (error) {
-            return <div className="text-center text-red-500 p-8">{error}</div>
+            return <ErrorText className="m-8">{error}</ErrorText>
         }
         if (details) {
             return (

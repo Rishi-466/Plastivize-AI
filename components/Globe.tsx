@@ -1,4 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { ErrorText } from './common/ErrorText';
+import { SourceTag } from './common/SourceTag';
 import Globe from 'react-globe.gl';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, PieChart, Pie, Cell, LineChart, Line, CartesianGrid } from 'recharts';
 import { getPlasticGeoAnalysis, geocodeLocation } from '../services/geo';
@@ -171,7 +173,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       {/* Header: Back Button and Search Bar */}
       <div className={`absolute top-4 left-4 right-4 flex items-center gap-2 sm:gap-4 transition-opacity duration-500 z-20 ${isPanelOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-        <button onClick={onBack} className="bg-white/80 backdrop-blur-md flex-shrink-0 p-3 rounded-full shadow-lg hover:bg-white transition-colors" aria-label="Go back">
+        <button onClick={onBack} className="bg-white/80 backdrop-blur-md flex-shrink-0 p-3 rounded-lg shadow-lg hover:bg-white transition-colors" aria-label="Go back">
             <BackIcon />
         </button>
 
@@ -183,19 +185,19 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search a location..."
               aria-label="Search a location"
-              className="w-full pl-4 pr-12 py-3 bg-white/80 backdrop-blur-md border border-slate-300/50 rounded-full shadow-lg placeholder-slate-500 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-green"
+              className="w-full pl-4 pr-12 py-3 bg-white/80 backdrop-blur-md border border-slate-300/50 rounded-lg shadow-lg placeholder-slate-500 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-green"
               disabled={isSearching}
             />
             <button
               type="submit"
               disabled={isSearching || !searchQuery.trim()}
-              className="absolute top-1/2 right-2 -translate-y-1/2 p-2 bg-brand-green text-white rounded-full hover:bg-brand-green-dark disabled:bg-slate-400 transition-colors"
+              className="absolute top-1/2 right-2 -translate-y-1/2 p-2 bg-brand-green text-white rounded-md hover:bg-brand-green-dark disabled:bg-slate-400 transition-colors"
               aria-label="Search location"
             >
               {isSearching ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> : <MagnifyingGlassIcon className="w-5 h-5" />}
             </button>
           </form>
-          {searchError && <p className="text-center text-sm text-red-400 mt-2 bg-black/50 p-2 rounded-md">{searchError}</p>}
+          {searchError && <ErrorText className="mt-2 text-sm">{searchError}</ErrorText>}
         </div>
       </div>
 
@@ -219,10 +221,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     </div>
                 )}
                 {error && (
-                    <div className="bg-red-50 border-l-4 border-red-400 text-red-700 p-4 m-4" role="alert">
-                        <p className="font-bold">Analysis Error</p>
-                        <p>{error}</p>
-                    </div>
+                    <ErrorText title="Analysis Error" className="m-4">{error}</ErrorText>
                 )}
                 {analysisResult && !isLoading && (
                    <div className="space-y-8 animate-view-fade-in">
@@ -231,6 +230,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                           <p className="mt-2 text-xs text-brand-text-light italic border-l-2 border-brand-green pl-2">
                               <strong>About this data:</strong> {analysisResult.dataRationale}
                           </p>
+                          <SourceTag className="mt-2">published figures bundled with the app (OECD Global Plastics Outlook, Our World in Data). No model.</SourceTag>
                         </div>
                         
                         <div className="grid grid-cols-3 gap-3 text-center">
@@ -263,8 +263,8 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                 <ResponsiveContainer>
                                     <BarChart data={analysisResult.wasteManagement} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                                         <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                        <XAxis dataKey="name" tick={{ fill: '#6B7280', fontSize: 12 }} />
-                                        <YAxis unit="%" tick={{ fill: '#6B7280', fontSize: 12 }} />
+                                        <XAxis dataKey="name" tick={{ fill: 'currentColor', fontSize: 12 }} />
+                                        <YAxis unit="%" tick={{ fill: 'currentColor', fontSize: 12 }} />
                                         <Tooltip cursor={{fill: 'rgba(20, 184, 166, 0.1)'}} />
                                         <Bar dataKey="value" name="Percentage" radius={[4, 4, 0, 0]}>
                                             {analysisResult.wasteManagement.map((entry, index) => (
@@ -282,8 +282,8 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                 <ResponsiveContainer>
                                     <LineChart data={analysisResult.generationTrend} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                                         <CartesianGrid strokeDasharray="3 3" />
-                                        <XAxis dataKey="year" tick={{ fill: '#6B7280', fontSize: 12 }} />
-                                        <YAxis tick={{ fill: '#6B7280', fontSize: 12 }} />
+                                        <XAxis dataKey="year" tick={{ fill: 'currentColor', fontSize: 12 }} />
+                                        <YAxis tick={{ fill: 'currentColor', fontSize: 12 }} />
                                         <Tooltip />
                                         <Legend />
                                         <Line type="monotone" dataKey="waste_in_million_tons" name="Waste (M Tons)" stroke={chartColors[1]} strokeWidth={2} activeDot={{ r: 8 }} />

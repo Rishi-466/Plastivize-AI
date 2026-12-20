@@ -18,12 +18,14 @@ export default defineConfig({
         name: 'PLASTIVIZE',
         short_name: 'Plastivize',
         description: 'Identify plastics from a photo, learn how to recycle and reuse them, and earn Eco-Points.',
-        start_url: './', scope: './', display: 'standalone', background_color: '#0F172A', theme_color: '#14B8A6',
+        start_url: './', scope: './', display: 'standalone', background_color: '#F7F7F5', theme_color: '#0B7285',
         icons: [{ src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
         globPatterns: ['**/*.{html,js,mjs,css,woff2,svg,wasm}', 'img/*', 'data/*', 'models/minilm/**/*', 'models/note-vectors.json', 'models/resin-head.json'],
         globIgnores: ['models/dinov2-small/**'],
+        // Files (sitemap.xml, a missing .js) and /api/ are never answered with the app's page.
+        navigateFallbackDenylist: [/\.[^/]*$/, /^\/api\//],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
         runtimeCaching: [
           {
@@ -50,6 +52,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    exclude: ['e2e/**', 'node_modules/**'],
     setupFiles: ['tests/setup.ts'],
     testTimeout: 60000,
   },

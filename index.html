@@ -4,17 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#F7F7F5" />
+    <script>
+      // Light, dark or the device's setting, before the page draws (components/common/ThemeToggle.tsx does the rest).
+      try { var t = localStorage.getItem('plastivize_theme'); if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
     <meta
       name="description"
-      content="Identify plastics from a photo, learn how to recycle and reuse them, earn Eco-Points, estimate your plastic footprint and explore plastic waste data on a 3D globe."
+      content="Take a photo of a plastic item to see what it is probably made of, then learn how to recycle or reuse it. Runs in your browser."
     />
-    <meta property="og:title" content="PLASTIVIZE" />
+    <meta property="og:title" content="Plastivize" />
     <meta
       property="og:description"
       content="Identify plastics from a photo, learn how to recycle and reuse them, earn Eco-Points, estimate your plastic footprint and explore plastic waste data on a 3D globe."
     />
-    <title>PLASTIVIZE</title>
+    <title>Plastivize: what is this plastic, and what can I do with it?</title>
     <style>
       /* --- Splash Screen Animations (5s sequence) --- */
       @keyframes splash-fade-out-anim {
@@ -153,7 +157,7 @@
       }
       .animate-shimmer {
         animation: shimmer 2s infinite linear;
-        background: linear-gradient(to right, #f6f7f8 4%, #edeef1 25%, #f6f7f8 36%);
+        background: linear-gradient(to right, rgb(var(--neutral-100)) 4%, rgb(var(--neutral-200)) 25%, rgb(var(--neutral-100)) 36%);
         background-size: 1000px 100%;
       }
 
@@ -259,7 +263,7 @@
       }
     </style>
   </head>
-  <body class="bg-slate-900">
+  <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
   <script type="module" src="/index.tsx"></script>

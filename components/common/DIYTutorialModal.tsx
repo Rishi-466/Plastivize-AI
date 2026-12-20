@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ErrorText } from './ErrorText';
 import { getDIYTutorial } from '../../services/content';
 import type { ReuseIdea, DIYTutorial } from '../../types';
 import { LoadingSpinner } from './LoadingSpinner';
@@ -52,7 +53,7 @@ const DIYTutorialModal: React.FC<DIYTutorialModalProps> = ({ idea, plasticType, 
             );
         }
         if (error) {
-            return <div className="text-center text-red-500 p-8">{error}</div>;
+            return <ErrorText className="m-8">{error}</ErrorText>;
         }
         if (tutorial) {
             return (

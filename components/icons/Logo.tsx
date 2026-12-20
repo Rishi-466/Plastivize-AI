@@ -7,9 +7,9 @@ export const Logo: React.FC<{
   textColor?: string;
 }> = ({
   className,
-  waveColor1 = '#10B981',
-  waveColor2 = '#34D399',
-  textColor = '#059669',
+  waveColor1 = 'rgb(var(--accent-500))',
+  waveColor2 = 'rgb(var(--accent-300))',
+  textColor = 'rgb(var(--accent-700))',
 }) => (
   <svg
     className={className}
@@ -18,14 +18,14 @@ export const Logo: React.FC<{
   >
     <path
       d="M10 25 C15 10, 25 10, 30 25 S45 40, 50 25"
-      stroke={waveColor1}
+      style={{ stroke: waveColor1 }}
       fill="transparent"
       strokeWidth="4"
       strokeLinecap="round"
     />
     <path
       d="M40 25 C45 10, 55 10, 60 25 S75 40, 80 25"
-      stroke={waveColor2}
+      style={{ stroke: waveColor2 }}
       fill="transparent"
       strokeWidth="4"
       strokeLinecap="round"
@@ -33,10 +33,10 @@ export const Logo: React.FC<{
     <text
       x="90"
       y="35"
-      fontFamily="sans-serif"
+      fontFamily="'IBM Plex Sans Variable', sans-serif"
       fontSize="28"
       fontWeight="bold"
-      fill={textColor}
+      style={{ fill: textColor }}
       textLength="156"
       lengthAdjust="spacingAndGlyphs"
     >

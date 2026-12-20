@@ -1,12 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/inter/800.css';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
 import './index.css';
 import App from './App';
+import { applyTheme } from './components/common/ThemeToggle';
+
+applyTheme();
 import { ToastProvider } from './contexts/ToastContext';
 import { UserDataProvider } from './contexts/UserDataContext';
 import { LanguageProvider } from './contexts/LanguageContext';

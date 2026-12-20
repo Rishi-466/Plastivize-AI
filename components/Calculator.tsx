@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ErrorText } from './common/ErrorText';
 import Card from './common/Card';
 import Button from './common/Button';
 import Loader from './common/Loader';
@@ -6,6 +7,7 @@ import { calculateFootprint } from '../services/footprint';
 import type { FootprintResult } from '../types';
 import { BagIcon, BottleIcon, ContainerIcon } from './icons/FeatureIcons';
 import ViewHeader from './common/ViewHeader';
+import { SourceTag } from './common/SourceTag';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
 
@@ -117,6 +119,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onBack }) => {
   return (
     <div>
       <ViewHeader title={t('calculator_title')} onBack={onBack} />
+      <SourceTag className="-mt-4 mb-6">a formula: your item counts times published average item weights (services/footprint.ts). Not a model.</SourceTag>
       <div className="md:grid md:grid-cols-2 md:gap-8 items-start">
           <div className="space-y-6">
               <Card>
@@ -134,7 +137,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onBack }) => {
           </div>
           <div className="mt-6 md:mt-0">
               {isLoading && <Loader message="Calculating your footprint..." />}
-              {error && <p className="text-red-500 text-center">{error}</p>}
+              {error && <ErrorText>{error}</ErrorText>}
               {result && <div className="animate-view-fade-in">{renderResult()}</div>}
           </div>
       </div>

@@ -100,7 +100,7 @@ const ChatbotWidget: React.FC = () => {
                     </div>
                     <div className="z-10">
                         <h3 className="font-bold text-lg">{t('chatbot_title')}</h3>
-                        <p className="text-xs opacity-90">Sustainability Assistant</p>
+                        <p className="text-xs opacity-90">Answers from written notes, not generated</p>
                     </div>
                     <div className="z-10 flex items-center space-x-2">
                         <button

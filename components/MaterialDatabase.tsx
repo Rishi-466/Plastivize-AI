@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { ErrorText } from './common/ErrorText';
 import ViewHeader from './common/ViewHeader';
+import { SourceTag } from './common/SourceTag';
 import Card from './common/Card';
 import { getSustainableAlternatives } from '../services/content';
 import type { MaterialDatabaseItem } from '../types';
@@ -175,6 +177,7 @@ const MaterialDatabase: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     return (
         <div>
             <ViewHeader title={t('feature_database_title')} onBack={onBack} />
+            <SourceTag className="-mt-4 mb-6">written notes with sources (data/facts.ts), not generated.</SourceTag>
             <div className="max-w-3xl mx-auto">
                 <Card>
                     <h2 className="text-lg font-bold text-brand-text mb-2 text-center">Find Sustainable Alternatives</h2>
@@ -206,7 +209,7 @@ const MaterialDatabase: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                 {isLoading && <AlternativesSkeleton />}
 
                                 {error && !isLoading && (
-                                    <p className="text-red-500 text-center font-medium p-4 bg-red-50 rounded-lg">{error}</p>
+                                    <ErrorText>{error}</ErrorText>
                                 )}
 
                                 {!isLoading && alternatives.length > 0 && (

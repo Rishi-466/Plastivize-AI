@@ -1,7 +1,9 @@
 
 
 import React, { useState } from 'react';
+import { ErrorText } from './common/ErrorText';
 import ViewHeader from './common/ViewHeader';
+import { SourceTag } from './common/SourceTag';
 import Card from './common/Card';
 import Button from './common/Button';
 import Loader from './common/Loader';
@@ -128,6 +130,7 @@ const RecyclingGuide: React.FC<RecyclingGuideProps> = ({ onBack }) => {
   return (
     <div>
       <ViewHeader title={t('feature_guide_title')} onBack={onBack} />
+      <SourceTag className="-mt-4 mb-6">rules written by hand from published guidance (data/facts.ts), not generated and not your council's own rules.</SourceTag>
       <div className="max-w-2xl mx-auto space-y-6">
         <Card>
             <h2 className="text-lg font-bold text-brand-text mb-2 text-center">Find Local Recycling Rules</h2>
@@ -164,7 +167,7 @@ const RecyclingGuide: React.FC<RecyclingGuideProps> = ({ onBack }) => {
         </Card>
         
         {isLoading && <Loader message="Getting recycling rules..." />}
-        {error && !isLoading && <p className="text-red-500 text-center font-medium p-4 bg-red-50 rounded-lg">{error}</p>}
+        {error && !isLoading && <ErrorText>{error}</ErrorText>}
         {rules && !isLoading && <div className="animate-view-fade-in"><RulesDisplay rules={rules} funFact={funFact} /></div>}
 
       </div>

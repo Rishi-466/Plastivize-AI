@@ -8,7 +8,7 @@ import { ScanHistoryItem } from '../types';
 import ViewHeader from './common/ViewHeader';
 import { useTranslation } from '../hooks/useTranslation';
 
-const COLORS = ['#10B981', '#34D399', '#6EE7B7', '#A7F3D0', '#059669', '#047857'];
+const COLORS = ['#0B7285', '#15CAEC', '#5DB1C0', '#9BCFD8', '#095E6E', '#4DD6F0'];
 
 const StatCard: React.FC<{ value: string; label: string; icon: React.ReactNode }> = ({ value, label, icon }) => (
     <div className="flex flex-col items-center text-center p-4 bg-white rounded-lg transition-shadow hover:shadow-lg duration-200">
@@ -165,10 +165,10 @@ const Dashboard: React.FC<DashboardProps> = ({ onBack }) => {
                           <ResponsiveContainer>
                               <BarChart data={weeklyChartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                              <XAxis dataKey="name" tick={{ fill: '#6B7280', fontSize: 12 }} />
-                              <YAxis allowDecimals={false} tick={{ fill: '#6B7280', fontSize: 12 }} />
-                              <Tooltip cursor={{fill: 'rgba(16, 185, 129, 0.1)'}} contentStyle={{backgroundColor: '#fff', border: '1px solid #ddd', borderRadius: '8px'}}/>
-                              <Bar dataKey="items" fill="#10B981" radius={[4, 4, 0, 0]} />
+                              <XAxis dataKey="name" tick={{ fill: 'currentColor', fontSize: 12 }} />
+                              <YAxis allowDecimals={false} tick={{ fill: 'currentColor', fontSize: 12 }} />
+                              <Tooltip cursor={{fill: 'rgb(var(--accent-500) / 0.1)'}} contentStyle={{backgroundColor: 'rgb(var(--surface))', border: '1px solid rgb(var(--neutral-300))', borderRadius: '6px', color: 'rgb(var(--neutral-900))'}}/>
+                              <Bar dataKey="items" fill="#1A8396" radius={[4, 4, 0, 0]} />
                               </BarChart>
                           </ResponsiveContainer>
                       </div>
@@ -197,7 +197,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onBack }) => {
                                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                               ))}
                               </Pie>
-                              <Tooltip contentStyle={{backgroundColor: '#fff', border: '1px solid #ddd', borderRadius: '8px'}}/>
+                              <Tooltip contentStyle={{backgroundColor: 'rgb(var(--surface))', border: '1px solid rgb(var(--neutral-300))', borderRadius: '6px', color: 'rgb(var(--neutral-900))'}}/>
                           </PieChart>
                           </ResponsiveContainer>
                       </div>

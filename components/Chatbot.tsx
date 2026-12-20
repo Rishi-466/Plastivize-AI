@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, FormEvent, useMemo } from 'react';
 import ViewHeader from './common/ViewHeader';
+import { SourceTag } from './common/SourceTag';
 import { ChatBottleIcon } from './icons/FeatureIcons';
 import { useTranslation } from '../hooks/useTranslation';
 import { useChat, Message } from '../hooks/useChat';
@@ -116,6 +117,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onBack }) => {
                 </button>
             </div>
         </div>
+        <SourceTag className="px-4 pt-3">written notes with sources, picked by a small sentence model (all-MiniLM-L6-v2) in your browser, plus a few fixed rules. It does not write new text: it repeats a note or says it isn't sure.</SourceTag>
         <div className="flex-grow p-4 space-y-4 overflow-y-auto">
           {messages.map((msg, index) => (
             <ChatBubble key={index} message={msg} />

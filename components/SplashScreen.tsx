@@ -6,8 +6,8 @@ const GlobeIcon: React.FC<{ className?: string }> = ({ className }) => (
     <circle cx="50" cy="50" r="45" fill="url(#globeGradient)" />
     <defs>
       <radialGradient id="globeGradient" cx="0.3" cy="0.3" r="0.7">
-        <stop offset="0%" stopColor="#6EE7B7" />
-        <stop offset="100%" stopColor="#10B981" />
+        <stop offset="0%" stopColor="#5DB1C0" />
+        <stop offset="100%" stopColor="#0B7285" />
       </radialGradient>
     </defs>
     <path d="M5,50 A45,45 0 0,1 95,50" stroke="#F3F4F6" strokeWidth="1.5" fill="none" opacity="0.3" />
@@ -18,20 +18,20 @@ const GlobeIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 const ScannerInterface: React.FC<{ className?: string }> = ({ className }) => (
-  <svg className={className} viewBox="0 0 200 200" fill="none" stroke="#14B8A6" strokeWidth="4">
+  <svg className={className} viewBox="0 0 200 200" fill="none" stroke="#1A8396" strokeWidth="4">
     <path d="M30,30 h-20 v-20" />
     <path d="M170,30 h20 v-20" />
     <path d="M30,170 h-20 v20" />
     <path d="M170,170 h20 v20" />
-    <rect x="10" y="10" width="180" height="180" stroke="#14B8A6" strokeWidth="1" strokeDasharray="10 5" opacity="0.3" />
+    <rect x="10" y="10" width="180" height="180" stroke="#1A8396" strokeWidth="1" strokeDasharray="10 5" opacity="0.3" />
   </svg>
 );
 
 const ScanLine: React.FC<{ className?: string }> = ({ className }) => (
   <div className={className} style={{
     position: 'absolute', left: '10%', right: '10%', height: '3px',
-    background: 'linear-gradient(90deg, transparent, #14B8A6, transparent)',
-    boxShadow: '0 0 10px #14B8A6',
+    background: 'linear-gradient(90deg, transparent, #1A8396, transparent)',
+    boxShadow: '0 0 10px #1A8396',
     borderRadius: '50%',
   }}></div>
 );
@@ -39,8 +39,8 @@ const ScanLine: React.FC<{ className?: string }> = ({ className }) => (
 const BottleForScan: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 100 100" className={className}>
     <g transform="translate(30, 10) scale(0.9)">
-      <path d="M15,90 V40 H35 V90 Z" fill="#0F766E" opacity="0.9"/>
-      <path d="M15,40 C15,20 35,20 35,40 Z" fill="#0F766E" opacity="0.9"/>
+      <path d="M15,90 V40 H35 V90 Z" fill="#095E6E" opacity="0.9"/>
+      <path d="M15,40 C15,20 35,20 35,40 Z" fill="#095E6E" opacity="0.9"/>
       <rect x="20" y="10" width="10" height="15" fill="#1E293B"/>
     </g>
   </svg>
@@ -49,8 +49,8 @@ const BottleForScan: React.FC<{ className?: string }> = ({ className }) => (
 const PlanterIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 100 100" className={className}>
     <g transform="translate(25, 35) scale(1.2)">
-      <path d="M10,60 H40 L35,20 H15 Z" fill="#059669" />
-      <path d="M25,20 Q15,0 30,0" stroke="#10B981" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      <path d="M10,60 H40 L35,20 H15 Z" fill="#0B7285" />
+      <path d="M25,20 Q15,0 30,0" stroke="#0B7285" strokeWidth="3" fill="none" strokeLinecap="round"/>
     </g>
   </svg>
 );
@@ -76,7 +76,7 @@ const SplashScreen: React.FC = () => {
           </div>
 
           <div className="absolute bottom-5 left-0 right-0 text-center">
-            <p className="font-mono text-brand-primary-dark animate-text-analyzing-glitch">Analyzing...</p>
+            <p className="font-semibold text-brand-primary-dark animate-text-analyzing-glitch">Analyzing...</p>
             <p className="font-semibold text-brand-primary-dark animate-text-result">PET Detected ♻️ – Recyclable.</p>
           </div>
         </div>
