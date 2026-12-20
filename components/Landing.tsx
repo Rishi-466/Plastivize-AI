@@ -10,10 +10,10 @@ import SkeletonLoader from './common/SkeletonLoader';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
 import LanguageSwitcher from './common/LanguageSwitcher';
+import { ThemeToggle } from './common/ThemeToggle';
 
 interface LandingProps {
-    onLogin: () => void;
-    onSignUp: () => void;
+    onStart: () => void;
     onExplore: () => void;
     onNavigateToAbout: () => void;
     onNavigateToContact: () => void;
@@ -39,14 +39,13 @@ const InsightCard: React.FC<{ insight: Insight; onClick: () => void }> = ({ insi
     );
 };
 
-const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavigateToAbout, onNavigateToContact }) => {
+const Landing: React.FC<LandingProps> = ({ onStart, onExplore, onNavigateToAbout, onNavigateToContact }) => {
     const [insights, setInsights] = useState<Insight[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedInsight, setSelectedInsight] = useState<Insight | null>(null);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const headerRef = useRef<HTMLElement>(null);
-    const titleIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const { language } = useLanguage();
     const { t } = useTranslation();
 
@@ -69,36 +68,6 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    useEffect(() => {
-        const originalTitle = "PLASTIVIZE";
-        let titleIndex = 0;
-
-        const handleVisibilityChange = () => {
-            if (document.hidden && insights.length > 0) {
-                const alertTitles = insights.flatMap(insight => [originalTitle, insight.title]);
-                titleIntervalRef.current = setInterval(() => {
-                    titleIndex = (titleIndex + 1) % alertTitles.length;
-                    document.title = alertTitles[titleIndex];
-                }, 2000);
-            } else {
-                if (titleIntervalRef.current) {
-                    clearInterval(titleIntervalRef.current);
-                    titleIntervalRef.current = null;
-                }
-                document.title = originalTitle;
-            }
-        };
-
-        document.addEventListener('visibilitychange', handleVisibilityChange);
-
-        return () => {
-            document.removeEventListener('visibilitychange', handleVisibilityChange);
-            if (titleIntervalRef.current) {
-                clearInterval(titleIntervalRef.current);
-            }
-            document.title = originalTitle;
-        };
-    }, [insights]);
 
 
     const renderInsightSkeletons = () => (
@@ -122,14 +91,13 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 sm:hidden animate-modal-fade-in">
             <div className="flex justify-end p-4">
                 <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu">
-                    <CloseIcon className="w-8 h-8 text-white" />
+                    <CloseIcon className="w-8 h-8 text-snow" />
                 </button>
             </div>
             <nav className="flex flex-col items-center space-y-8 mt-16 text-center">
-                <button onClick={() => { onNavigateToAbout(); setIsMobileMenuOpen(false); }} className="text-white text-2xl font-bold hover:text-brand-primary-light transition-colors">{t('aboutUs')}</button>
-                <button onClick={() => { onNavigateToContact(); setIsMobileMenuOpen(false); }} className="text-white text-2xl font-bold hover:text-brand-primary-light transition-colors">{t('contactUs')}</button>
-                <button onClick={() => { onLogin(); setIsMobileMenuOpen(false); }} className="text-white text-2xl font-bold hover:text-brand-primary-light transition-colors">{t('login')}</button>
-                <button onClick={() => { onSignUp(); setIsMobileMenuOpen(false); }} className="mt-4 bg-brand-green text-white font-bold py-3 px-8 rounded-lg text-xl hover:bg-brand-primary-dark transition-colors">{t('signup')}</button>
+                <button onClick={() => { onNavigateToAbout(); setIsMobileMenuOpen(false); }} className="text-snow text-2xl font-bold hover:text-brand-primary-light transition-colors">{t('aboutUs')}</button>
+                <button onClick={() => { onNavigateToContact(); setIsMobileMenuOpen(false); }} className="text-snow text-2xl font-bold hover:text-brand-primary-light transition-colors">{t('contactUs')}</button>
+                <button onClick={() => { onStart(); setIsMobileMenuOpen(false); }} className="mt-4 bg-brand-green text-white font-bold py-3 px-8 rounded-lg text-xl hover:bg-brand-primary-dark transition-colors">{t('getStarted')}</button>
                 <div className="mt-8">
                     <LanguageSwitcher />
                 </div>
@@ -148,9 +116,9 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
         <div className="container mx-auto flex justify-between items-center">
           <Logo
             className="h-8 w-auto"
-            waveColor1={isScrolled ? '#10B981' : '#FFFFFF'}
-            waveColor2={isScrolled ? '#34D399' : '#FFFFFF'}
-            textColor={isScrolled ? '#059669' : '#FFFFFF'}
+            waveColor1={isScrolled ? undefined : '#FFFFFF'}
+            waveColor2={isScrolled ? undefined : '#FFFFFF'}
+            textColor={isScrolled ? undefined : '#FFFFFF'}
           />
           <div className="hidden sm:flex space-x-2 items-center">
              <LanguageSwitcher isScrolled={isScrolled} />
@@ -159,7 +127,7 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
               className={`font-semibold transition-colors px-4 py-2 rounded-md ${
                 isScrolled
                   ? 'text-brand-text-light hover:text-brand-text'
-                  : 'text-white hover:bg-white/10'
+                  : 'text-snow hover:bg-snow/10'
               }`}
             >
               {t('aboutUs')}
@@ -169,35 +137,26 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
               className={`font-semibold transition-colors px-4 py-2 rounded-md ${
                 isScrolled
                   ? 'text-brand-text-light hover:text-brand-text'
-                  : 'text-white hover:bg-white/10'
+                  : 'text-snow hover:bg-snow/10'
               }`}
             >
               {t('contactUs')}
             </button>
+            <ThemeToggle compact onDark={!isScrolled} />
             <button
-              onClick={onLogin}
-              className={`font-semibold transition-colors px-4 py-2 rounded-md ${
-                isScrolled
-                  ? 'text-brand-green hover:text-brand-green-dark'
-                  : 'text-white hover:bg-white/10'
-              }`}
-            >
-              {t('login')}
-            </button>
-            <button
-              onClick={onSignUp}
+              onClick={onStart}
               className={`font-bold py-2 px-4 rounded-lg transition duration-300 ${
                 isScrolled
                   ? 'bg-brand-green hover:bg-brand-green-dark text-white'
                   : 'bg-brand-green hover:bg-brand-primary-dark text-white'
               }`}
             >
-              {t('signup')}
+              {t('getStarted')}
             </button>
           </div>
           <div className="sm:hidden">
             <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open menu">
-                <HamburgerIcon className={`w-7 h-7 transition-colors ${isScrolled ? 'text-brand-text' : 'text-white'}`} />
+                <HamburgerIcon className={`w-7 h-7 transition-colors ${isScrolled ? 'text-brand-text' : 'text-snow'}`} />
             </button>
           </div>
         </div>
@@ -205,7 +164,7 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
 
       <main>
         {/* Hero Section */}
-        <section className="relative h-screen min-h-[600px] flex items-center justify-center text-white text-center overflow-hidden bg-slate-900">
+        <section className="relative h-screen min-h-[600px] flex items-center justify-center text-snow text-center overflow-hidden bg-black">
             {/* Video Background */}
             <video
                 autoPlay
@@ -226,14 +185,14 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
                 <h1 className="text-4xl md:text-6xl font-extrabold text-shadow mb-4 leading-tight">
                     <span dangerouslySetInnerHTML={{ __html: t('landing_title').replace('Positive Impact', '<span class="text-brand-primary-light animate-text-glow">Positive Impact</span>') }} />
                 </h1>
-                <p className="max-w-2xl mx-auto text-lg text-gray-200 text-shadow mb-8">
+                <p className="max-w-2xl mx-auto text-lg text-snow/90 text-shadow mb-8">
                 {t('landing_subtitle')}
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <button onClick={onSignUp} className="bg-brand-green hover:bg-brand-primary-dark text-white font-bold py-4 px-8 rounded-lg transition duration-300 text-lg w-full sm:w-auto animate-pulse-glow">
+                <button onClick={onStart} className="bg-brand-green hover:bg-brand-primary-dark text-white font-bold py-4 px-8 rounded-lg transition duration-300 text-lg w-full sm:w-auto animate-pulse-glow">
                     {t('getStarted')}
                 </button>
-                <button onClick={onExplore} className="bg-transparent hover:bg-white hover:text-brand-text text-white font-bold py-4 px-8 rounded-lg transition duration-300 text-lg border-2 border-white w-full sm:w-auto">
+                <button onClick={onExplore} className="bg-transparent hover:bg-snow hover:text-black text-snow font-bold py-4 px-8 rounded-lg transition duration-300 text-lg border-2 border-snow w-full sm:w-auto">
                     {t('exploreGlobe')}
                 </button>
                 </div>
@@ -268,7 +227,7 @@ const Landing: React.FC<LandingProps> = ({ onLogin, onSignUp, onExplore, onNavig
       {/* Footer */}
       <footer className="bg-white">
         <div className="container mx-auto py-8 px-4 md:px-8 lg:px-16 text-center text-brand-text-light text-sm">
-          <p>&copy; 2025 PLASTIVIZE. All rights reserved.</p>
+          <p>&copy; 2025 PLASTIVIZE. Points, badges and scans stay in this browser.</p>
           <p className="mt-2">Your Guide to a Greener Planet.</p>
         </div>
       </footer>

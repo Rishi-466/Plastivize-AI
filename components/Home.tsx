@@ -1,8 +1,7 @@
 
 
 import React from 'react';
-import type { View } from '../App';
-import { useUserData } from '../contexts/UserDataContext';
+import type { View } from '../services/pages';
 import Card from './common/Card';
 import { useTranslation } from '../hooks/useTranslation';
 
@@ -24,8 +23,6 @@ const FeatureCard: React.FC<{ emoji: string; title: string; description: string;
 );
 
 const Home: React.FC<HomeProps> = ({ navigateTo }) => {
-    const { userData } = useUserData();
-    const { username } = userData;
     const { t } = useTranslation();
 
     const featureCards = [
@@ -36,14 +33,13 @@ const Home: React.FC<HomeProps> = ({ navigateTo }) => {
         { view: 'guide' as View, emoji: '📖', title: t('feature_guide_title'), description: t('feature_guide_desc') },
         { view: 'database' as View, emoji: '📚', title: t('feature_database_title'), description: t('feature_database_desc') },
         { view: 'chatbot' as View, emoji: '💬', title: t('feature_chatbot_title'), description: t('feature_chatbot_desc') },
-        { view: 'community' as View, emoji: '🤝', title: t('feature_community_title'), description: t('feature_community_desc') },
         { view: 'marketplace' as View, emoji: '🛍️', title: t('feature_marketplace_title'), description: t('feature_marketplace_desc') }
     ];
     
     return (
         <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12 animate-fade-in-up">
-                <h1 className="text-5xl md:text-6xl font-extrabold text-brand-text">{t('homeTitle', { username: username || '' })}</h1>
+                <h1 className="text-5xl md:text-6xl font-extrabold text-brand-text">{t('homeTitle', { username: '' }).replace(/[,،]\s*!/, '!')}</h1>
                 <p className="mt-4 text-xl text-brand-text-light">{t('homeSubtitle')}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -176,7 +176,7 @@ const ROUTES: [string, string, string | null][] = [
   ['hello', 'greeting', null], ['thanks!', 'thanks', null], ['bye', 'bye', null],
   ['take me to the scanner', 'navigate', 'scanner'], ['open the dashboard', 'navigate', 'dashboard'],
   ['show me the globe', 'navigate', 'globe'], ['go to the marketplace', 'navigate', 'marketplace'],
-  ['Can you open the footprint calculator', 'navigate', 'calculator'], ['go to my profile', 'navigate', 'profile'],
+  ['Can you open the footprint calculator', 'navigate', 'calculator'], ['go to my profile', 'navigate', 'data'],
   ['Give me a fun fact about plastic.', 'fact', null], ['tell me an interesting fact', 'fact', null],
   ['Can I recycle PET in London, UK?', 'rules', 'PET@London, UK'], ['how do I recycle PP in Mumbai', 'rules', 'PP@Mumbai'],
   ['is styrofoam recyclable in Berlin', 'rules', 'PS@Berlin'],

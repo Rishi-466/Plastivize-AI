@@ -40,8 +40,7 @@ const VIEWS: [RegExp, View][] = [
   [/\b(marketplace|market|rewards?|shop)\b/, 'marketplace'],
   [/\b(material database|database|alternatives|materials)\b/, 'database'],
   [/\b(recycling guide|guide|rules)\b/, 'guide'],
-  [/\b(community|challenges?)\b/, 'community'],
-  [/\b(profile|account|settings)\b/, 'profile'],
+  [/\b(my data|your data|profile|account|settings|privacy)\b/, 'data'],
   [/\b(about)\b/, 'about'],
   [/\b(contact|support)\b/, 'contact'],
   [/\b(chat|assistant)\b/, 'chatbot'],
@@ -122,9 +121,9 @@ export async function retrieve(message: string, method: 'minilm' | 'tfidf' = 'mi
 }
 
 const LABEL: Record<View, string> = {
-  home: 'Home', scanner: 'the Scanner', dashboard: 'your Dashboard', calculator: 'the Footprint Calculator', chatbot: 'the chat',
-  community: 'Community', globe: 'the Globe', profile: 'your Profile', about: 'About', contact: 'Contact', guide: 'the Recycling Guide',
-  marketplace: 'the Marketplace', database: 'the Material Database',
+  landing: 'the start page', home: 'Home', scanner: 'the Scanner', dashboard: 'your Dashboard', calculator: 'the Footprint Calculator', chatbot: 'the chat',
+  globe: 'the Globe', data: 'Your data', about: 'How it works', contact: 'Contact', guide: 'the Recycling Guide',
+  marketplace: 'Rewards', database: 'the Material Database',
 };
 
 async function rulesReply(message: string): Promise<string> {
