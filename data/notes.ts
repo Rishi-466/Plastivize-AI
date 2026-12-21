@@ -96,5 +96,5 @@ export const NOTES: Note[] = [
   { id: 'ai', examples: ['does this app use chatgpt', 'is this an ai chatbot', 'what ai does plastivize use', 'does it use a large language model', 'is my question sent to an ai'],
     answer: 'No ChatGPT or other large language model. The scanner is a small model (DINOv2-small with a classifier) that runs in your browser. This chat picks the closest written note. Everything else is written notes, formulas or published data.' },
   { id: 'author', examples: ['who made plastivize', 'who built this app', 'who is the developer', 'where is the source code', 'is plastivize open source'],
-    answer: 'Plastivize was made by Nikshith Nooka (Malla Reddy University). The code is on GitHub: [nikshith-nooka/Plastivize-AI](https://github.com/nikshith-nooka/Plastivize-AI).' },
+    answer: 'Plastivize was made by Namburi Rishika (founder and product lead) and Nooka Nikshith (lead AI engineer and system architect). The code is on GitHub: [nikshith-nooka/Plastivize-AI](https://github.com/nikshith-nooka/Plastivize-AI).' },
 ];
