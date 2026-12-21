@@ -198,8 +198,8 @@
     "top1": 0.797,
     "top3": 1,
     "turned_away": 0.188,
-    "off_topic_turned_away": "12/16",
-    "off_ok": 0.75
+    "off_topic_turned_away": "13/16",
+    "off_ok": 0.8125
    },
    {
     "threshold": 0.625,
@@ -514,13 +514,13 @@
    "q": "is the plastic around my mineral water okay for the recycling bin",
    "expected": "pet",
    "got": "clean",
-   "score": 0.616
+   "score": 0.619
   },
   {
    "q": "washing-up liquid bottle, can I put it in recycling",
    "expected": "hdpe",
    "got": "clean",
-   "score": 0.775
+   "score": 0.777
   },
   {
    "q": "we are redoing the bathroom and have old plastic pipes to get rid of",
@@ -538,7 +538,7 @@
    "q": "does a bit of leftover sauce in a tub matter when recycling",
    "expected": "clean",
    "got": "pp",
-   "score": 0.56
+   "score": 0.561
   },
   {
    "q": "do plant-based compostable cups break down in the garden",
@@ -550,7 +550,7 @@
    "q": "are there little bits of plastic in our food",
    "expected": "microplastics",
    "got": "enzymes",
-   "score": 0.682
+   "score": 0.679
   },
   {
    "q": "is it legal to sell plastic straws in Delhi",
@@ -562,13 +562,13 @@
    "q": "what do I get for scanning things",
    "expected": "points",
    "got": "scanner",
-   "score": 0.727
+   "score": 0.724
   },
   {
    "q": "how did you get the kg number for my weekly plastic",
    "expected": "calculator",
    "got": "codes",
-   "score": 0.553
+   "score": 0.549
   }
  ],
  "routing": {
