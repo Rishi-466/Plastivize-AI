@@ -23,3 +23,11 @@ describe('security headers', () => {
     expect(h['Permissions-Policy']).toContain('geolocation=()');
   });
 });
+
+describe('styles', () => {
+  it('allow style attributes but no inline <style> elements', () => {
+    expect(csp).toMatch(/style-src 'self'( 'sha256-[^']+')*;/);
+    expect(csp).not.toMatch(/style-src [^;]*'unsafe-inline'/);
+    expect(csp).toContain("style-src-attr 'unsafe-inline'");
+  });
+});
