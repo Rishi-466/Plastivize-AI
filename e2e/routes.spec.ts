@@ -44,6 +44,8 @@ test('menu links change the address, and back returns', async ({ page, isMobile 
 
 test('old demo sign-in progress becomes guest data, and "Delete everything" removes it', async ({ page }) => {
   await page.goto('/home');
+  // Wait for the app to start: its first save (nothing to keep yet) must not land after the old data is planted.
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   await page.evaluate(() => {
     const d = (n: number) => ({ username: 'old', stats: { itemsScanned: n, ecoPoints: n * 10, co2Saved: 0 }, unlockedAchievements: [], unlockedMarketplaceItems: [], scanHistory: [], activityLog: [] });
     localStorage.setItem('plastivize_userdata', JSON.stringify(d(2)));
