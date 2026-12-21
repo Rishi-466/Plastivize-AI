@@ -46,7 +46,7 @@ const LeftPanel: React.FC<LeftPanelProps> = ({ onClose, navigateTo, current }) =
     return (
         <aside className="w-80 lg:w-[400px] bg-white h-full flex flex-col p-4 sm:p-6 lg:p-8 shadow-2xl md:shadow-none md:border-r md:border-gray-200 flex-shrink-0 overflow-y-auto">
             <div className="flex items-center justify-between mb-8 sm:mb-12">
-                <a href={PATHS.home} onClick={e => { e.preventDefault(); navigateTo('home'); }} aria-label="Go to homepage">
+                <a href={PATHS.home} onClick={e => { e.preventDefault(); navigateTo('home'); }} aria-label="Plastivize home">
                     <Logo className="h-10 sm:h-14 w-auto" />
                 </a>
                  <div className="flex items-center gap-2">

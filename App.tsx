@@ -116,7 +116,7 @@ const App: React.FC = () => {
 
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="md:hidden flex-shrink-0 sticky top-0 z-20 bg-white/80 backdrop-blur-sm shadow-sm p-4 flex items-center justify-between">
-          <a href={PATHS.home} onClick={e => { e.preventDefault(); navigateTo('home'); }} aria-label="Go to homepage"><Logo className="h-9 w-auto" /></a>
+          <a href={PATHS.home} onClick={e => { e.preventDefault(); navigateTo('home'); }} aria-label="Plastivize home"><Logo className="h-9 w-auto" /></a>
           <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open menu">
             <HamburgerIcon className="w-7 h-7 text-brand-text" />
           </button>
