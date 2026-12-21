@@ -7,3 +7,14 @@
   html.dark { color-scheme: dark; }
   body { @apply bg-neutral-50 text-neutral-900 font-sans antialiased; }
 }
+
+/* People who ask for less motion get none: animations jump to their end state (fade-ins land fully visible). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
