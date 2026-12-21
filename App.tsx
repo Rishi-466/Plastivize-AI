@@ -1,10 +1,8 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import Home from './components/Home';
 import Scanner from './components/Scanner';
-import Dashboard from './components/Dashboard';
 import Calculator from './components/Calculator';
 import Chatbot from './components/Chatbot';
-import Globe from './components/Globe';
 import About from './components/About';
 import Contact from './components/Contact';
 import YourData from './components/YourData';
@@ -21,6 +19,11 @@ import Marketplace from './components/Marketplace';
 import MaterialDatabase from './components/MaterialDatabase';
 import { useNavigation } from './contexts/NavigationContext';
 import { PATHS, pageOf, applyPageMeta, type View } from './services/pages';
+import Loader from './components/common/Loader';
+
+// The globe (three.js) and the charts (Recharts) are most of the code: load them only when their screen opens.
+const Dashboard = lazy(() => import('./components/Dashboard'));
+const Globe = lazy(() => import('./components/Globe'));
 
 export type { View };
 
@@ -64,7 +67,7 @@ const App: React.FC = () => {
     switch (view) {
       case 'home': return <Home navigateTo={navigateTo} />;
       case 'scanner': return <Scanner navigateTo={navigateTo} onBack={goHome} />;
-      case 'dashboard': return <Dashboard onBack={goHome} />;
+      case 'dashboard': return <Suspense fallback={<Loader message="Loading…" />}><Dashboard onBack={goHome} /></Suspense>;
       case 'calculator': return <Calculator onBack={goHome} />;
       case 'chatbot': return <Chatbot onBack={goHome} />;
       case 'about': return <About onBack={goHome} />;
@@ -97,7 +100,7 @@ const App: React.FC = () => {
   if (view === 'globe') {
     return (
       <div className="h-screen w-screen bg-black animate-app-fade-in">
-        <Globe onBack={goHome} />
+        <Suspense fallback={<Loader message="Loading…" />}><Globe onBack={goHome} /></Suspense>
       </div>
     );
   }
