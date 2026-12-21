@@ -98,3 +98,10 @@ test('a scan runs the trained model in the browser and says so', async ({ page }
   // Either it answers ("Probably ...") or, when unsure, asks; both say where the answer came from.
   await expect(page.getByText(/Source: trained model/)).toBeVisible({ timeout: 90_000 });
 });
+
+test('on the chat screen the floating chat button is not drawn over the chat box', async ({ page }) => {
+  await page.goto('/chat');
+  await expect(page.getByRole('button', { name: 'Send' })).toBeVisible();
+  await page.waitForTimeout(1_500); // the floating button slides in after 1 s on other screens
+  await expect(page.getByRole('button', { name: 'Open chat' })).toHaveCount(0);
+});

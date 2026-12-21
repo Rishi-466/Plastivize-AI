@@ -131,7 +131,8 @@ const App: React.FC = () => {
           </div>
         </main>
       </div>
-      <ChatbotWidget />
+      {/* The chat screen has its own box; the floating button would cover its Send button on phones. */}
+      {view !== 'chatbot' && <ChatbotWidget />}
     </div>
   );
 };
