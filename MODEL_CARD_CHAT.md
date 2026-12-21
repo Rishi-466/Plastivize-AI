@@ -9,8 +9,8 @@
 | Option | Result |
 |---|---|
 | Qwen2.5-0.5B (int8), 8 recycling questions | About 7 of 8 answers wrong or misleading by our reading, for example that foam cups and plastic bags go in the recycling bin. 2.2 to 5.8 s per answer in Node |
-| Notes with word matching | Development questions: 78% right, 22% turned away |
-| Notes with MiniLM | Development questions: 100% right (see the warning below) |
+| Notes with word matching | Development questions: 71.9% right, 26.6% turned away (best threshold 0.7; 78.1% / 21.9% at 0.625 before the app notes) |
+| Notes with MiniLM | Development questions: 98.4% right (100% before the app notes; see the warning below) |
 
 Replies are in `ml/reports/llm_trial.json`.
 
@@ -18,7 +18,7 @@ Replies are in `ml/reports/llm_trial.json`.
 
 | Questions | Right note first | In the first three | Off-topic refused |
 |---|---|---|---|
-| Development (64, plus 16 off-topic) | 100% | 100% | 16/16 |
+| Development (64, plus 16 off-topic) | 98.4% | 100% | 16/16 |
 | **Fresh test (32, plus 10 off-topic)** | **68.8%** | **84.4%** | **8/10** |
 
 The development questions were used to write the examples, so only the fresh test says how it does on new wording. Rule-based routing was right on 20 of 20. After the test we added a reply for "where is my nearest recycling centre" and a hint when two notes are close; the figures above are from before that. All questions were written by the author, not collected from users.
