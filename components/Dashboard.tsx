@@ -23,8 +23,9 @@ const StatCard: React.FC<{ value: string; label: string; icon: React.ReactNode }
 );
 
 const Badge: React.FC<{ icon: string; name: string; description: string; isUnlocked: boolean; }> = ({ icon, name, description, isUnlocked }) => (
-    <div className={`flex flex-col items-center text-center transition-all duration-300 ${isUnlocked ? 'opacity-100' : 'opacity-40 grayscale'}`}>
-        <div className="relative w-24 h-24">
+    <div className="flex flex-col items-center text-center">
+        {/* Only the picture fades when locked; the words keep full contrast. */}
+        <div className={`relative w-24 h-24 transition-all duration-300 ${isUnlocked ? '' : 'opacity-40 grayscale'}`}>
             <svg viewBox="0 0 100 120" className="w-full h-full drop-shadow-lg">
                 <defs>
                     <linearGradient id={`grad-${name}`} x1="0%" y1="0%" x2="0%" y2="100%">
