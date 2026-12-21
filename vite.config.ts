@@ -55,5 +55,8 @@ export default defineConfig({
     exclude: ['e2e/**', 'node_modules/**'],
     setupFiles: ['tests/setup.ts'],
     testTimeout: 60000,
+    reporters: process.env.CI ? ['default', ['junit', { outputFile: 'test-results/unit-junit.xml' }]] : ['default'],
+    // Line coverage of the logic files (services/, data/, lib/, the Worker); screens are covered by the e2e tests.
+    coverage: { provider: 'v8', include: ['services/**', 'data/**', 'lib/**', 'cloudflare/**/*.{js,mjs}'], reporter: ['text-summary', 'json-summary'] },
   },
 });
