@@ -2,6 +2,7 @@ import path from 'path';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { APP_ROUTES } from './cloudflare/routes.js';
 
 export default defineConfig({
   server: {
@@ -26,6 +27,8 @@ export default defineConfig({
         globIgnores: ['models/dinov2-small/**', 'models/whisper-tiny/**'],
         // Files (sitemap.xml, a missing .js) and /api/ are never answered with the app's page.
         navigateFallbackDenylist: [/\.[^/]*$/, /^\/api\//],
+        // Only the app's own screens: an unknown address goes to the network and gets the Worker's real 404.
+        navigateFallbackAllowlist: [APP_ROUTES],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
         runtimeCaching: [
           {
