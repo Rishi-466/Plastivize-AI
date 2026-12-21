@@ -8,6 +8,7 @@
   Models -> public/models/   (committed; this just re-creates them)
     dinov2-small/  onnx-community/dinov2-small (facebook/dinov2-small, Apache-2.0), int8 ONNX
     minilm/        Xenova/all-MiniLM-L6-v2 (sentence-transformers, Apache-2.0), int8 ONNX
+    whisper-tiny/  onnx-community/whisper-tiny (openai/whisper-tiny, Apache-2.0), int8 ONNX, voice input
 
 Every dataset file is checked against the SHA-256 that Mendeley publishes for it, and the list of files with
 their checksums is written to ml/data_manifest.json. Later runs fail if a file's checksum differs from the
@@ -34,6 +35,10 @@ MODEL_FILES = {
                      ["config.json", "preprocessor_config.json", "onnx/model_quantized.onnx"]),
     "minilm": ("Xenova/all-MiniLM-L6-v2", "751bff37182d3f1213fa05d7196b954e230abad9",
                ["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "onnx/model_quantized.onnx"]),
+    "whisper-tiny": ("onnx-community/whisper-tiny", "ff4177021cc41f7db950912b73ea4fdf7d01d8e7",
+                     ["config.json", "generation_config.json", "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json",
+                      "special_tokens_map.json", "added_tokens.json", "normalizer.json",
+                      "onnx/encoder_model_quantized.onnx", "onnx/decoder_model_merged_quantized.onnx"]),
 }
 
 
