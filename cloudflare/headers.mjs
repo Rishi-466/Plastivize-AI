@@ -10,8 +10,9 @@ export const GLOBE_STYLES = [
   'sha256-GRFgt45UbKYCV14/Fqy6H9EB3zlAwSnH4xbsYt03Q6M=',
 ];
 
+/** Hashes every inline script (any case, any attributes) in the built page; scripts with src are 'self'. */
 export function securityHeaders(page) {
-  const hashes = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+  const hashes = [...page.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'wasm-unsafe-eval' blob: ${hashes.join(' ')}`.trim(),

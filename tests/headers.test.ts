@@ -12,6 +12,11 @@ describe('security headers', () => {
     expect(csp).toContain(`'sha256-${hash}'`);
     expect(csp).not.toMatch(/script-src[^;]*'unsafe-(inline|eval)'/);
   });
+  it('hash inline scripts written in any case or with attributes, and never scripts with src', () => {
+    const other = securityHeaders('<SCRIPT type="text/javascript">a()</SCRIPT ><script src="/x.js"></script>')['Content-Security-Policy'];
+    expect(other).toContain(`'sha256-${createHash('sha256').update('a()').digest('base64')}'`);
+    expect(other.match(/'sha256-/g)?.length).toBe(1 + 4); // a() plus the four globe styles
+  });
   it('forbid framing, plugins and other origins except the place search', () => {
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
