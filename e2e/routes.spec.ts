@@ -105,3 +105,12 @@ test('on the chat screen the floating chat button is not drawn over the chat box
   await page.waitForTimeout(1_500); // the floating button slides in after 1 s on other screens
   await expect(page.getByRole('button', { name: 'Open chat' })).toHaveCount(0);
 });
+
+test('going offline shows what still works', async ({ page, context }) => {
+  await page.goto('/guide');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await context.setOffline(true);
+  await expect(page.getByRole('status').filter({ hasText: "You're offline" })).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.getByRole('status').filter({ hasText: "You're offline" })).toHaveCount(0);
+});

@@ -20,6 +20,7 @@ import MaterialDatabase from './components/MaterialDatabase';
 import { useNavigation } from './contexts/NavigationContext';
 import { PATHS, pageOf, applyPageMeta, type View } from './services/pages';
 import Loader from './components/common/Loader';
+import OfflineNotice from './components/common/OfflineNotice';
 
 // The globe (three.js) and the charts (Recharts) are most of the code: load them only when their screen opens.
 const Dashboard = lazy(() => import('./components/Dashboard'));
@@ -86,6 +87,7 @@ const App: React.FC = () => {
     return (
       <div className="min-h-screen animate-app-fade-in">
         <ToastContainer />
+        <OfflineNotice />
         <Landing
           onStart={() => navigateTo('home')}
           onExplore={() => navigateTo('globe')}
@@ -101,6 +103,7 @@ const App: React.FC = () => {
     return (
       <div className="h-screen w-screen bg-black animate-app-fade-in">
         <Suspense fallback={<Loader message="Loading…" />}><Globe onBack={goHome} /></Suspense>
+        <OfflineNotice />
       </div>
     );
   }
@@ -108,6 +111,7 @@ const App: React.FC = () => {
   return (
     <div className="h-screen bg-brand-gray flex relative animate-app-fade-in">
       <ToastContainer />
+      <OfflineNotice />
 
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-black/40 z-30 md:hidden" onClick={() => setIsMobileMenuOpen(false)} aria-hidden="true" />
