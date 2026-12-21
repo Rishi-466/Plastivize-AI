@@ -30,3 +30,10 @@ test('axe: landing page after the intro, and the globe controls', async ({ page 
   ({ violations } = await new AxeBuilder({ page }).exclude('canvas').analyze());
   expect(violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
 });
+
+test('headings do not skip levels on the home screen', async ({ page }) => {
+  await page.goto('/home');
+  await expect(page.locator('h1')).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).withRules(['heading-order']).analyze();
+  expect(violations.map(v => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+});

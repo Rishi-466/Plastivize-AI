@@ -17,7 +17,7 @@ const FeatureCard: React.FC<{ emoji: string; title: string; description: string;
         className="cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group text-center flex flex-col items-center p-6 h-full"
     >
         <div className="text-6xl mb-4 transition-transform duration-300 group-hover:scale-110">{emoji}</div>
-        <h3 className="text-xl font-bold text-brand-text">{title}</h3>
+        <h2 className="text-xl font-bold text-brand-text">{title}</h2>
         <p className="mt-2 text-base text-brand-text-light flex-grow">{description}</p>
     </Card>
 );
