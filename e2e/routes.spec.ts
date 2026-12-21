@@ -58,6 +58,9 @@ test('old demo sign-in progress becomes guest data, and "Delete everything" remo
   await expect(page.getByRole('status')).toContainText('Deleted');
   await expect(page.getByText('Items scanned: 0')).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('plastivize_')))).toEqual([]);
+  await page.reload(); // nothing may be written back on the next visit
+  await expect(page.getByText('Items scanned: 0')).toBeVisible();
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('plastivize_')))).toEqual([]);
 });
 
 test('an error shows an icon and words', async ({ page }) => {

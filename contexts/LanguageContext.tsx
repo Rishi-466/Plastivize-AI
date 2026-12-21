@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, ReactNode, useEffect, useCallback } from 'react';
+import React, { createContext, useState, useContext, ReactNode, useCallback } from 'react';
 
 // FIX: Added 'as const' to ensure TypeScript infers the 'code' property as a literal type ('en' | 'hi' | ...) instead of a generic string. This satisfies the 'LanguageCode' type requirement.
 export const supportedLanguages = [
@@ -40,16 +40,14 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     return 'en';
   });
 
-  useEffect(() => {
+  // Saved only when the person picks a language, so "Delete everything" stays deleted after a reload.
+  const setLanguage = useCallback((lang: LanguageCode) => {
+    setLanguageState(lang);
     try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
     } catch (error) {
       console.error("Could not save language to localStorage", error);
     }
-  }, [language]);
-
-  const setLanguage = useCallback((lang: LanguageCode) => {
-    setLanguageState(lang);
   }, []);
 
   return (
