@@ -27,6 +27,20 @@ const shuffleArray = (array: any[]) => {
     return array;
 }
 
+/** Without WebGL (old phones, graphics turned off) three.js throws; the rest of the page must still work. */
+class NoWebGL extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <p role="status" className="absolute inset-x-4 top-24 z-10 rounded-lg bg-white/90 p-4 text-center text-slate-800">
+        This browser can't draw the 3D globe. You can still search for a place to see its plastic waste figures.
+      </p>
+    );
+  }
+}
+
 const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const [analysisResult, setAnalysisResult] = useState<GeoAnalysisResult | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -139,6 +153,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   return (
     <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-black">
       {globeDimensions.width > 0 && (
+        <NoWebGL>
           <Globe
             ref={globeEl}
             width={globeDimensions.width}
@@ -169,6 +184,7 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             labelResolution={2}
             onLabelClick={(label: object) => handleCityClick(label as City)}
           />
+        </NoWebGL>
       )}
 
       {/* Header: Back Button and Search Bar */}
