@@ -92,7 +92,7 @@ export const NOTES: Note[] = [
   { id: 'languages', examples: ['what languages does the app support', 'can I use plastivize in hindi', 'how do I change the language', 'is there a telugu version', 'are the answers in my language'],
     answer: 'Menus come in 12 languages: English, Hindi, Telugu, Tamil, Bengali, Marathi, Gujarati, Kannada, Malayalam, Odia, Punjabi and Assamese. Pick one with the language button. Guides, facts and chat answers are in English.' },
   { id: 'voice', examples: ['can I talk to the chat', 'how do I use voice input', 'can the app read answers out loud', 'how does the microphone work', 'can I speak my question'],
-    answer: 'Tap the microphone in the chat to speak your question, and the speaker button to hear an answer read aloud. Both depend on what your browser supports.' },
+    answer: 'Tap the microphone in the chat, speak, and tap it again. A small speech model (Whisper tiny) turns your words into text in your browser; it is downloaded once (about 41 MB) and then works offline. The speaker button reads an answer aloud if your device has a voice installed.' },
   { id: 'ai', examples: ['does this app use chatgpt', 'is this an ai chatbot', 'what ai does plastivize use', 'does it use a large language model', 'is my question sent to an ai'],
     answer: 'No ChatGPT or other large language model. The scanner is a small model (DINOv2-small with a classifier) that runs in your browser. This chat picks the closest written note. Everything else is written notes, formulas or published data.' },
   { id: 'author', examples: ['who made plastivize', 'who built this app', 'who is the developer', 'where is the source code', 'is plastivize open source'],

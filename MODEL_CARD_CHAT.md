@@ -30,4 +30,4 @@ On 21 December 2026 eleven notes about the app itself were added (offline use, y
 - About one new question in three gets the wrong note. Recycling questions about an item can get the general "empty, clean, dry" answer.
 - English only. It does not know local rules, centres or collection days.
 - It does not remember earlier messages.
-- Voice input uses the browser's speech recognition, which in some browsers sends audio to the browser's maker.
+- Voice input uses Whisper tiny (`public/models/whisper-tiny`, 8-bit ONNX) in the browser; no audio leaves the device. Its accuracy here was checked only on a few spoken English questions.

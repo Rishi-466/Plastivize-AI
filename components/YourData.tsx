@@ -67,7 +67,7 @@ const YourData: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <ul className="mt-3 list-disc space-y-1 pl-5">
             <li>Photos are read in your browser and never uploaded.</li>
             <li>A place name you type on the globe goes to Open-Meteo to find it on the map.</li>
-            <li>Voice input uses your browser's own speech feature, which may send audio to the browser's maker. Typing avoids that.</li>
+            <li>Nothing from voice input: your words are turned into text by a speech model (Whisper tiny) in your browser, and the recording is not kept.</li>
           </ul>
         </Card>
         <Card>
