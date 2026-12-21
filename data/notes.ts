@@ -7,7 +7,7 @@ export const GREETING = 'Hi! I can help you sort and recycle plastics. Ask me th
 export const THANKS = 'You\'re welcome! Every item sorted right helps.';
 export const BYE = 'Bye for now, and happy recycling!';
 export const LOCAL = 'I don\'t have a list of local recycling centres or collection days. Your council or waste service website has both. I can tell you how to sort an item: try "Can I recycle yogurt pots?".';
-export const NOT_SURE = 'I\'m not sure about that one. I know about plastic types, recycling, reuse ideas and this app. Try "What does the number 5 mean?" or "How do I recycle plastic bags?". For local rules, check your council\'s website.';
+export const NOT_SURE = 'I\'m not sure about that one. I know about plastic types, recycling, reuse ideas and this app. Try "What does the number 5 mean?" or "How do I recycle plastic bags?". For local rules, check your council\'s website. Something wrong with the app? [Report a problem](https://github.com/nikshith-nooka/Plastivize-AI/issues/new).';
 
 export const NOTES: Note[] = [
   { id: 'codes', examples: ['what do the numbers in the recycling triangle mean', 'what is the resin code', 'what does the number on the bottom of plastic mean', 'plastic recycling symbols explained', 'what does the number in the arrows mean', 'what do plastic numbers one to seven mean', 'which plastic is which number', 'what is the small triangle symbol on packaging'],
@@ -64,7 +64,7 @@ export const NOTES: Note[] = [
     answer: 'India banned a list of single-use plastic items, such as plastic cutlery, straws, plates and earbuds with plastic sticks, from 1 July 2022. Plastic carry bags must be at least 120 microns thick since 31 December 2022.' },
   { id: 'enzymes', examples: ['can bacteria eat plastic', 'plastic eating enzyme', 'is there a bug that eats plastic', 'is there bacteria that eats plastic', 'can enzymes recycle bottles', 'scientists plastic eating microbe'],
     answer: 'Yes, for PET: in 2016 scientists described a bacterium, Ideonella sakaiensis, that can feed on PET, and in 2020 an engineered enzyme broke down at least 90% of PET in 10 hours. It works for PET only, not plastics in general.' },
-  { id: 'scanner', examples: ['how does the scanner work', 'how do I scan an item', 'how accurate is the scanner', 'what can the camera identify', 'how do I identify a plastic with my phone', 'which plastics can the app recognise', 'how do I take a photo of an item'],
+  { id: 'scanner', examples: ['how does the scanner work', 'how do I scan an item', 'what can the camera identify', 'how do I identify a plastic with my phone', 'how do I take a photo of an item'],
     answer: 'Open the Scanner, take or upload a photo of one plastic item, and tap Analyze. The app suggests one of six plastic types (PET, HDPE, PVC, LDPE, PP or PS). If it isn\'t sure, it asks you to pick, and your answer helps it improve. Checking the number on the item is always the surest way.' },
   { id: 'points', examples: ['how do I earn eco points', 'what are eco points for', 'how does the marketplace work', 'how do I unlock rewards', 'how many points do I get per scan', 'what can I spend my points on', 'how do I get badges'],
     answer: 'You earn 10 Eco-Points for each item you scan. Spend them in the Marketplace to unlock upcycled designs, and collect badges for 1, 10 and 50 scans.' },
@@ -74,4 +74,27 @@ export const NOTES: Note[] = [
     answer: 'The calculator multiplies your weekly bottles, bags and containers by typical published weights (9.25 g, 8.12 g and 31.5 g) to estimate kilograms a month. The average shown is all plastic packaging per person in the EU, from Eurostat.' },
   { id: 'privacy', examples: ['is my data private', 'where are my photos sent', 'does the app upload my pictures', 'do you store my photos', 'is my scan history sent anywhere', 'who can see my data'],
     answer: 'Your photos are analysed on your device and are not uploaded. Your points, scans and feedback are stored in this browser. Only place searches go to a free public map service.' },
+  // Help about the app itself; every answer restates readme.md (what the app does, what needs the internet, limits).
+  { id: 'offline', examples: ['does plastivize work offline', 'can I use the app without internet', 'does it need wifi', 'can I install the app on my phone', 'how do I install plastivize', 'how do I add plastivize to my home screen', 'what needs an internet connection'],
+    answer: 'After the first visit Plastivize works offline: the app, the chat and the guides are stored in your browser, and the scanner\'s model is stored after your first scan (about 23 MB). Searching for a place and links to sources need the internet. To install it, use your browser\'s "Install app" or "Add to Home Screen".' },
+  { id: 'your-data', examples: ['how do I delete my data', 'how do I download my data', 'how do I reset my points', 'can I export my scan history', 'how do I clear everything the app saved', 'where can I see what the app stores'],
+    answer: 'Open Your data from the menu. It shows what Plastivize keeps in this browser, lets you download it as a file, and has one button to delete all of it.' },
+  { id: 'report', examples: ['how do I report a bug', 'the app is broken', 'how can I give feedback', 'how do I contact the developer', 'something is not working', 'the scanner gave a wrong answer, where do I tell you'],
+    answer: 'Please [report a problem](https://github.com/nikshith-nooka/Plastivize-AI/issues/new) on GitHub, or use the Contact page, which opens one for you. Messages become public issues, so leave out personal details.' },
+  { id: 'accounts', examples: ['do I need an account', 'how do I sign up', 'how do I log in', 'is plastivize free', 'does it cost anything', 'do I need an api key'],
+    answer: 'Plastivize is free and has no accounts, sign-up or keys. Everything is kept in this browser only.' },
+  { id: 'accuracy', examples: ['how accurate is the scanner', 'how often is the scanner right', 'can I trust the scan result', 'how good is the plastic detector', 'what is the accuracy of the model'],
+    answer: 'On 336 test photos from its training source the scanner was right 90.5% of the time. On 24 unrelated photos it got 12 right. Treat a scan as a first guess and check the number in the recycling triangle.' },
+  { id: 'unsure', examples: ['why does it say probably', 'why does the scanner ask me to pick', 'what happens when the scanner is not sure', 'why do I have to choose the type myself', 'what does we are not completely sure mean'],
+    answer: 'A photo can\'t prove what an item is made of, so a result says "Probably ..." until you check the number on the item. When the model is less sure than its threshold, it asks you to pick the type instead. Your answer is saved on this device.' },
+  { id: 'limits', examples: ['which plastics can the scanner recognise', 'can it detect number 7 plastic', 'does the scanner know every plastic', 'can it scan glass or metal', 'does it know my council rules'],
+    answer: 'The scanner knows six plastic types: PET (1), HDPE (2), PVC (3), LDPE (4), PP (5) and PS (6). It doesn\'t know type 7, glass or metal. Recycling rules are general; your council\'s rules decide.' },
+  { id: 'languages', examples: ['what languages does the app support', 'can I use plastivize in hindi', 'how do I change the language', 'is there a telugu version', 'are the answers in my language'],
+    answer: 'Menus come in 12 languages: English, Hindi, Telugu, Tamil, Bengali, Marathi, Gujarati, Kannada, Malayalam, Odia, Punjabi and Assamese. Pick one with the language button. Guides, facts and chat answers are in English.' },
+  { id: 'voice', examples: ['can I talk to the chat', 'how do I use voice input', 'can the app read answers out loud', 'how does the microphone work', 'can I speak my question'],
+    answer: 'Tap the microphone in the chat to speak your question, and the speaker button to hear an answer read aloud. Both depend on what your browser supports.' },
+  { id: 'ai', examples: ['does this app use chatgpt', 'is this an ai chatbot', 'what ai does plastivize use', 'does it use a large language model', 'is my question sent to an ai'],
+    answer: 'No ChatGPT or other large language model. The scanner is a small model (DINOv2-small with a classifier) that runs in your browser. This chat picks the closest written note. Everything else is written notes, formulas or published data.' },
+  { id: 'author', examples: ['who made plastivize', 'who built this app', 'who is the developer', 'where is the source code', 'is plastivize open source'],
+    answer: 'Plastivize was made by Nikshith Nooka (Malla Reddy University). The code is on GitHub: [nikshith-nooka/Plastivize-AI](https://github.com/nikshith-nooka/Plastivize-AI).' },
 ];

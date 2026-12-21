@@ -19,7 +19,7 @@ import { buildIndex, search } from './retrieval';
 import { cosine, embed, remember } from './textModel';
 
 export const NOTE_THRESHOLD = 0.425; // MiniLM cosine, chosen on the development questions (scripts/eval_chat.ts)
-export const TFIDF_THRESHOLD = 0.625; // TF-IDF cosine, same questions; used only if the model cannot load
+export const TFIDF_THRESHOLD = 0.7; // TF-IDF cosine, same questions; used only if the model cannot load
 
 export const DOCS = NOTES.flatMap(n => n.examples.map(text => ({ note: n, text })));
 

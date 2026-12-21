@@ -78,7 +78,7 @@ docs/                  Diagrams and screenshots
 | Baseline: colour histogram + logistic regression, same photos | 47.0% right, macro-F1 0.467 |
 | Baseline: always the most common type, same photos | 22.3% right, macro-F1 0.061 |
 | Scanner, 24 unrelated photos | **12 of 24 right** |
-| Chat, 32 new questions | 68.8% right, 87.5% in the first three |
+| Chat, 32 new questions | 68.8% right, 84.4% in the first three |
 | Chat, 10 off-topic questions | 8 refused |
 
 All numbers are in `ml/reports/metrics.json` (with both baselines), `outside.json` and `chat.json`; `tests/about.test.ts` checks that the app's About page and this table match them. Treat a scan as a first guess, especially for bags, tubs and unusual items. Details are in the [scanner card](MODEL_CARD_RESIN.md), the [chat card](MODEL_CARD_CHAT.md) and [DATASET.md](DATASET.md).

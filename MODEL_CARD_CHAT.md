@@ -19,9 +19,11 @@ Replies are in `ml/reports/llm_trial.json`.
 | Questions | Right note first | In the first three | Off-topic refused |
 |---|---|---|---|
 | Development (64, plus 16 off-topic) | 100% | 100% | 16/16 |
-| **Fresh test (32, plus 10 off-topic)** | **68.8%** | **87.5%** | **8/10** |
+| **Fresh test (32, plus 10 off-topic)** | **68.8%** | **84.4%** | **8/10** |
 
 The development questions were used to write the examples, so only the fresh test says how it does on new wording. Rule-based routing was right on 20 of 20. After the test we added a reply for "where is my nearest recycling centre" and a hint when two notes are close; the figures above are from before that. All questions were written by the author, not collected from users.
+
+On 21 December 2026 eleven notes about the app itself were added (offline use, your data, reporting a problem, accounts, accuracy, "Probably", limits, languages, voice, AI, author). Re-running `scripts/eval_chat.ts` then gave the same top-1 (68.8%) and refusals (8/10), and top-3 fell from 87.5% to 84.4% (one question's right note dropped out of the first three). The app questions are scored by `scripts/eval_help.ts` (`ml/reports/help.json`): 5/20 before the notes, 19/20 on the first run after, 20/20 after one added example; 6/10 on 10 questions written after tuning; 4/4 off-topic refused. The same author wrote those questions and answers.
 
 ## Limits
 

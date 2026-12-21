@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-21",
  "questions": {
   "dev": 64,
   "test": 32,
@@ -9,17 +9,17 @@
  "chosen": {
   "method": "minilm",
   "threshold": 0.425,
-  "dev_utility": 2,
+  "dev_utility": 1.984,
   "tfidf_best": {
-   "t": 0.625,
-   "util": 1.7810000000000001
+   "t": 0.7,
+   "util": 1.7189999999999999
   }
  },
  "dev": {
   "tfidf": [
    {
     "threshold": 0.05,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -27,7 +27,7 @@
    },
    {
     "threshold": 0.075,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -35,7 +35,7 @@
    },
    {
     "threshold": 0.1,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -43,7 +43,7 @@
    },
    {
     "threshold": 0.125,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -51,7 +51,7 @@
    },
    {
     "threshold": 0.15,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -59,7 +59,7 @@
    },
    {
     "threshold": 0.175,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -67,7 +67,7 @@
    },
    {
     "threshold": 0.2,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -75,7 +75,7 @@
    },
    {
     "threshold": 0.225,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -83,7 +83,7 @@
    },
    {
     "threshold": 0.25,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -91,7 +91,7 @@
    },
    {
     "threshold": 0.275,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
@@ -101,29 +101,29 @@
     "threshold": 0.3,
     "top1": 0.938,
     "top3": 1,
-    "turned_away": 0.016,
-    "off_topic_turned_away": "2/16",
-    "off_ok": 0.125
+    "turned_away": 0,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
    },
    {
     "threshold": 0.325,
-    "top1": 0.938,
+    "top1": 0.922,
     "top3": 1,
     "turned_away": 0.016,
-    "off_topic_turned_away": "2/16",
-    "off_ok": 0.125
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
    },
    {
     "threshold": 0.35,
-    "top1": 0.922,
+    "top1": 0.891,
     "top3": 1,
-    "turned_away": 0.031,
-    "off_topic_turned_away": "3/16",
-    "off_ok": 0.1875
+    "turned_away": 0.047,
+    "off_topic_turned_away": "1/16",
+    "off_ok": 0.0625
    },
    {
     "threshold": 0.375,
-    "top1": 0.906,
+    "top1": 0.891,
     "top3": 1,
     "turned_away": 0.047,
     "off_topic_turned_away": "3/16",
@@ -131,7 +131,7 @@
    },
    {
     "threshold": 0.4,
-    "top1": 0.906,
+    "top1": 0.891,
     "top3": 1,
     "turned_away": 0.047,
     "off_topic_turned_away": "3/16",
@@ -139,7 +139,7 @@
    },
    {
     "threshold": 0.425,
-    "top1": 0.906,
+    "top1": 0.891,
     "top3": 1,
     "turned_away": 0.063,
     "off_topic_turned_away": "4/16",
@@ -147,7 +147,7 @@
    },
    {
     "threshold": 0.45,
-    "top1": 0.906,
+    "top1": 0.891,
     "top3": 1,
     "turned_away": 0.063,
     "off_topic_turned_away": "4/16",
@@ -155,79 +155,79 @@
    },
    {
     "threshold": 0.475,
-    "top1": 0.891,
+    "top1": 0.859,
     "top3": 1,
-    "turned_away": 0.078,
+    "turned_away": 0.094,
     "off_topic_turned_away": "5/16",
     "off_ok": 0.3125
    },
    {
     "threshold": 0.5,
-    "top1": 0.891,
+    "top1": 0.844,
     "top3": 1,
-    "turned_away": 0.078,
+    "turned_away": 0.109,
     "off_topic_turned_away": "8/16",
     "off_ok": 0.5
    },
    {
     "threshold": 0.525,
-    "top1": 0.875,
+    "top1": 0.844,
     "top3": 1,
-    "turned_away": 0.109,
+    "turned_away": 0.125,
+    "off_topic_turned_away": "8/16",
+    "off_ok": 0.5
+   },
+   {
+    "threshold": 0.55,
+    "top1": 0.828,
+    "top3": 1,
+    "turned_away": 0.141,
     "off_topic_turned_away": "9/16",
     "off_ok": 0.5625
    },
    {
-    "threshold": 0.55,
-    "top1": 0.844,
-    "top3": 1,
-    "turned_away": 0.141,
-    "off_topic_turned_away": "10/16",
-    "off_ok": 0.625
-   },
-   {
     "threshold": 0.575,
-    "top1": 0.828,
+    "top1": 0.813,
     "top3": 1,
     "turned_away": 0.172,
-    "off_topic_turned_away": "13/16",
-    "off_ok": 0.8125
+    "off_topic_turned_away": "10/16",
+    "off_ok": 0.625
    },
    {
     "threshold": 0.6,
     "top1": 0.797,
     "top3": 1,
-    "turned_away": 0.203,
+    "turned_away": 0.188,
+    "off_topic_turned_away": "12/16",
+    "off_ok": 0.75
+   },
+   {
+    "threshold": 0.625,
+    "top1": 0.766,
+    "top3": 1,
+    "turned_away": 0.219,
     "off_topic_turned_away": "13/16",
     "off_ok": 0.8125
    },
    {
-    "threshold": 0.625,
-    "top1": 0.781,
-    "top3": 1,
-    "turned_away": 0.219,
-    "off_topic_turned_away": "16/16",
-    "off_ok": 1
-   },
-   {
     "threshold": 0.65,
-    "top1": 0.766,
+    "top1": 0.75,
     "top3": 1,
     "turned_away": 0.234,
-    "off_topic_turned_away": "16/16",
-    "off_ok": 1
+    "off_topic_turned_away": "15/16",
+    "off_ok": 0.9375
    },
    {
     "threshold": 0.675,
     "top1": 0.734,
     "top3": 1,
-    "turned_away": 0.266,
-    "off_topic_turned_away": "16/16",
-    "off_ok": 1
+    "turned_away": 0.25,
+    "off_topic_turned_away": "15/16",
+    "off_ok": 0.9375
    },
    {
     "threshold": 0.7,
-    "top1": 0.734,
+    "top1": 0.719,
     "top3": 1,
     "turned_away": 0.266,
     "off_topic_turned_away": "16/16",
@@ -237,23 +237,23 @@
     "threshold": 0.725,
     "top1": 0.703,
     "top3": 1,
-    "turned_away": 0.297,
+    "turned_away": 0.281,
     "off_topic_turned_away": "16/16",
     "off_ok": 1
    },
    {
     "threshold": 0.75,
-    "top1": 0.672,
+    "top1": 0.656,
     "top3": 1,
-    "turned_away": 0.328,
+    "turned_away": 0.344,
     "off_topic_turned_away": "16/16",
     "off_ok": 1
    },
    {
     "threshold": 0.775,
-    "top1": 0.641,
+    "top1": 0.625,
     "top3": 1,
-    "turned_away": 0.359,
+    "turned_away": 0.375,
     "off_topic_turned_away": "16/16",
     "off_ok": 1
    }
@@ -261,7 +261,7 @@
   "minilm": [
    {
     "threshold": 0.05,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "0/16",
@@ -269,7 +269,7 @@
    },
    {
     "threshold": 0.075,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "0/16",
@@ -277,7 +277,7 @@
    },
    {
     "threshold": 0.1,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "0/16",
@@ -285,95 +285,95 @@
    },
    {
     "threshold": 0.125,
-    "top1": 1,
+    "top1": 0.984,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "0/16",
+    "off_ok": 0
+   },
+   {
+    "threshold": 0.15,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "1/16",
     "off_ok": 0.0625
    },
    {
-    "threshold": 0.15,
-    "top1": 1,
-    "top3": 1,
-    "turned_away": 0,
-    "off_topic_turned_away": "3/16",
-    "off_ok": 0.1875
-   },
-   {
     "threshold": 0.175,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
-    "off_topic_turned_away": "4/16",
-    "off_ok": 0.25
+    "off_topic_turned_away": "2/16",
+    "off_ok": 0.125
    },
    {
     "threshold": 0.2,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
-    "off_topic_turned_away": "8/16",
-    "off_ok": 0.5
+    "off_topic_turned_away": "5/16",
+    "off_ok": 0.3125
    },
    {
     "threshold": 0.225,
-    "top1": 1,
+    "top1": 0.984,
+    "top3": 1,
+    "turned_away": 0,
+    "off_topic_turned_away": "6/16",
+    "off_ok": 0.375
+   },
+   {
+    "threshold": 0.25,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "9/16",
     "off_ok": 0.5625
    },
    {
-    "threshold": 0.25,
-    "top1": 1,
+    "threshold": 0.275,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "11/16",
     "off_ok": 0.6875
    },
    {
-    "threshold": 0.275,
-    "top1": 1,
-    "top3": 1,
-    "turned_away": 0,
-    "off_topic_turned_away": "13/16",
-    "off_ok": 0.8125
-   },
-   {
     "threshold": 0.3,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
-    "off_topic_turned_away": "13/16",
-    "off_ok": 0.8125
+    "off_topic_turned_away": "11/16",
+    "off_ok": 0.6875
    },
    {
     "threshold": 0.325,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
-    "off_topic_turned_away": "13/16",
-    "off_ok": 0.8125
+    "off_topic_turned_away": "11/16",
+    "off_ok": 0.6875
    },
    {
     "threshold": 0.35,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
-    "off_topic_turned_away": "13/16",
-    "off_ok": 0.8125
+    "off_topic_turned_away": "11/16",
+    "off_ok": 0.6875
    },
    {
     "threshold": 0.375,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
-    "off_topic_turned_away": "13/16",
-    "off_ok": 0.8125
+    "off_topic_turned_away": "12/16",
+    "off_ok": 0.75
    },
    {
     "threshold": 0.4,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "14/16",
@@ -381,7 +381,7 @@
    },
    {
     "threshold": 0.425,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "16/16",
@@ -389,7 +389,7 @@
    },
    {
     "threshold": 0.45,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "16/16",
@@ -397,7 +397,7 @@
    },
    {
     "threshold": 0.475,
-    "top1": 1,
+    "top1": 0.984,
     "top3": 1,
     "turned_away": 0,
     "off_topic_turned_away": "16/16",
@@ -405,7 +405,7 @@
    },
    {
     "threshold": 0.5,
-    "top1": 0.984,
+    "top1": 0.969,
     "top3": 1,
     "turned_away": 0.016,
     "off_topic_turned_away": "16/16",
@@ -413,7 +413,7 @@
    },
    {
     "threshold": 0.525,
-    "top1": 0.984,
+    "top1": 0.969,
     "top3": 1,
     "turned_away": 0.016,
     "off_topic_turned_away": "16/16",
@@ -421,7 +421,7 @@
    },
    {
     "threshold": 0.55,
-    "top1": 0.969,
+    "top1": 0.953,
     "top3": 1,
     "turned_away": 0.031,
     "off_topic_turned_away": "16/16",
@@ -429,7 +429,7 @@
    },
    {
     "threshold": 0.575,
-    "top1": 0.969,
+    "top1": 0.953,
     "top3": 1,
     "turned_away": 0.031,
     "off_topic_turned_away": "16/16",
@@ -437,7 +437,7 @@
    },
    {
     "threshold": 0.6,
-    "top1": 0.969,
+    "top1": 0.953,
     "top3": 1,
     "turned_away": 0.031,
     "off_topic_turned_away": "16/16",
@@ -445,7 +445,7 @@
    },
    {
     "threshold": 0.625,
-    "top1": 0.969,
+    "top1": 0.953,
     "top3": 1,
     "turned_away": 0.031,
     "off_topic_turned_away": "16/16",
@@ -453,7 +453,7 @@
    },
    {
     "threshold": 0.65,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0.047,
     "off_topic_turned_away": "16/16",
@@ -461,7 +461,7 @@
    },
    {
     "threshold": 0.675,
-    "top1": 0.953,
+    "top1": 0.938,
     "top3": 1,
     "turned_away": 0.047,
     "off_topic_turned_away": "16/16",
@@ -469,7 +469,7 @@
    },
    {
     "threshold": 0.7,
-    "top1": 0.922,
+    "top1": 0.906,
     "top3": 1,
     "turned_away": 0.078,
     "off_topic_turned_away": "16/16",
@@ -477,7 +477,7 @@
    },
    {
     "threshold": 0.725,
-    "top1": 0.922,
+    "top1": 0.906,
     "top3": 1,
     "turned_away": 0.078,
     "off_topic_turned_away": "16/16",
@@ -485,7 +485,7 @@
    },
    {
     "threshold": 0.75,
-    "top1": 0.906,
+    "top1": 0.891,
     "top3": 1,
     "turned_away": 0.094,
     "off_topic_turned_away": "16/16",
@@ -504,7 +504,7 @@
  "test": {
   "threshold": 0.425,
   "top1": 0.688,
-  "top3": 0.875,
+  "top3": 0.844,
   "turned_away": 0,
   "off_topic_turned_away": "8/10",
   "off_ok": 0.8
@@ -562,7 +562,7 @@
    "q": "what do I get for scanning things",
    "expected": "points",
    "got": "scanner",
-   "score": 0.728
+   "score": 0.727
   },
   {
    "q": "how did you get the kg number for my weekly plastic",
@@ -642,8 +642,8 @@
     "q": "go to my profile",
     "expected": "navigate",
     "got": "navigate",
-    "want": "profile",
-    "detail": "profile",
+    "want": "data",
+    "detail": "data",
     "ok": true
    },
    {

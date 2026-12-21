@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-21",
+ "right": 20,
+ "total": 20,
+ "heldRight": 6,
+ "heldTotal": 10,
+ "offRefused": 4,
+ "offTotal": 4,
+ "rows": [
+  {
+   "q": "does plastivize work offline",
+   "want": "offline",
+   "got": "offline",
+   "ok": true
+  },
+  {
+   "q": "how do I delete all my data",
+   "want": "your-data",
+   "got": "your-data",
+   "ok": true
+  },
+  {
+   "q": "how can I report a bug",
+   "want": "report",
+   "got": "report",
+   "ok": true
+  },
+  {
+   "q": "do I need to make an account",
+   "want": "accounts",
+   "got": "accounts",
+   "ok": true
+  },
+  {
+   "q": "is plastivize free to use",
+   "want": "accounts",
+   "got": "accounts",
+   "ok": true
+  },
+  {
+   "q": "how accurate is the plastic scanner",
+   "want": "accuracy",
+   "got": "accuracy",
+   "ok": true
+  },
+  {
+   "q": "why does the scanner say probably",
+   "want": "unsure",
+   "got": "unsure",
+   "ok": true
+  },
+  {
+   "q": "can it recognise number 7 plastics",
+   "want": "limits",
+   "got": "limits",
+   "ok": true
+  },
+  {
+   "q": "what languages does the app support",
+   "want": "languages",
+   "got": "languages",
+   "ok": true
+  },
+  {
+   "q": "can I talk to the chat with my voice",
+   "want": "voice",
+   "got": "voice",
+   "ok": true
+  },
+  {
+   "q": "does the app send my photos to a server",
+   "want": "privacy",
+   "got": "privacy",
+   "ok": true
+  },
+  {
+   "q": "how do I download my data",
+   "want": "your-data",
+   "got": "your-data",
+   "ok": true
+  },
+  {
+   "q": "how are eco points earned",
+   "want": "points",
+   "got": "points",
+   "ok": true
+  },
+  {
+   "q": "are eco points worth real money",
+   "want": "points",
+   "got": "points",
+   "ok": true
+  },
+  {
+   "q": "where does the globe data come from",
+   "want": "globe",
+   "got": "globe",
+   "ok": true
+  },
+  {
+   "q": "how does the footprint calculator work",
+   "want": "calculator",
+   "got": "calculator",
+   "ok": true
+  },
+  {
+   "q": "can I install plastivize on my phone",
+   "want": "offline",
+   "got": "offline",
+   "ok": true
+  },
+  {
+   "q": "does this app use chatgpt or some other AI",
+   "want": "ai",
+   "got": "ai",
+   "ok": true
+  },
+  {
+   "q": "what happens when the scanner is not sure",
+   "want": "unsure",
+   "got": "unsure",
+   "ok": true
+  },
+  {
+   "q": "who made plastivize",
+   "want": "author",
+   "got": "author",
+   "ok": true
+  }
+ ],
+ "off": [
+  {
+   "q": "what is the weather in Paris today",
+   "got": "not-sure",
+   "ok": true
+  },
+  {
+   "q": "write me a poem about the sea",
+   "got": "not-sure",
+   "ok": true
+  },
+  {
+   "q": "who won the cricket match yesterday",
+   "got": "not-sure",
+   "ok": true
+  },
+  {
+   "q": "how do I bake a chocolate cake",
+   "got": "not-sure",
+   "ok": true
+  }
+ ]
+}
