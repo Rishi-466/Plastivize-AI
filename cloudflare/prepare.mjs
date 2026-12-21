@@ -3,16 +3,10 @@
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { extname, join, relative, resolve } from 'node:path';
+import { securityHeaders } from './headers.mjs';
 
 const NAME = 'plastivize';
 const DOMAIN = 'nikshith.cv';
-const headers = {
-  'X-Content-Type-Options': 'nosniff',
-  'Strict-Transport-Security': 'max-age=31536000',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'X-Frame-Options': 'SAMEORIGIN',
-};
-
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const out = join(root, '.cloudflare');
@@ -25,6 +19,9 @@ const FOREVER = 'public, max-age=31536000, immutable';
 if (!existsSync(join(dist, 'index.html'))) throw new Error('No dist/index.html: build the app first.');
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 if (!/["']\/assets\//.test(html)) throw new Error('dist/ was built for a sub-path. Build again without BASE_PATH.');
+
+const headers = securityHeaders(html);
+
 
 rmSync(out, { recursive: true, force: true });
 cpSync(dist, site, { recursive: true });
