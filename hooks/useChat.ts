@@ -3,51 +3,7 @@ import { useLanguage, LanguageCode } from '../contexts/LanguageContext';
 import { useNavigation } from '../contexts/NavigationContext';
 import { reply } from '../services/chat';
 import { useToast } from '../contexts/ToastContext';
-
-// Add type definitions for the Web Speech API, which is not standard and may not be in default TS types.
-interface SpeechRecognitionAlternative {
-    transcript: string;
-    confidence: number;
-}
-interface SpeechRecognitionResult {
-    isFinal: boolean;
-    [index: number]: SpeechRecognitionAlternative;
-    length: number;
-    item(index: number): SpeechRecognitionAlternative;
-}
-interface SpeechRecognitionResultList {
-    [index: number]: SpeechRecognitionResult;
-    length: number;
-    item(index: number): SpeechRecognitionResult;
-}
-interface SpeechRecognitionEvent extends Event {
-    results: SpeechRecognitionResultList;
-}
-interface SpeechRecognitionErrorEvent extends Event {
-    error: string;
-}
-interface SpeechRecognition extends EventTarget {
-    lang: string;
-    interimResults: boolean;
-    continuous?: boolean;
-    onresult: (event: SpeechRecognitionEvent) => void;
-    onerror: (event: SpeechRecognitionErrorEvent) => void;
-    onstart: () => void;
-    onend: () => void;
-    start(): void;
-    stop(): void;
-}
-declare var SpeechRecognition: {
-    prototype: SpeechRecognition;
-    new(): SpeechRecognition;
-};
-// FIX: Augment the global Window interface to include SpeechRecognition APIs. This is necessary because this file is a module, and interface declarations are locally scoped by default.
-declare global {
-  interface Window {
-      SpeechRecognition?: typeof SpeechRecognition;
-      webkitSpeechRecognition?: typeof SpeechRecognition;
-  }
-}
+import { canRecord, loadTranscriber, transcribe } from '../services/speech';
 
 export interface Message {
   sender: 'user' | 'bot';
@@ -74,7 +30,7 @@ export const useChat = (greetingMessage: string) => {
     const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
 
     const hasUserInteracted = useRef(false);
-    const recognitionRef = useRef<SpeechRecognition | null>(null);
+    const recorderRef = useRef<MediaRecorder | null>(null);
 
     useEffect(() => {
         if (!('speechSynthesis' in window)) return;
@@ -199,8 +155,12 @@ export const useChat = (greetingMessage: string) => {
 
     const speakMessage = useCallback((text: string) => {
         hasUserInteracted.current = true;
+        if (!('speechSynthesis' in window) || (voices.length === 0 && window.speechSynthesis.getVoices().length === 0)) {
+            addToast({ type: 'error', title: 'No voice to read aloud', message: 'This browser or device has no text-to-speech voice installed, so answers can only be shown as text.' });
+            return;
+        }
         speak(text, language);
-    }, [speak, language]);
+    }, [speak, language, addToast, voices]);
 
     const toggleMute = useCallback(() => {
         setIsMuted(prev => {
@@ -251,36 +211,46 @@ export const useChat = (greetingMessage: string) => {
         }
     }, [addToast, navigateTo]);
     
-    const toggleListening = useCallback(() => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-            addToast({type: 'error', title: 'Unsupported', message: 'Speech recognition is not supported in this browser.'});
-            return;
-        }
-
+    // Voice input: record until the button is pressed again, then Whisper tiny turns it into text on this device.
+    const toggleListening = useCallback(async () => {
         if (isListening) {
-            recognitionRef.current?.stop();
-            setIsListening(false);
+            recorderRef.current?.stop();
             return;
         }
-
-        recognitionRef.current = new SpeechRecognition();
-        recognitionRef.current.lang = langToBcp47[language];
-        recognitionRef.current.interimResults = false;
-        recognitionRef.current.onstart = () => setIsListening(true);
-        recognitionRef.current.onend = () => setIsListening(false);
-        recognitionRef.current.onerror = (event) => {
-            console.error('Speech recognition error', event.error);
-            addToast({type: 'error', title: 'Voice Error', message: `Could not recognize speech: ${event.error}`});
+        if (!canRecord()) {
+            addToast({ type: 'error', title: 'Voice input unavailable', message: 'This browser cannot record audio. Please type your question instead.' });
+            return;
+        }
+        let stream: MediaStream;
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch {
+            addToast({ type: 'error', title: 'Microphone blocked', message: 'Allow the microphone for this site, or type your question instead.' });
+            return;
+        }
+        // Start fetching the speech model (about 41 MB, once) while the person speaks.
+        loadTranscriber().catch(() => { /* reported when transcribing */ });
+        const chunks: Blob[] = [];
+        const recorder = new MediaRecorder(stream);
+        recorderRef.current = recorder;
+        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        recorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
             setIsListening(false);
+            setIsLoading(true);
+            try {
+                const text = await transcribe(new Blob(chunks, { type: recorder.mimeType }), language);
+                setIsLoading(false);
+                if (text) sendMessage(text);
+                else addToast({ type: 'info', title: 'Nothing heard', message: 'No words were picked up. Try again a little closer to the microphone.' });
+            } catch (e) {
+                console.error('Voice input failed:', e);
+                setIsLoading(false);
+                addToast({ type: 'error', title: 'Voice input failed', message: navigator.onLine ? 'The speech model could not run. Please type your question.' : 'The first use of voice input needs the internet to download the speech model (about 41 MB).' });
+            }
         };
-        recognitionRef.current.onresult = (event) => {
-            const transcript = event.results[0][0].transcript;
-            setInput(transcript); // Set as input to allow editing
-            sendMessage(transcript);
-        };
-        
-        recognitionRef.current.start();
+        recorder.start();
+        setIsListening(true);
     }, [isListening, language, addToast, sendMessage]);
 
     return {

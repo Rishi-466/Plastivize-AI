@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [
     react(),
     // Offline use: the app, fonts, globe textures, bundled data and the chat model are stored on the first visit;
-    // the photo model (24 MB) and the welcome video are stored the first time they are used.
+    // the photo model (24 MB), the speech model (41 MB) and the welcome video are stored the first time they are used.
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
@@ -23,7 +23,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{html,js,mjs,css,woff2,svg,wasm}', 'img/*', 'data/*', 'models/minilm/**/*', 'models/note-vectors.json', 'models/resin-head.json'],
-        globIgnores: ['models/dinov2-small/**'],
+        globIgnores: ['models/dinov2-small/**', 'models/whisper-tiny/**'],
         // Files (sitemap.xml, a missing .js) and /api/ are never answered with the app's page.
         navigateFallbackDenylist: [/\.[^/]*$/, /^\/api\//],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
@@ -32,6 +32,11 @@ export default defineConfig({
             urlPattern: ({ url }) => url.pathname.includes('/models/dinov2-small/'),
             handler: 'CacheFirst',
             options: { cacheName: 'photo-model', expiration: { maxEntries: 10 } },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/models/whisper-tiny/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'speech-model', expiration: { maxEntries: 20 } },
           },
           {
             urlPattern: ({ url }) => url.pathname.includes('/video/'),

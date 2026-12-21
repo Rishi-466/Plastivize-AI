@@ -69,3 +69,11 @@ Rules, facts, insights, reuse guides and material notes are in `data/`, with the
 | `public/img/earth-night.jpg`, `night-sky.png` | three-globe example images (NASA imagery) | MIT package |
 | `public/video/hero-8061320.mp4` | Pexels video 8061320 | Pexels License |
 | Inter font | @fontsource/inter | OFL 1.1 |
+
+## Pretrained models shipped in `public/models/`
+
+| Folder | Source | Licence | Used for |
+|---|---|---|---|
+| `dinov2-small/` | `onnx-community/dinov2-small` (Meta DINOv2), 8-bit ONNX | Apache-2.0 | Scanner image features |
+| `minilm/` | `Xenova/all-MiniLM-L6-v2`, 8-bit ONNX | Apache-2.0 | Chat note matching |
+| `whisper-tiny/` | `onnx-community/whisper-tiny` (OpenAI Whisper tiny, revision `ff41770`), 8-bit ONNX | Apache-2.0 | Voice input in the chat |
