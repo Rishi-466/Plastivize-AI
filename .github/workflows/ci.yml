@@ -43,6 +43,7 @@ jobs:
           path: |
             test-results
             coverage/coverage-summary.json
+            coverage/unit-junit.xml
           retention-days: 14
 
   firefox:
