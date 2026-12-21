@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
+  <title id="t">Plastivize</title>
+  <desc id="d">Plastivize: photograph a plastic item, see its likely resin type, and learn how to recycle or reuse it. Runs in the browser.</desc>
+  <rect width="1200" height="260" fill="#F7F7F5"/>
+  <rect y="248" width="1200" height="12" fill="#0B7285"/>
+  <g fill="none" stroke-width="10" stroke-linecap="round">
+    <path d="M70 140 C 100 60, 140 60, 170 140 S 240 220, 270 140" stroke="#0B7285"/>
+    <path d="M150 140 C 180 60, 220 60, 250 140 S 320 220, 350 140" stroke="#66B2C2"/>
+  </g>
+  <text x="400" y="128" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="700" fill="#0B7285" letter-spacing="2">PLASTIVIZE</text>
+  <text x="402" y="178" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#30363D">What is this plastic, and what can I do with it?</text>
+  <text x="402" y="214" font-family="'IBM Plex Mono', Menlo, monospace" font-size="18" fill="#57606A">photo scanner · recycling guide · footprint · globe · chat — in your browser, offline</text>
+</svg>
