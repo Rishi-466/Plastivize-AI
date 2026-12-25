@@ -12,7 +12,7 @@ describe('routes', () => {
     expect(workerPaths.sort()).toEqual([...paths].sort());
   });
   it('the sitemap lists the same screens, and robots.txt points to it', () => {
-    const site = 'https://plastivize.nikshith.cv';
+    const site = 'https://plastivize.rishikas.cv';
     const locs = [...readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(site, ''));
     expect(locs.sort()).toEqual([...paths].sort());
     expect(readFileSync('public/robots.txt', 'utf8')).toContain(`Sitemap: ${site}/sitemap.xml`);

@@ -35,6 +35,6 @@ The functions are in `services/content.ts`, `classifier.ts`, `footprint.ts`, `ge
 
 ## Deploying
 
-The live site `plastivize.nikshith.cv` has been on Cloudflare since 16 December 2026. Publish with `bun run deploy`; see `cloudflare/README.md`. The old Netlify copy is outdated and should be deleted.
+The site was first published at `plastivize.nikshith.cv` (16 December 2026). This copy publishes to `plastivize.rishikas.cv` (Worker `plastivize-rishikas`) with `npm run deploy`; see `cloudflare/README.md`. The old Netlify copy is outdated and should be deleted.
 
-The package manager is Bun (`bun.lock`): use `bun install` / `bun remove` so the lockfile stays in sync.
+The lockfile is `package-lock.json`: use `npm ci` / `npm install` so it stays in sync.

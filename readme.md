@@ -4,12 +4,12 @@
   <a href="https://github.com/nikshith-nooka/Plastivize-AI/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nikshith-nooka/Plastivize-AI/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/nikshith-nooka/Plastivize-AI/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/nikshith-nooka/Plastivize-AI/actions/workflows/codeql.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-0B7285"></a>
-  <a href="https://plastivize.nikshith.cv"><img alt="Live site" src="https://img.shields.io/badge/live-plastivize.nikshith.cv-0B7285"></a>
+  <a href="https://plastivize.rishikas.cv"><img alt="Live site" src="https://img.shields.io/badge/live-plastivize.rishikas.cv-0B7285"></a>
 </p>
 
 **Take a photo of a plastic item, see what it is probably made of, and learn how to recycle or reuse it, in your browser, with no sign-up and no server.**
 
-Live: https://plastivize.nikshith.cv. It is for people who want to sort plastic better at home, and for learning. Treat a scan as a first guess: on photos from outside its training set the scanner got **12 of 24** right.
+Live: https://plastivize.rishikas.cv (originally published at https://plastivize.nikshith.cv). It is for people who want to sort plastic better at home, and for learning. Treat a scan as a first guess: on photos from outside its training set the scanner got **12 of 24** right.
 
 | Scanning a bottle (desktop, light) | Home (desktop, dark) |
 |---|---|
@@ -40,7 +40,7 @@ Live: https://plastivize.nikshith.cv. It is for people who want to sort plastic 
 
 ```mermaid
 flowchart LR
-  subgraph CF[Cloudflare Worker nikshith-plastivize]
+  subgraph CF[Cloudflare Worker plastivize-rishikas]
     W[worker.js: static files, security headers, 404 for unknown paths, joins files over 25 MiB]
   end
   subgraph B[Your browser]
@@ -155,7 +155,7 @@ Everything else works offline after the first visit, and the app shows a notice 
 
 ## Deployment
 
-The live site is a static site on Cloudflare Workers (`nikshith-plastivize`). `npm run deploy` builds and publishes it and records the commit in the deployment message (`npx wrangler@4 deployments list --name nikshith-plastivize`); pushing to GitHub does not deploy. Details: [cloudflare/README.md](cloudflare/README.md).
+The live site is a static site on Cloudflare Workers (`plastivize-rishikas`, at plastivize.rishikas.cv). `npm run deploy` builds and publishes it and records the commit in the deployment message (`npx wrangler@4 deployments list --name plastivize-rishikas`); pushing to GitHub does not deploy. Details: [cloudflare/README.md](cloudflare/README.md).
 
 ## Retrain the scanner
 

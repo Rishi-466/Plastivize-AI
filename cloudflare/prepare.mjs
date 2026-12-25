@@ -5,8 +5,10 @@ import { createHash } from 'node:crypto';
 import { extname, join, relative, resolve } from 'node:path';
 import { securityHeaders } from './headers.mjs';
 
-const NAME = 'plastivize';
-const DOMAIN = 'nikshith.cv';
+// Where it is published. Override for another copy: SITE_HOST=plastivize.example.com WORKER_NAME=... npm run deploy
+const HOST = process.env.SITE_HOST || 'plastivize.rishikas.cv';
+const ZONE = HOST.split('.').slice(-2).join('.');
+const WORKER = process.env.WORKER_NAME || 'plastivize-rishikas';
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const out = join(root, '.cloudflare');
@@ -25,6 +27,8 @@ const headers = securityHeaders(html);
 
 rmSync(out, { recursive: true, force: true });
 cpSync(dist, site, { recursive: true });
+// public/sitemap.xml and robots.txt name plastivize.rishikas.cv; point them at HOST when publishing elsewhere.
+for (const f of ['sitemap.xml', 'robots.txt']) writeFileSync(join(site, f), readFileSync(join(site, f), 'utf8').replaceAll('plastivize.rishikas.cv', HOST));
 
 const big = {};
 for (const entry of readdirSync(site, { recursive: true, withFileTypes: true })) {
@@ -52,13 +56,13 @@ writeFileSync(join(out, 'headers.json'), JSON.stringify(headers));
 cpSync(join(import.meta.dirname, 'worker.js'), join(out, 'worker.js'));
 cpSync(join(import.meta.dirname, 'routes.js'), join(out, 'routes.js'));
 writeFileSync(join(out, 'wrangler.json'), JSON.stringify({
-  name: `nikshith-${NAME}`,
+  name: WORKER,
   main: 'worker.js',
   compatibility_date: '2026-12-01',
   workers_dev: true,
   preview_urls: false,
   send_metrics: false,
-  routes: [{ pattern: `${NAME}.${DOMAIN}/*`, zone_name: DOMAIN }],
+  routes: [{ pattern: `${HOST}/*`, zone_name: ZONE }],
   assets: { directory: './public', binding: 'ASSETS', not_found_handling: 'none', run_worker_first: ['/api/*', ...Object.keys(big)] },
 }, null, 2));
-console.log(`.cloudflare/ is ready for ${NAME}.${DOMAIN}. Split files: ${Object.keys(big).join(', ') || 'none'}`);
+console.log(`.cloudflare/ is ready for ${HOST} (Worker ${WORKER}). Split files: ${Object.keys(big).join(', ') || 'none'}`);
