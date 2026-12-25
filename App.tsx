@@ -32,7 +32,9 @@ export type { View };
 const App: React.FC = () => {
   const [path, setPath] = useState(() => window.location.pathname);
   // The intro animation plays once, on the landing page only; deep links open their screen straight away.
-  const [showSplash, setShowSplash] = useState(() => pageOf(window.location.pathname) === 'landing');
+  // Skipped for reduced motion: index.css jumps its fade-out to the end, which left a blank page for 5 s.
+  const [showSplash, setShowSplash] = useState(() => pageOf(window.location.pathname) === 'landing'
+    && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { setNavigateTo } = useNavigation();
   const view = pageOf(path);

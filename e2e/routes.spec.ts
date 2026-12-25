@@ -32,6 +32,12 @@ test('no sign-in anywhere: the landing page opens the app', async ({ page }) => 
   await expect(page.getByText(/log ?in|sign ?in|sign ?up|password/i)).toHaveCount(0);
 });
 
+test('with reduced motion the landing page shows at once, not a blank intro', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: /Get Started/ }).first()).toBeVisible({ timeout: 1_500 });
+});
+
 test('menu links change the address, and back returns', async ({ page, isMobile }) => {
   await page.goto('/home');
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
