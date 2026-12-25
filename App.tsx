@@ -1,11 +1,5 @@
 import React, { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import Home from './components/Home';
-import Scanner from './components/Scanner';
-import Calculator from './components/Calculator';
-import Chatbot from './components/Chatbot';
-import About from './components/About';
-import Contact from './components/Contact';
-import YourData from './components/YourData';
 import NotFound from './components/NotFound';
 import SplashScreen from './components/SplashScreen';
 import Landing from './components/Landing';
@@ -14,9 +8,6 @@ import LeftPanel from './components/LeftPanel';
 import { Logo } from './components/icons/Logo';
 import { HamburgerIcon } from './components/icons/FeatureIcons';
 import ChatbotWidget from './components/ChatbotWidget';
-import RecyclingGuide from './components/RecyclingGuide';
-import Marketplace from './components/Marketplace';
-import MaterialDatabase from './components/MaterialDatabase';
 import { useNavigation } from './contexts/NavigationContext';
 import { PATHS, pageOf, applyPageMeta, type View } from './services/pages';
 import Loader from './components/common/Loader';
@@ -25,6 +16,16 @@ import OfflineNotice from './components/common/OfflineNotice';
 // The globe (three.js) and the charts (Recharts) are most of the code: load them only when their screen opens.
 const Dashboard = lazy(() => import('./components/Dashboard'));
 const Globe = lazy(() => import('./components/Globe'));
+// Every other screen but Home, Landing and NotFound too, so the first page downloads only its own code.
+const Scanner = lazy(() => import('./components/Scanner'));
+const Calculator = lazy(() => import('./components/Calculator'));
+const Chatbot = lazy(() => import('./components/Chatbot'));
+const About = lazy(() => import('./components/About'));
+const Contact = lazy(() => import('./components/Contact'));
+const YourData = lazy(() => import('./components/YourData'));
+const RecyclingGuide = lazy(() => import('./components/RecyclingGuide'));
+const Marketplace = lazy(() => import('./components/Marketplace'));
+const MaterialDatabase = lazy(() => import('./components/MaterialDatabase'));
 
 export type { View };
 
@@ -68,7 +69,7 @@ const App: React.FC = () => {
     switch (view) {
       case 'home': return <Home navigateTo={navigateTo} />;
       case 'scanner': return <Scanner navigateTo={navigateTo} onBack={goHome} />;
-      case 'dashboard': return <Suspense fallback={<Loader message="Loading…" />}><Dashboard onBack={goHome} /></Suspense>;
+      case 'dashboard': return <Dashboard onBack={goHome} />;
       case 'calculator': return <Calculator onBack={goHome} />;
       case 'chatbot': return <Chatbot onBack={goHome} />;
       case 'about': return <About onBack={goHome} />;
@@ -131,7 +132,7 @@ const App: React.FC = () => {
 
         <main className="flex-grow p-4 sm:p-6 md:p-8 overflow-y-auto">
           <div key={path} className="animate-view-fade-in w-full">
-            {renderView()}
+            <Suspense fallback={<Loader message="Loading…" />}>{renderView()}</Suspense>
           </div>
         </main>
       </div>
