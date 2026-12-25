@@ -15,6 +15,7 @@ export default defineConfig({
     // the photo model (24 MB), the speech model (41 MB) and the welcome video are stored the first time they are used.
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: 'script-defer', // a plain <script> in <head> blocked the first paint (Lighthouse render-blocking)
       manifest: {
         name: 'PLASTIVIZE',
         short_name: 'Plastivize',
