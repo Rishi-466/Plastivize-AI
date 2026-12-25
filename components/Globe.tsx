@@ -158,8 +158,8 @@ const GlobePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             ref={globeEl}
             width={globeDimensions.width}
             height={globeDimensions.height}
-            globeImageUrl={`${import.meta.env.BASE_URL}img/earth-night.jpg`}
-            backgroundImageUrl={`${import.meta.env.BASE_URL}img/night-sky.png`}
+            globeImageUrl={`${import.meta.env.BASE_URL}img/earth-night.webp`}
+            backgroundImageUrl={`${import.meta.env.BASE_URL}img/night-sky.webp`}
             onGlobeClick={handleGlobeClick}
             atmosphereColor="lightblue"
             atmosphereAltitude={0.25}

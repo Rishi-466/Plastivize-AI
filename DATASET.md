@@ -66,7 +66,7 @@ Rules, facts, insights, reuse guides and material notes are in `data/`, with the
 
 | File | Source | Licence |
 |---|---|---|
-| `public/img/earth-night.jpg`, `night-sky.png` | three-globe example images (NASA imagery) | MIT package |
+| `public/img/earth-night.webp`, `night-sky.webp` | three-globe example images (NASA imagery), converted to WebP (sky lossless, earth quality 75) | MIT package |
 | `public/video/hero-8061320.mp4` | Pexels video 8061320 | Pexels License |
 | Inter font | @fontsource/inter | OFL 1.1 |
 
